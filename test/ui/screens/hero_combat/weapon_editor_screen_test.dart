@@ -151,7 +151,7 @@ void main() {
     );
 
     expect(find.text('Stammdaten'), findsOneWidget);
-    expect(find.text('Schadensprofil'), findsOneWidget);
+    expect(find.text('Basiswerte'), findsOneWidget);
     expect(find.text('Modifikatoren'), findsOneWidget);
     expect(find.text('Vorschau'), findsOneWidget);
     expect(
@@ -407,5 +407,130 @@ void main() {
     final mit = previewFor(weapon, waffenmeisterschaften: meisterschaften);
     expect(mit.at - ohne.at, 2);
     expect(wert('combat-weapon-form-preview-at'), mit.at.toString());
+  });
+  testWidgets('Beschreibungen erscheinen nur bei Artefakt und Geweiht', (
+    tester,
+  ) async {
+    await pumpEditor(
+      tester,
+      initialWeapon: const MainWeaponSlot(
+        name: 'Kurzschwert',
+        talentId: 'tal_nah',
+        weaponType: 'Kurzschwert',
+      ),
+    );
+
+    const artefaktFeld = ValueKey<String>(
+      'combat-weapon-form-artifact-description',
+    );
+    const geweihtFeld = ValueKey<String>(
+      'combat-weapon-form-geweiht-description',
+    );
+    expect(find.byKey(artefaktFeld), findsNothing);
+    expect(find.byKey(geweihtFeld), findsNothing);
+
+    final artefakt = find.byKey(
+      const ValueKey<String>('combat-weapon-form-artifact'),
+    );
+    await tester.ensureVisible(artefakt);
+    await tester.tap(artefakt);
+    await tester.pumpAndSettle();
+    expect(find.byKey(artefaktFeld), findsOneWidget);
+    expect(find.byKey(geweihtFeld), findsNothing);
+
+    final geweiht = find.byKey(
+      const ValueKey<String>('combat-weapon-form-geweiht'),
+    );
+    await tester.ensureVisible(geweiht);
+    await tester.tap(geweiht);
+    await tester.pumpAndSettle();
+    expect(find.byKey(geweihtFeld), findsOneWidget);
+  });
+
+  testWidgets('Handschalter zeigt Einhändig oder Beidhändig', (tester) async {
+    await pumpEditor(
+      tester,
+      initialWeapon: const MainWeaponSlot(
+        name: 'Kurzschwert',
+        talentId: 'tal_nah',
+        weaponType: 'Kurzschwert',
+        isOneHanded: true,
+      ),
+    );
+
+    expect(find.text('Einhändig'), findsOneWidget);
+    await tester.tap(
+      find.byKey(const ValueKey<String>('combat-weapon-form-one-handed')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Beidhändig'), findsOneWidget);
+    expect(find.text('Einhändig'), findsNothing);
+  });
+
+  testWidgets('Modifikatoren stehen unter ihren Basiswerten', (tester) async {
+    await pumpEditor(
+      tester,
+      initialWeapon: const MainWeaponSlot(
+        name: 'Kurzschwert',
+        talentId: 'tal_nah',
+        weaponType: 'Kurzschwert',
+      ),
+    );
+
+    double links(String keyName) =>
+        tester.getTopLeft(find.byKey(ValueKey<String>(keyName))).dx;
+    double oben(String keyName) =>
+        tester.getTopLeft(find.byKey(ValueKey<String>(keyName))).dy;
+
+    const paare = <String, String>{
+      'combat-weapon-form-tp-flat': 'combat-weapon-form-tp-flat-mod',
+      'combat-weapon-form-kk-base': 'combat-weapon-form-kk-base-mod',
+      'combat-weapon-form-kk-threshold': 'combat-weapon-form-kk-threshold-mod',
+      'combat-weapon-form-wm-at': 'combat-weapon-form-wm-at-mod',
+      'combat-weapon-form-wm-pa': 'combat-weapon-form-wm-pa-mod',
+      'combat-weapon-form-ini-mod': 'combat-weapon-form-ini-mod-mod',
+      'combat-weapon-form-bf': 'combat-weapon-form-bf-mod',
+    };
+    for (final paar in paare.entries) {
+      expect(links(paar.value), links(paar.key), reason: paar.key);
+      expect(oben(paar.value), greaterThan(oben(paar.key)), reason: paar.key);
+    }
+    // BE gehört zu den Basiswerten und steht in derselben Zeile wie BF.
+    expect(
+      oben('combat-weapon-form-be-talent-mod'),
+      oben('combat-weapon-form-bf'),
+    );
+  });
+
+  testWidgets('Vorschau zeigt den aktuellen Bruchfaktor', (tester) async {
+    await pumpEditor(
+      tester,
+      initialWeapon: const MainWeaponSlot(
+        name: 'Kurzschwert',
+        talentId: 'tal_nah',
+        weaponType: 'Kurzschwert',
+        breakFactor: 3,
+        breakFactorMod: -1,
+      ),
+    );
+
+    String bf() => tester
+        .widget<Text>(
+          find.byKey(const ValueKey<String>('combat-weapon-form-preview-bf')),
+        )
+        .data!;
+    final feld = find.byKey(
+      const ValueKey<String>('combat-weapon-form-preview-bf'),
+    );
+    await tester.ensureVisible(feld);
+    expect(bf(), '2');
+
+    // Der Bruchfaktor steigt durch Abnutzung: Die Vorschau folgt dem Entwurf.
+    await tester.enterText(
+      find.byKey(const ValueKey<String>('combat-weapon-form-bf')),
+      '5',
+    );
+    await tester.pumpAndSettle();
+    expect(bf(), '4');
   });
 }

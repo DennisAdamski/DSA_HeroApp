@@ -125,9 +125,10 @@ class WeaponMeisterschaftSection extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 10),
               child: Text(
-                'Die Boni sind in der Vorschau bereits eingerechnet; '
-                'die Felder oben zeigen die Werte der Waffe ohne '
-                'Meisterschaft.',
+                'Die Boni wirken auf die Basiswerte und kommen zu den '
+                'Modifikatoren der Waffe hinzu. Die Vorschau unten enthält '
+                'sie bereits; die Felder oben zeigen die Werte der Waffe '
+                'ohne Meisterschaft.',
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),

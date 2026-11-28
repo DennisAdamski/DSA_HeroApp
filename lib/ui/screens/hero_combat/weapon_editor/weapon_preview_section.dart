@@ -7,9 +7,17 @@ import 'package:dsa_heldenverwaltung/ui/screens/hero_combat/weapon_editor/weapon
 /// Zeigt die berechnete Kampfvorschau fuer den aktuellen Draft.
 class WeaponPreviewSection extends StatelessWidget {
   /// Erstellt die read-only Vorschau-Sektion des Waffen-Editors.
-  const WeaponPreviewSection({super.key, required this.preview});
+  const WeaponPreviewSection({
+    super.key,
+    required this.preview,
+    required this.breakFactor,
+  });
 
   final CombatPreviewStats preview;
+
+  /// Aktueller (wirksamer) Bruchfaktor der Waffe: Grund-BF samt Abnutzung im
+  /// Spiel plus Verbesserung der Waffe. Steigt er, kann die Waffe brechen.
+  final int breakFactor;
 
   @override
   Widget build(BuildContext context) {
@@ -78,6 +86,11 @@ class WeaponPreviewSection extends StatelessWidget {
             label: 'INI/GE',
             value: iniGeDisplay,
             keyName: 'combat-weapon-form-preview-ini-ge',
+          ),
+          WeaponReadOnlyField(
+            label: 'BF aktuell',
+            value: breakFactor.toString(),
+            keyName: 'combat-weapon-form-preview-bf',
           ),
           WeaponReadOnlyField(
             label: 'BE-Mod',
