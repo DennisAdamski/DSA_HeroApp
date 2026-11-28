@@ -85,6 +85,7 @@ void main() {
           previousRevision: null,
         );
         await repository.saveHero(hero('h-1', 'Lokaler Alrik'));
+        await repository.warteAufUebertragungen();
 
         expect((await local.loadHeroById('h-1'))?.name, 'Lokaler Alrik');
         expect((await remote.loadHero('h-1'))?.hero?.name, 'Remote Alrik');
@@ -118,6 +119,7 @@ void main() {
           previousRevision: null,
         );
         await repository.saveHero(hero('h-1', 'Alrik lokal'));
+        await repository.warteAufUebertragungen();
         final conflictId = repository.currentStatus.openConflicts.single.id;
 
         await repository.resolveConflict(
@@ -249,6 +251,7 @@ void main() {
         await repository.saveHero(
           alrik(const <String>['elfen', 'gildenmagie']),
         );
+        await repository.warteAufUebertragungen();
 
         expect(repository.currentStatus.openConflicts, isEmpty);
         expect((await local.loadHeroById('h-1'))?.representationen, <String>[
@@ -328,6 +331,7 @@ void main() {
           previousRevision: null,
         );
         await repository.saveHero(hero('h-1', 'Alrik lokal'));
+        await repository.warteAufUebertragungen();
         final conflictId = repository.currentStatus.openConflicts.single.id;
 
         final diff = repository.conflictDiff(conflictId);
@@ -611,6 +615,7 @@ void main() {
           previousRevision: null,
         );
         await repository.saveHero(hero('h-1', 'Alrik lokal'));
+        await repository.warteAufUebertragungen();
         if (withStateDivergence) {
           await repository.saveHeroState(
             'h-1',
@@ -715,6 +720,7 @@ void main() {
 
         await remote.deleteHero('h-1', previousRevision: null);
         await repository.saveHero(hero('h-1', 'Alrik lokal'));
+        await repository.warteAufUebertragungen();
         final conflict = repository.currentStatus.openConflicts.single;
         expect(conflict.objectType, SyncObjectType.hero);
 
@@ -966,6 +972,7 @@ void main() {
       // Pushs und dem eigentlichen Write zu.
       remote.concurrentWrite = hero('h-1', 'Remote Racer');
       await repository.saveHero(hero('h-1', 'Lokaler Racer'));
+      await repository.warteAufUebertragungen();
 
       expect(repository.currentStatus.openConflicts, hasLength(1));
       expect((await remote.loadHero('h-1'))?.hero?.name, 'Remote Racer');
@@ -986,6 +993,7 @@ void main() {
 
       remote.offline = true;
       await repository.saveHero(hero('h-1', 'Alrik'));
+      await repository.warteAufUebertragungen();
 
       expect((await local.loadHeroById('h-1'))?.name, 'Alrik');
       expect(repository.currentStatus.lastFailure?.kind, SyncErrorKind.network);
