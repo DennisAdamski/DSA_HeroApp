@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 
 import 'package:dsa_heldenverwaltung/domain/combat_config.dart';
 import 'package:dsa_heldenverwaltung/ui/screens/hero_combat/weapon_editor/weapon_editor_section_card.dart';
+import 'package:dsa_heldenverwaltung/ui/screens/hero_combat/weapon_editor/weapon_readonly_field.dart';
 
 /// Bearbeitet die Basiswerte einer Waffe und darunter deren Modifikatoren.
 ///
 /// Die obere Zeile trägt die Werte der unveränderten Waffe, wie sie aus dem
 /// Katalog kommen (Würfel, TP-Wert, KK-Basis, KK-Schwelle, WM AT, WM PA,
-/// WM Ini, BF, BE). Die Zeile darunter nimmt Verbesserungen der Waffe selbst
+/// WM Ini, BF Katalog, BE). Die Zeile darunter nimmt Verbesserungen der Waffe selbst
 /// auf (z. B. meisterlich geschmiedet); jedes Mod-Feld steht unter dem
 /// Basiswert, auf den es wirkt. Boni aus Waffenmeister und Großmeister kommen
 /// zusätzlich und stehen in der Meisterschafts-Sektion.
@@ -33,6 +34,7 @@ class WeaponBasiswerteSection extends StatelessWidget {
     required this.iniModController,
     required this.iniModModController,
     required this.breakFactorController,
+    required this.breakFactorKatalogController,
     required this.breakFactorModController,
     required this.beTalentModController,
     required this.onTpDiceCountChanged,
@@ -49,8 +51,10 @@ class WeaponBasiswerteSection extends StatelessWidget {
     required this.onIniModChanged,
     required this.onIniModModChanged,
     required this.onBreakFactorChanged,
+    required this.onBreakFactorKatalogChanged,
     required this.onBreakFactorModChanged,
     required this.onBeTalentModChanged,
+    required this.abnutzung,
   });
 
   /// Nahkampf zeigt WM PA, Fernkampf nicht.
@@ -70,8 +74,12 @@ class WeaponBasiswerteSection extends StatelessWidget {
   final TextEditingController iniModController;
   final TextEditingController iniModModController;
 
-  /// Bruchfaktor der Waffe samt Abnutzung im Spiel.
+  /// Grund-Bruchfaktor der Waffe samt Abnutzung im Spiel.
   final TextEditingController breakFactorController;
+
+  /// Bruchfaktor der unveränderten Waffe laut Katalog; leer, wenn nicht
+  /// erfasst.
+  final TextEditingController breakFactorKatalogController;
 
   /// Verbesserung des Bruchfaktors durch die Waffe selbst.
   final TextEditingController breakFactorModController;
@@ -91,8 +99,15 @@ class WeaponBasiswerteSection extends StatelessWidget {
   final ValueChanged<int> onIniModChanged;
   final ValueChanged<int> onIniModModChanged;
   final ValueChanged<int> onBreakFactorChanged;
+
+  /// Meldet den Katalog-BF; `null`, wenn das Feld geleert wurde.
+  final ValueChanged<int?> onBreakFactorKatalogChanged;
   final ValueChanged<int> onBreakFactorModChanged;
   final ValueChanged<int> onBeTalentModChanged;
+
+  /// Abnutzung des Bruchfaktors gegenüber dem Katalog; `null`, wenn der
+  /// Katalog-BF nicht erfasst ist.
+  final int? abnutzung;
 
   @override
   Widget build(BuildContext context) {
@@ -156,11 +171,11 @@ class WeaponBasiswerteSection extends StatelessWidget {
                 controller: iniModController,
                 onChanged: onIniModChanged,
               ),
-              _numberField(
-                keyName: 'combat-weapon-form-bf',
-                label: 'BF',
-                controller: breakFactorController,
-                onChanged: onBreakFactorChanged,
+              _optionalNumberField(
+                keyName: 'combat-weapon-form-bf-katalog',
+                label: 'BF Katalog',
+                controller: breakFactorKatalogController,
+                onChanged: onBreakFactorKatalogChanged,
               ),
               _numberField(
                 keyName: 'combat-weapon-form-be-talent-mod',
@@ -235,11 +250,39 @@ class WeaponBasiswerteSection extends StatelessWidget {
               ),
             ],
           ),
+          const SizedBox(height: 16),
+          Text('Bruchfaktor aktuell', style: theme.textTheme.titleSmall),
+          const SizedBox(height: 2),
+          Text(
+            'Der Grund-BF startet mit dem Katalogwert und steigt durch '
+            'Abnutzung (Patzer, Bruchtest). Wirksam ist Grund-BF plus BF Mod.',
+            key: const ValueKey<String>('combat-weapon-form-bf-hint'),
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: _feldAbstand,
+            runSpacing: _feldAbstand,
+            children: [
+              _numberField(
+                keyName: 'combat-weapon-form-bf',
+                label: 'Grund-BF',
+                controller: breakFactorController,
+                onChanged: onBreakFactorChanged,
+              ),
+              WeaponReadOnlyField(
+                label: 'Abnutzung',
+                value: abnutzung == null ? '-' : _vorzeichen(abnutzung!),
+                keyName: 'combat-weapon-form-bf-abnutzung',
+              ),
+            ],
+          ),
           const SizedBox(height: 10),
           Text(
             'KK-Basis und KK-Schwelle bestimmen auch INI/GE; ihre Mods wirken '
-            'nur auf den Schaden. Der BF enthält bereits die Abnutzung im '
-            'Spiel.',
+            'nur auf den Schaden.',
             key: const ValueKey<String>('combat-weapon-form-kk-mod-hint'),
             style: theme.textTheme.bodySmall,
           ),
@@ -248,8 +291,47 @@ class WeaponBasiswerteSection extends StatelessWidget {
     );
   }
 
+  static String _vorzeichen(int wert) {
+    if (wert > 0) return '+$wert';
+    if (wert < 0) return '−${wert.abs()}';
+    return '±0';
+  }
+
   static const double _feldBreite = 132;
   static const double _feldAbstand = 10;
+
+  /// Zahlenfeld, das leer bleiben darf: Ein leeres Feld meldet `null`.
+  Widget _optionalNumberField({
+    required String keyName,
+    required String label,
+    required TextEditingController controller,
+    required ValueChanged<int?> onChanged,
+  }) {
+    return SizedBox(
+      width: _feldBreite,
+      child: TextField(
+        key: ValueKey<String>(keyName),
+        controller: controller,
+        keyboardType: TextInputType.number,
+        decoration: InputDecoration(
+          labelText: label,
+          border: const OutlineInputBorder(),
+          isDense: true,
+        ),
+        onChanged: (raw) {
+          final text = raw.trim();
+          if (text.isEmpty) {
+            onChanged(null);
+            return;
+          }
+          final parsed = int.tryParse(text);
+          if (parsed != null) {
+            onChanged(parsed);
+          }
+        },
+      ),
+    );
+  }
 
   Widget _numberField({
     required String keyName,

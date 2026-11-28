@@ -107,7 +107,12 @@ extension _WeaponEditorStateHelpers on WeaponEditorScreenState {
         )
         ? _draftWeapon.talentId.trim()
         : '';
+    // Ein leeres Feld heißt „nicht erfasst“; ein ungültiger Text lässt den
+    // Entwurfswert stehen.
+    final katalogBfText = _breakFactorKatalogController.text.trim();
     return _draftWeapon.copyWith(
+      breakFactorKatalog: int.tryParse(katalogBfText),
+      ohneBreakFactorKatalog: katalogBfText.isEmpty,
       name: _nameController.text.trim(),
       weaponType: weaponType,
       talentId: normalizedTalentId,

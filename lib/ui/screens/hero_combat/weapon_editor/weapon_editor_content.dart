@@ -130,6 +130,7 @@ extension _WeaponEditorContent on WeaponEditorScreenState {
                     iniModController: _iniModController,
                     iniModModController: _iniModModController,
                     breakFactorController: _breakFactorController,
+                    breakFactorKatalogController: _breakFactorKatalogController,
                     breakFactorModController: _breakFactorModController,
                     beTalentModController: _beTalentModController,
                     onTpDiceCountChanged: (value) => _setDraftWeapon(
@@ -167,12 +168,18 @@ extension _WeaponEditorContent on WeaponEditorScreenState {
                     onBreakFactorChanged: (value) => _setDraftWeapon(
                       _draftWeapon.copyWith(breakFactor: value),
                     ),
+                    onBreakFactorKatalogChanged: (value) => _setDraftWeapon(
+                      value == null
+                          ? _draftWeapon.copyWith(ohneBreakFactorKatalog: true)
+                          : _draftWeapon.copyWith(breakFactorKatalog: value),
+                    ),
                     onBreakFactorModChanged: (value) => _setDraftWeapon(
                       _draftWeapon.copyWith(breakFactorMod: value),
                     ),
                     onBeTalentModChanged: (value) => _setDraftWeapon(
                       _draftWeapon.copyWith(beTalentMod: value),
                     ),
+                    abnutzung: computeBruchfaktorAbnutzung(_draftWeapon),
                   ),
                   if (_draftWeapon.isRanged) ...[
                     const SizedBox(height: 12),

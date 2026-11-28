@@ -292,6 +292,8 @@ void main() {
       expect(neu.wmPaMod, 1);
       expect(neu.breakFactor, 1);
       expect(neu.breakFactorMod, -1);
+      // Der Katalogwert wird als Bezug festgehalten.
+      expect(neu.breakFactorKatalog, 1);
       expect(computeWirksamerBruchfaktor(neu), 0);
       expect(_pruefe([neu]), isEmpty);
     });

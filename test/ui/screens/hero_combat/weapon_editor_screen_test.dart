@@ -489,16 +489,16 @@ void main() {
       'combat-weapon-form-wm-at': 'combat-weapon-form-wm-at-mod',
       'combat-weapon-form-wm-pa': 'combat-weapon-form-wm-pa-mod',
       'combat-weapon-form-ini-mod': 'combat-weapon-form-ini-mod-mod',
-      'combat-weapon-form-bf': 'combat-weapon-form-bf-mod',
+      'combat-weapon-form-bf-katalog': 'combat-weapon-form-bf-mod',
     };
     for (final paar in paare.entries) {
       expect(links(paar.value), links(paar.key), reason: paar.key);
       expect(oben(paar.value), greaterThan(oben(paar.key)), reason: paar.key);
     }
-    // BE gehört zu den Basiswerten und steht in derselben Zeile wie BF.
+    // BE gehört zu den Basiswerten und steht in derselben Zeile wie BF Katalog.
     expect(
       oben('combat-weapon-form-be-talent-mod'),
-      oben('combat-weapon-form-bf'),
+      oben('combat-weapon-form-bf-katalog'),
     );
   });
 
@@ -532,5 +532,85 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(bf(), '4');
+  });
+
+  testWidgets('Katalog-BF und Abnutzung werden getrennt geführt', (
+    tester,
+  ) async {
+    MainWeaponSlot? saved;
+    await pumpEditor(
+      tester,
+      initialWeapon: const MainWeaponSlot(
+        name: 'Kurzschwert',
+        talentId: 'tal_nah',
+        weaponType: 'Kurzschwert',
+        breakFactor: 3,
+        breakFactorKatalog: 3,
+      ),
+      onSaved: (slot) => saved = slot,
+    );
+
+    String abnutzung() => tester
+        .widget<Text>(
+          find.byKey(const ValueKey<String>('combat-weapon-form-bf-abnutzung')),
+        )
+        .data!;
+    expect(abnutzung(), '±0');
+
+    // Der Grund-BF steigt, der Katalogwert bleibt.
+    await tester.enterText(
+      find.byKey(const ValueKey<String>('combat-weapon-form-bf')),
+      '5',
+    );
+    await tester.pumpAndSettle();
+    expect(abnutzung(), '+2');
+
+    await tester.tap(
+      find.byKey(const ValueKey<String>('combat-weapon-form-save')),
+    );
+    await tester.pumpAndSettle();
+    expect(saved!.breakFactor, 5);
+    expect(saved!.breakFactorKatalog, 3);
+  });
+
+  testWidgets('Leerer Katalog-BF bleibt unerfasst und lässt sich löschen', (
+    tester,
+  ) async {
+    MainWeaponSlot? saved;
+    await pumpEditor(
+      tester,
+      initialWeapon: const MainWeaponSlot(
+        name: 'Kurzschwert',
+        talentId: 'tal_nah',
+        weaponType: 'Kurzschwert',
+        breakFactor: 3,
+      ),
+      onSaved: (slot) => saved = slot,
+    );
+
+    String abnutzung() => tester
+        .widget<Text>(
+          find.byKey(const ValueKey<String>('combat-weapon-form-bf-abnutzung')),
+        )
+        .data!;
+    final katalog = find.byKey(
+      const ValueKey<String>('combat-weapon-form-bf-katalog'),
+    );
+    expect(abnutzung(), '-');
+
+    await tester.enterText(katalog, '2');
+    await tester.pumpAndSettle();
+    expect(abnutzung(), '+1');
+
+    await tester.enterText(katalog, '');
+    await tester.pumpAndSettle();
+    expect(abnutzung(), '-');
+
+    await tester.tap(
+      find.byKey(const ValueKey<String>('combat-weapon-form-save')),
+    );
+    await tester.pumpAndSettle();
+    expect(saved!.breakFactorKatalog, isNull);
+    expect(saved!.toJson().containsKey('breakFactorKatalog'), isFalse);
   });
 }

@@ -37,6 +37,7 @@ void main() {
       expect(slot.combatType, WeaponCombatType.melee);
       expect(slot.talentId, 'tal_dolche');
       expect(slot.breakFactor, -2);
+      expect(slot.breakFactorKatalog, -2);
       expect(slot.distanceClass, 'HN');
       expect(slot.kkBase, 12);
       expect(slot.kkThreshold, 4);
@@ -82,6 +83,8 @@ void main() {
       expect(slot.combatType, WeaponCombatType.ranged);
       expect(slot.talentId, 'tal_bogen');
       expect(slot.breakFactor, 0);
+      // Ohne BF im Katalog bleibt der Katalogwert unerfasst.
+      expect(slot.breakFactorKatalog, isNull);
       expect(slot.rangedProfile.reloadTime, 2);
       expect(slot.rangedProfile.distanceBands.length, 5);
       expect(slot.rangedProfile.distanceBands[0].label, '5');
