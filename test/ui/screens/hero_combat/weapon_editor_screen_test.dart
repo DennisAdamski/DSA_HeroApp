@@ -75,7 +75,11 @@ void main() {
     );
   }
 
-  CombatPreviewStats previewFor(MainWeaponSlot slot) {
+  CombatPreviewStats previewFor(
+    MainWeaponSlot slot, {
+    List<WaffenmeisterConfig> waffenmeisterschaften =
+        const <WaffenmeisterConfig>[],
+  }) {
     return computeCombatPreviewStats(
       buildHero(),
       const HeroState(
@@ -87,6 +91,7 @@ void main() {
       overrideConfig: CombatConfig(
         weapons: <MainWeaponSlot>[slot],
         selectedWeaponIndex: 0,
+        waffenmeisterschaften: waffenmeisterschaften,
       ),
       catalogTalents: combatTalents,
     );
@@ -98,6 +103,7 @@ void main() {
     bool isNew = false,
     ValueChanged<MainWeaponSlot>? onSaved,
     VoidCallback? onCancel,
+    CombatPreviewStats Function(MainWeaponSlot slot)? previewBuilder,
   }) async {
     await tester.pumpWidget(
       ProviderScope(
@@ -109,7 +115,7 @@ void main() {
               combatTalents: combatTalents,
               effectiveAttributes: buildHero().attributes,
               catalogWeapons: catalogWeapons,
-              previewBuilder: previewFor,
+              previewBuilder: previewBuilder ?? previewFor,
               showAppBar: false,
               onSaved: onSaved,
               onCancel: onCancel,
@@ -327,5 +333,88 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Ungespeicherte'), findsOneWidget);
+  });
+
+  testWidgets('hides mastery section without matching Waffenmeister', (
+    tester,
+  ) async {
+    await pumpEditor(
+      tester,
+      initialWeapon: const MainWeaponSlot(
+        name: 'Kurzschwert',
+        talentId: 'tal_nah',
+        weaponType: 'Kurzschwert',
+      ),
+    );
+
+    expect(
+      find.byKey(const ValueKey<String>('combat-weapon-form-meisterschaft')),
+      findsNothing,
+    );
+  });
+
+  testWidgets('shows Waffenmeister bonuses that the preview includes', (
+    tester,
+  ) async {
+    const meisterschaften = <WaffenmeisterConfig>[
+      WaffenmeisterConfig(
+        talentId: 'tal_nah',
+        weaponType: 'Kurzschwert',
+        bonuses: <WaffenmeisterBonus>[
+          WaffenmeisterBonus(
+            type: WaffenmeisterBonusType.atWmBonus,
+            value: 2,
+          ),
+          WaffenmeisterBonus(
+            type: WaffenmeisterBonusType.paWmBonus,
+            value: 1,
+          ),
+          WaffenmeisterBonus(
+            type: WaffenmeisterBonusType.iniBonus,
+            value: 1,
+          ),
+          WaffenmeisterBonus(type: WaffenmeisterBonusType.tpKkReduction),
+          WaffenmeisterBonus(
+            type: WaffenmeisterBonusType.maneuverReduction,
+            targetManeuver: 'Finte',
+            value: 2,
+          ),
+        ],
+      ),
+    ];
+    const weapon = MainWeaponSlot(
+      name: 'Kurzschwert',
+      talentId: 'tal_nah',
+      weaponType: 'Kurzschwert',
+      kkBase: 11,
+      kkThreshold: 4,
+    );
+    await pumpEditor(
+      tester,
+      initialWeapon: weapon,
+      previewBuilder: (slot) =>
+          previewFor(slot, waffenmeisterschaften: meisterschaften),
+    );
+
+    final section = find.byKey(
+      const ValueKey<String>('combat-weapon-form-meisterschaft'),
+    );
+    await tester.ensureVisible(section);
+    expect(section, findsOneWidget);
+    expect(find.text('Waffenmeister (Kurzschwert)'), findsOneWidget);
+
+    String wert(String keyName) =>
+        tester.widget<Text>(find.byKey(ValueKey<String>(keyName))).data!;
+    expect(wert('combat-weapon-form-meister-at'), '+2');
+    expect(wert('combat-weapon-form-meister-pa'), '+1');
+    expect(wert('combat-weapon-form-meister-ini'), '+1');
+    expect(wert('combat-weapon-form-meister-tpkk'), '−1/−1');
+    expect(find.text('• Finte um 2 erleichtert'), findsOneWidget);
+
+    // Die Vorschau rechnet dieselben Boni ein.
+    final ohne = previewFor(weapon);
+    final mit = previewFor(weapon, waffenmeisterschaften: meisterschaften);
+    expect(mit.at - ohne.at, 2);
+    expect(wert('combat-weapon-form-preview-at'), mit.at.toString());
   });
 }

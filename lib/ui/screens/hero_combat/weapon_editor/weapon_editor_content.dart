@@ -201,6 +201,7 @@ extension _WeaponEditorContent on WeaponEditorScreenState {
                       onRemoveProjectile: _removeProjectile,
                     ),
                   ],
+                  WeaponMeisterschaftSection(preview: preview),
                   const SizedBox(height: 12),
                   WeaponPreviewSection(preview: preview),
                 ],
