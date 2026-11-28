@@ -110,6 +110,7 @@ void main() {
     b = _TorGeraet(cloud);
     final bundle = ladeBestandsheld(Bestandsheld.kriegerNormal);
     await a.repo.saveHero(bundle.hero);
+    await a.repo.warteAufUebertragungen();
     await a.repo.saveHeroState(bundle.hero.id, bundle.state);
     await a.repo.warteAufUebertragungen();
     await a.repo.syncNow();
@@ -126,9 +127,11 @@ void main() {
     b.remote.offline = true;
     final bHeld = (await b.lokal.loadHeroById(_krieger))!;
     await b.repo.saveHero(bHeld.copyWith(dukaten: '111'));
+    await b.repo.warteAufUebertragungen();
     b.remote.offline = false;
     final aHeld = (await a.lokal.loadHeroById(_krieger))!;
     await a.repo.saveHero(aHeld.copyWith(name: 'Neuer Name'));
+    await a.repo.warteAufUebertragungen();
   }
 
   group('Speichern während der stillen Zusammenführung (SYNC-01)', () {
@@ -245,6 +248,7 @@ void main() {
     final held = (await b.lokal.loadHeroById(_krieger))!;
 
     await b.repo.saveHero(held.copyWith(dukaten: '222'));
+    await b.repo.warteAufUebertragungen();
 
     expect((await b.lokal.loadHeroById(_krieger))!.dukaten, '222');
     expect(b.repo.currentStatus.lastFailure, isNotNull);

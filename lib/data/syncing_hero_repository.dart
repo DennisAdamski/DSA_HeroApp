@@ -144,6 +144,13 @@ class SyncingHeroRepository
     nachLauf: _uebernimmZurueckgestelltenZustand,
   );
 
+  /// Bogen-Uploads je Held, wie [_zustandsUploads]: Das Speichern wartet
+  /// nicht auf die Cloud, schnelle Folgen ergeben höchstens zwei
+  /// Übertragungen. Online-Stände, die währenddessen eintreffen, bewertet die
+  /// Abgleichsreihenfolge ohnehin nach dem Upload; ein lokal voraus liegender
+  /// Stand bleibt bei unveränderter Revision stehen.
+  final GebuendelteLaeufe _heldUploads = GebuendelteLaeufe();
+
   /// Online-Stände, die während eines Zustands-Uploads eintrafen, je Held
   /// der neueste. Sie werden erst nach dem Upload bewertet: Solange er läuft,
   /// ist der lokale Stand der Übertragung voraus, und das Echo des eigenen
@@ -632,6 +639,8 @@ class SyncingHeroRepository
   }
 
   Future<int> _syncHeroes() async {
+    // Erst laufende Uploads abwarten: sonst sähe der Abgleich ihre Echos.
+    await _heldUploads.warteAufAlle();
     final records = await remote.loadAllHeroes();
     final applyFailures = await _applyRemoteHeroRecords(records);
 
@@ -1943,6 +1952,17 @@ class SyncingHeroRepository
     return local.loadHeroState(heroId);
   }
 
+  /// Speichert den Helden lokal und überträgt ihn im Hintergrund.
+  ///
+  /// Die Zukunft endet nach dem **lokalen** Speichern, wie bei
+  /// [saveHeroState]: Bogenänderungen laufen je Held nacheinander
+  /// (`reiheBogenvorgangEin`), und eine Übertragung braucht als Transaktion
+  /// den Server. Warten alle darauf, stauen sich Münz- und Mengenschritte am
+  /// Spieltisch hinter dem Netz, und eine Änderung im Inventar erscheint erst
+  /// Sekunden später, offline gar nicht. Die Übertragung nimmt den neuesten
+  /// lokalen Stand ([GebuendelteLaeufe]); Fehler landen im Sync-Status, und
+  /// [syncNow] holt den Upload nach. Auf die Übertragung warten:
+  /// [warteAufUebertragungen].
   @override
   Future<void> saveHero(HeroSheet hero) async {
     final stamped = hero.copyWith(lastModified: DateTime.now().toUtc());
@@ -1951,10 +1971,40 @@ class SyncingHeroRepository
       heroId: hero.id,
       vorgang: () => local.saveHero(stamped),
     );
-    await _pushRemoteBestEffort(
-      () => _pushHeroIfSafe(hero.id),
-      context: 'Held ${hero.id} konnte nicht in die Cloud uebertragen werden',
+    unawaited(
+      _heldUploads.stosseAn(hero.id, () => _ladeHeldHochImHintergrund(hero.id)),
     );
+  }
+
+  // Überträgt den frisch geladenen lokalen Helden ohne Aufrufer: jeder Fehler
+  // wird gemeldet und im Sync-Status vermerkt, nie geworfen. Der nächste
+  // [syncNow] holt einen gescheiterten Upload nach.
+  Future<void> _ladeHeldHochImHintergrund(String heroId) async {
+    try {
+      await _pushRemoteBestEffort(
+        () => _pushHeroIfSafe(heroId),
+        context: 'Held $heroId konnte nicht in die Cloud uebertragen werden',
+      );
+    } on Object catch (error, stackTrace) {
+      FlutterError.reportError(
+        FlutterErrorDetails(
+          exception: error,
+          stack: stackTrace,
+          library: 'syncing_hero_repository',
+          context: ErrorDescription(
+            'Held $heroId konnte nicht in die Cloud uebertragen werden',
+          ),
+        ),
+      );
+      _emitStatus(
+        _status.copyWith(
+          lastFailure: SyncFailure.fromError(
+            error,
+            occurredAt: DateTime.now().toUtc(),
+          ),
+        ),
+      );
+    }
   }
 
   /// Speichert den Zustand lokal und überträgt ihn im Hintergrund.
@@ -1989,7 +2039,14 @@ class SyncingHeroRepository
   ///
   /// Für Abläufe, die danach die Cloud lesen (Tests, Abmelden).
   @override
-  Future<void> warteAufUebertragungen() => _zustandsUploads.warteAufAlle();
+  Future<void> warteAufUebertragungen() async {
+    // Ein Bogen-Upload kann keinen Zustands-Upload anstoßen und umgekehrt;
+    // trotzdem so lange, bis beide leer sind.
+    while (_heldUploads.laeuftEtwas || _zustandsUploads.laeuftEtwas) {
+      await _heldUploads.warteAufAlle();
+      await _zustandsUploads.warteAufAlle();
+    }
+  }
 
   // Überträgt den neuesten lokalen Zustand; Fehler reicht er weiter.
   Future<void> _ladeZustandHoch(String heroId) {

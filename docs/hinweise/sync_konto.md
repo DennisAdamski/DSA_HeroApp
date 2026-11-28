@@ -127,6 +127,15 @@ harten Regeln und den Themenindex.
   `test/data/sync_gleichzeitige_abgleiche_test.dart`.
 - Ein Übertragungsfehler lässt `saveHero` nie scheitern, gleich welchen Typs:
   Der lokale Stand ist dann schon gespeichert, der Fehler steht im Sync-Status.
+- `saveHero` endet wie `saveHeroState` nach dem **lokalen** Speichern; der
+  Upload läuft je Held gebündelt im Hintergrund (`_heldUploads`,
+  `GebuendelteLaeufe`). Früher wartete jedes Speichern auf die
+  Upload-Transaktion, und weil Bogenänderungen je Held nacheinander laufen
+  (`reiheBogenvorgangEin`), stauten sich Münzschritte in „Dabei“ und
+  Inventaränderungen hinter dem Netz (offline endlos). `syncNow`,
+  Konfliktentscheidungen und Tests warten über `warteAufUebertragungen` auf
+  beide Upload-Arten; Tests, die nach `saveHero` den Online-Stand prüfen,
+  rufen es vorher auf (`test/data/bogen_schnell_aendern_sync_test.dart`).
 - Entscheidungen zu Offline-Helden (`Offline-Held: …`-Konflikte beim Wechsel in
   ein Konto) müssen persistiert werden, sonst wiederholt sich die Frage bei
   jedem Start: die Konfliktliste lebt nur im Speicher und keiner der drei
