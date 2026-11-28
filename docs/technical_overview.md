@@ -3801,6 +3801,12 @@ ueber die Settings-Katalogverwaltung bearbeitet.
   `heroComputedProvider` an `computeCombatPreviewStats` durch. Kampfwerte,
   Waffentabelle und Waffeneditor rechnen damit dieselben Werte wie Inspector
   und Spielansicht; vorher fehlten dort die Wunden.
+- Der Waffeneditor zeigt über der Vorschau die Sektion
+  `WeaponMeisterschaftSection` (`hero_combat/weapon_editor/`): AT-/PA-WM-,
+  INI- und TP/KK-Boni aus Waffenmeister und Waffen-Großmeister sowie deren
+  Wirkungen und Spieltisch-Hinweise. Sie rechnet nichts, sondern liest
+  `CombatPreviewStats.meisterschaft` und die `waffenmeister*`-Felder; die
+  Boni stecken bereits in den Vorschauwerten.
 - Prüfung: `test/rules/kampf_aenderung_rules_test.dart`,
   `test/ui/combat/kampf_frisch_schreiben_test.dart` (mit
   `BogenTestRepository`) und `test/ui/combat/kampfvorschau_wunden_test.dart`.
