@@ -61,6 +61,21 @@ class _HaengtBeimZustand implements HeroRepository {
       _innen.watchHeroState(heroId);
 }
 
+/// Wartet, bis [bedingung] gilt; scheitert nach [zeitlimit] mit [beschreibung].
+Future<void> _warteBis(
+  Future<bool> Function() bedingung,
+  String beschreibung, {
+  Duration zeitlimit = const Duration(seconds: 10),
+}) async {
+  final ende = DateTime.now().add(zeitlimit);
+  while (!await bedingung()) {
+    if (DateTime.now().isAfter(ende)) {
+      fail('Zeitüberschreitung: $beschreibung');
+    }
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+  }
+}
+
 void main() {
   late GeteilteCloud cloud;
   late SyncTestGeraet a;
@@ -198,9 +213,15 @@ void main() {
         maxHelden: 5,
       ).importiere(bundle, neuAnlegen: false),
     );
-    await pumpEventQueue();
+    // Der Import schreibt in echte Hive-Dateien, der Bogen-Upload läuft im
+    // Hintergrund: Auf die Bedingung warten statt auf eine feste Zahl von
+    // Ereignisrunden, sonst hängt der Test von der Geschwindigkeit des
+    // Runners ab.
+    await _warteBis(
+      () async => (await cloud.loadHero(_krieger))?.hero != null,
+      'Der Bogen des importierten Helden erreicht die Cloud.',
+    );
     expect(await a.lokal.loadHeroState(_krieger), isNull);
-    expect((await cloud.loadHero(_krieger))?.hero, isNotNull);
 
     // Neustart: Wiederanlauf auf dem lokalen Speicher, dann Abgleich.
     await a.neustart();
