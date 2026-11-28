@@ -48,6 +48,16 @@ int computeWirksamerBruchfaktor(MainWeaponSlot slot) {
   return slot.breakFactor + slot.breakFactorMod;
 }
 
+/// Abnutzung der Waffe: um wie viel der Grund-BF ([MainWeaponSlot.breakFactor])
+/// über dem Katalog-BF ([MainWeaponSlot.breakFactorKatalog]) liegt.
+///
+/// `null`, solange der Katalog-BF nicht erfasst ist. Eine Verbesserung der
+/// Waffe ([MainWeaponSlot.breakFactorMod]) zählt nicht als Abnutzung.
+int? computeBruchfaktorAbnutzung(MainWeaponSlot slot) {
+  final katalog = slot.breakFactorKatalog;
+  return katalog == null ? null : slot.breakFactor - katalog;
+}
+
 /// Grund-BF, mit dem [slot] den wirksamen Bruchfaktor [wirksam] erreicht.
 ///
 /// Gegenstück zu [computeWirksamerBruchfaktor] für Schreibwege, die den

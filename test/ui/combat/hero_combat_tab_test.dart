@@ -1369,7 +1369,7 @@ void main() {
     await openWeaponDialogByText(tester, text: 'Kurzschwert');
 
     expect(find.text('Stammdaten'), findsOneWidget);
-    expect(find.text('Schadensprofil'), findsOneWidget);
+    expect(find.text('Basiswerte'), findsOneWidget);
     expect(find.text('Modifikatoren'), findsOneWidget);
     expect(find.text('Vorschau'), findsOneWidget);
   });

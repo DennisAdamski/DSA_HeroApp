@@ -817,6 +817,7 @@ desselben Feldes entspricht; abweichende Einträge bleiben stehen.
 | `kkThresholdMod` | `int` | Verbesserung der KK-Schwelle durch die Waffe selbst (z. B. `-1`); wirkt nur auf TP/KK, nur geschrieben, wenn belegt |
 | `katalogAbgleichAkzeptiert` | `String` | Bestätigte Abweichung der Grundwerte vom Katalog, Schlüssel `<Katalogname>\|<Kürzel> <Waffe>:<Katalog>;…` (z. B. `Schwert\|TP/KK 11/2:12/3;TP 1W6+5:1W6+4`); nur geschrieben, wenn belegt |
 | `breakFactor` | `int` | Grund-Bruchfaktor der Waffe samt Abnutzung im Spiel; wirksam ist `breakFactor + breakFactorMod` (`computeWirksamerBruchfaktor`) |
+| `breakFactorKatalog` | `int?` | BF der unveränderten Waffe laut Katalog (ohne Abnutzung und Verbesserung); `null` = nicht erfasst, nur geschrieben, wenn belegt. Gesetzt bei Anlage aus dem Katalog und bei der Katalogübernahme; die Abnutzung ist `breakFactor - breakFactorKatalog` (`computeBruchfaktorAbnutzung`), Regeln rechnen weiter mit `breakFactor` |
 | `breakFactorMod` | `int` | Verbesserung des BF durch die Waffe selbst (z. B. meisterlich geschmiedet `-1`); nur geschrieben, wenn belegt |
 | `tpDiceCount` | `int` | Anzahl TP-Würfel |
 | `tpDiceSides` | `int` (= 6) | Seiten des TP-Würfels (immer 6) |

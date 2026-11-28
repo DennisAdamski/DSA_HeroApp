@@ -500,6 +500,7 @@ MainWeaponSlot _uebernimm(
       final kat = katalog.bf!;
       return slot.copyWith(
         breakFactor: kat,
+        breakFactorKatalog: kat,
         breakFactorMod: slot.breakFactorMod + slot.breakFactor - kat,
       );
   }

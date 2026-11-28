@@ -184,7 +184,7 @@ class WeaponBasicInfoSection extends StatelessWidget {
                     ),
                     contentPadding: EdgeInsets.zero,
                     dense: true,
-                    title: const Text('Einhändig'),
+                    title: Text(isOneHanded ? 'Einhändig' : 'Beidhändig'),
                     value: isOneHanded,
                     onChanged: onOneHandedChanged,
                   ),
@@ -199,21 +199,26 @@ class WeaponBasicInfoSection extends StatelessWidget {
             value: isArtifact,
             onChanged: onArtifactChanged,
           ),
-          TextField(
-            key: const ValueKey<String>(
-              'combat-weapon-form-artifact-description',
+          // Die Beschreibung braucht es nur, wenn die Waffe ein Artefakt ist.
+          // Der Text bleibt beim Ausschalten im Entwurf erhalten.
+          if (isArtifact)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: TextField(
+                key: const ValueKey<String>(
+                  'combat-weapon-form-artifact-description',
+                ),
+                controller: artifactDescriptionController,
+                minLines: 2,
+                maxLines: 4,
+                decoration: const InputDecoration(
+                  labelText: 'Artefaktbeschreibung',
+                  border: OutlineInputBorder(),
+                ),
+                onChanged: (value) =>
+                    onArtifactDescriptionChanged(value.trim()),
+              ),
             ),
-            controller: artifactDescriptionController,
-            enabled: isArtifact,
-            minLines: 2,
-            maxLines: 4,
-            decoration: const InputDecoration(
-              labelText: 'Artefaktbeschreibung',
-              border: OutlineInputBorder(),
-            ),
-            onChanged: (value) => onArtifactDescriptionChanged(value.trim()),
-          ),
-          const SizedBox(height: 12),
           SwitchListTile(
             key: const ValueKey<String>('combat-weapon-form-geweiht'),
             contentPadding: EdgeInsets.zero,
@@ -221,20 +226,23 @@ class WeaponBasicInfoSection extends StatelessWidget {
             value: isGeweiht,
             onChanged: onGeweihtChanged,
           ),
-          TextField(
-            key: const ValueKey<String>(
-              'combat-weapon-form-geweiht-description',
+          if (isGeweiht)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: TextField(
+                key: const ValueKey<String>(
+                  'combat-weapon-form-geweiht-description',
+                ),
+                controller: geweihtDescriptionController,
+                minLines: 2,
+                maxLines: 4,
+                decoration: const InputDecoration(
+                  labelText: 'Beschreibung (geweiht)',
+                  border: OutlineInputBorder(),
+                ),
+                onChanged: (value) => onGeweihtDescriptionChanged(value.trim()),
+              ),
             ),
-            controller: geweihtDescriptionController,
-            enabled: isGeweiht,
-            minLines: 2,
-            maxLines: 4,
-            decoration: const InputDecoration(
-              labelText: 'Beschreibung (geweiht)',
-              border: OutlineInputBorder(),
-            ),
-            onChanged: (value) => onGeweihtDescriptionChanged(value.trim()),
-          ),
         ],
       ),
     );

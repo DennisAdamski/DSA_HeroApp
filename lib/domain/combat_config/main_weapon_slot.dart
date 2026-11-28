@@ -22,6 +22,7 @@ class MainWeaponSlot {
     this.kkThresholdMod = 0,
     this.katalogAbgleichAkzeptiert = '',
     this.breakFactor = 0,
+    this.breakFactorKatalog,
     this.breakFactorMod = 0,
     this.tpDiceCount = 1,
     this.tpDiceSides = 6,
@@ -111,8 +112,18 @@ class MainWeaponSlot {
 
   /// Grund-Bruchfaktor der Waffe (Waffentabelle, samt Abnutzung im Spiel).
   ///
-  /// Der wirksame BF ist [breakFactor] + [breakFactorMod].
+  /// Der wirksame BF ist [breakFactor] + [breakFactorMod]. Die Abnutzung
+  /// ergibt sich aus dem Abstand zu [breakFactorKatalog].
   final int breakFactor;
+
+  /// Bruchfaktor der unveränderten Waffe laut Katalog, ohne Abnutzung und
+  /// ohne Verbesserung der Waffe.
+  ///
+  /// `null`, solange er nicht erfasst ist (Bestandswaffen, freie Waffen,
+  /// Katalog ohne einzelne Zahl). Reiner Bezugswert: Regeln rechnen weiter
+  /// mit [breakFactor]; die Abnutzung ist `breakFactor - breakFactorKatalog`
+  /// (`computeBruchfaktorAbnutzung`). Wird nur geschrieben, wenn belegt.
+  final int? breakFactorKatalog;
 
   /// Veraenderung des Bruchfaktors durch die Waffe selbst, z. B. `-1` fuer
   /// eine meisterlich geschmiedete Klinge. Nur geschrieben, wenn belegt.
@@ -200,6 +211,7 @@ class MainWeaponSlot {
     'kkThresholdMod',
     'katalogAbgleichAkzeptiert',
     'breakFactor',
+    'breakFactorKatalog',
     'breakFactorMod',
     'tpDiceCount',
     'tpDiceSides',
@@ -236,6 +248,8 @@ class MainWeaponSlot {
   /// Gibt eine Kopie mit selektiv ueberschriebenen Feldern zurueck.
   ///
   /// Hinweis: [tpDiceSides] ist immer 6 und wird ignoriert.
+  /// [ohneBreakFactorKatalog] löscht den Katalog-BF wieder (`null` in
+  /// [breakFactorKatalog] heißt sonst „unverändert“).
   MainWeaponSlot copyWith({
     String? id,
     String? inventarInstanzId,
@@ -250,6 +264,7 @@ class MainWeaponSlot {
     int? kkThresholdMod,
     String? katalogAbgleichAkzeptiert,
     int? breakFactor,
+    int? breakFactorKatalog,
     int? breakFactorMod,
     int? tpDiceCount,
     int? tpDiceSides,
@@ -270,6 +285,7 @@ class MainWeaponSlot {
     RangedWeaponProfile? rangedProfile,
     Map<String, Object?>? unbekannteFelder,
     Map<String, Object?>? unbekannteEnumWerte,
+    bool ohneBreakFactorKatalog = false,
   }) {
     return MainWeaponSlot(
       id: id ?? this.id,
@@ -286,6 +302,9 @@ class MainWeaponSlot {
       katalogAbgleichAkzeptiert:
           katalogAbgleichAkzeptiert ?? this.katalogAbgleichAkzeptiert,
       breakFactor: breakFactor ?? this.breakFactor,
+      breakFactorKatalog: ohneBreakFactorKatalog
+          ? null
+          : (breakFactorKatalog ?? this.breakFactorKatalog),
       breakFactorMod: breakFactorMod ?? this.breakFactorMod,
       tpDiceCount: tpDiceCount ?? this.tpDiceCount,
       // W6 ist im aktuellen Hausregel-Waffenfluss fest.
@@ -334,6 +353,8 @@ class MainWeaponSlot {
         if (katalogAbgleichAkzeptiert.isNotEmpty)
           'katalogAbgleichAkzeptiert': katalogAbgleichAkzeptiert,
         'breakFactor': breakFactor,
+        if (breakFactorKatalog != null)
+          'breakFactorKatalog': breakFactorKatalog,
         if (breakFactorMod != 0) 'breakFactorMod': breakFactorMod,
         'tpDiceCount': tpDiceCount,
         // Als W6 persistiert fuer Schema-Kompatibilitaet.
@@ -399,6 +420,7 @@ class MainWeaponSlot {
       kkThresholdMod: getInt('kkThresholdMod', 0),
       katalogAbgleichAkzeptiert: getString('katalogAbgleichAkzeptiert'),
       breakFactor: getInt('breakFactor', 0),
+      breakFactorKatalog: (json['breakFactorKatalog'] as num?)?.toInt(),
       breakFactorMod: getInt('breakFactorMod', 0),
       tpDiceCount: getInt('tpDiceCount', 1),
       tpDiceSides: 6,

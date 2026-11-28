@@ -114,7 +114,8 @@ extension _WeaponEditorContent on WeaponEditorScreenState {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  WeaponDamageSection(
+                  WeaponBasiswerteSection(
+                    combatType: _draftWeapon.combatType,
                     tpDiceCountController: _tpDiceCountController,
                     tpFlatController: _tpFlatController,
                     tpFlatModController: _tpFlatModController,
@@ -122,6 +123,16 @@ extension _WeaponEditorContent on WeaponEditorScreenState {
                     kkThresholdController: _kkThresholdController,
                     kkBaseModController: _kkBaseModController,
                     kkThresholdModController: _kkThresholdModController,
+                    wmAtController: _wmAtController,
+                    wmAtModController: _wmAtModController,
+                    wmPaController: _wmPaController,
+                    wmPaModController: _wmPaModController,
+                    iniModController: _iniModController,
+                    iniModModController: _iniModModController,
+                    breakFactorController: _breakFactorController,
+                    breakFactorKatalogController: _breakFactorKatalogController,
+                    breakFactorModController: _breakFactorModController,
+                    beTalentModController: _beTalentModController,
                     onTpDiceCountChanged: (value) => _setDraftWeapon(
                       _draftWeapon.copyWith(tpDiceCount: value < 1 ? 1 : value),
                     ),
@@ -141,30 +152,6 @@ extension _WeaponEditorContent on WeaponEditorScreenState {
                     onKkThresholdModChanged: (value) => _setDraftWeapon(
                       _draftWeapon.copyWith(kkThresholdMod: value),
                     ),
-                  ),
-                  const SizedBox(height: 12),
-                  WeaponModifiersSection(
-                    combatType: _draftWeapon.combatType,
-                    breakFactorController: _breakFactorController,
-                    breakFactorModController: _breakFactorModController,
-                    iniModController: _iniModController,
-                    iniModModController: _iniModModController,
-                    wmAtController: _wmAtController,
-                    wmAtModController: _wmAtModController,
-                    wmPaController: _wmPaController,
-                    wmPaModController: _wmPaModController,
-                    beTalentModController: _beTalentModController,
-                    onBreakFactorChanged: (value) => _setDraftWeapon(
-                      _draftWeapon.copyWith(breakFactor: value),
-                    ),
-                    onBreakFactorModChanged: (value) => _setDraftWeapon(
-                      _draftWeapon.copyWith(breakFactorMod: value),
-                    ),
-                    onIniModChanged: (value) =>
-                        _setDraftWeapon(_draftWeapon.copyWith(iniMod: value)),
-                    onIniModModChanged: (value) => _setDraftWeapon(
-                      _draftWeapon.copyWith(iniModMod: value),
-                    ),
                     onWmAtChanged: (value) =>
                         _setDraftWeapon(_draftWeapon.copyWith(wmAt: value)),
                     onWmAtModChanged: (value) =>
@@ -173,9 +160,26 @@ extension _WeaponEditorContent on WeaponEditorScreenState {
                         _setDraftWeapon(_draftWeapon.copyWith(wmPa: value)),
                     onWmPaModChanged: (value) =>
                         _setDraftWeapon(_draftWeapon.copyWith(wmPaMod: value)),
+                    onIniModChanged: (value) =>
+                        _setDraftWeapon(_draftWeapon.copyWith(iniMod: value)),
+                    onIniModModChanged: (value) => _setDraftWeapon(
+                      _draftWeapon.copyWith(iniModMod: value),
+                    ),
+                    onBreakFactorChanged: (value) => _setDraftWeapon(
+                      _draftWeapon.copyWith(breakFactor: value),
+                    ),
+                    onBreakFactorKatalogChanged: (value) => _setDraftWeapon(
+                      value == null
+                          ? _draftWeapon.copyWith(ohneBreakFactorKatalog: true)
+                          : _draftWeapon.copyWith(breakFactorKatalog: value),
+                    ),
+                    onBreakFactorModChanged: (value) => _setDraftWeapon(
+                      _draftWeapon.copyWith(breakFactorMod: value),
+                    ),
                     onBeTalentModChanged: (value) => _setDraftWeapon(
                       _draftWeapon.copyWith(beTalentMod: value),
                     ),
+                    abnutzung: computeBruchfaktorAbnutzung(_draftWeapon),
                   ),
                   if (_draftWeapon.isRanged) ...[
                     const SizedBox(height: 12),
@@ -203,7 +207,10 @@ extension _WeaponEditorContent on WeaponEditorScreenState {
                   ],
                   WeaponMeisterschaftSection(preview: preview),
                   const SizedBox(height: 12),
-                  WeaponPreviewSection(preview: preview),
+                  WeaponPreviewSection(
+                    preview: preview,
+                    breakFactor: computeWirksamerBruchfaktor(previewWeapon),
+                  ),
                 ],
               ),
             ),

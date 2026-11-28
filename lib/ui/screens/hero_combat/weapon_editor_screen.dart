@@ -7,12 +7,12 @@ import 'package:dsa_heldenverwaltung/domain/attributes.dart';
 import 'package:dsa_heldenverwaltung/domain/combat_config.dart';
 import 'package:dsa_heldenverwaltung/domain/validation/weapon_validation.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/combat_rules.dart';
+import 'package:dsa_heldenverwaltung/rules/derived/waffen_rules.dart';
 import 'package:dsa_heldenverwaltung/ui/config/adaptive_dialog.dart';
 import 'package:dsa_heldenverwaltung/ui/screens/hero_combat/weapon_editor/weapon_basic_info_section.dart';
-import 'package:dsa_heldenverwaltung/ui/screens/hero_combat/weapon_editor/weapon_damage_section.dart';
+import 'package:dsa_heldenverwaltung/ui/screens/hero_combat/weapon_editor/weapon_basiswerte_section.dart';
 import 'package:dsa_heldenverwaltung/ui/screens/hero_combat/weapon_editor/weapon_editor_helpers.dart';
 import 'package:dsa_heldenverwaltung/ui/screens/hero_combat/weapon_editor/weapon_meisterschaft_section.dart';
-import 'package:dsa_heldenverwaltung/ui/screens/hero_combat/weapon_editor/weapon_modifiers_section.dart';
 import 'package:dsa_heldenverwaltung/ui/screens/hero_combat/weapon_editor/weapon_projectile_editor_dialog.dart';
 import 'package:dsa_heldenverwaltung/ui/screens/hero_combat/weapon_editor/weapon_preview_section.dart';
 import 'package:dsa_heldenverwaltung/ui/screens/hero_combat/weapon_editor/weapon_ranged_section.dart';
@@ -59,6 +59,7 @@ class WeaponEditorScreenState extends ConsumerState<WeaponEditorScreen> {
   late final TextEditingController _nameController;
   late final TextEditingController _distanceClassController;
   late final TextEditingController _breakFactorController;
+  late final TextEditingController _breakFactorKatalogController;
   late final TextEditingController _kkBaseController;
   late final TextEditingController _kkThresholdController;
   late final TextEditingController _kkBaseModController;
@@ -90,6 +91,7 @@ class WeaponEditorScreenState extends ConsumerState<WeaponEditorScreen> {
     _nameController = TextEditingController();
     _distanceClassController = TextEditingController();
     _breakFactorController = TextEditingController();
+    _breakFactorKatalogController = TextEditingController();
     _kkBaseController = TextEditingController();
     _kkThresholdController = TextEditingController();
     _kkBaseModController = TextEditingController();
@@ -146,6 +148,7 @@ class WeaponEditorScreenState extends ConsumerState<WeaponEditorScreen> {
     _nameController.dispose();
     _distanceClassController.dispose();
     _breakFactorController.dispose();
+    _breakFactorKatalogController.dispose();
     _kkBaseController.dispose();
     _kkThresholdController.dispose();
     _kkBaseModController.dispose();
@@ -199,6 +202,8 @@ class WeaponEditorScreenState extends ConsumerState<WeaponEditorScreen> {
     _nameController.text = _draftWeapon.name;
     _distanceClassController.text = _draftWeapon.distanceClass;
     _breakFactorController.text = _draftWeapon.breakFactor.toString();
+    _breakFactorKatalogController.text =
+        _draftWeapon.breakFactorKatalog?.toString() ?? '';
     _kkBaseController.text = _draftWeapon.kkBase.toString();
     _kkThresholdController.text = _draftWeapon.kkThreshold.toString();
     _kkBaseModController.text = _draftWeapon.kkBaseMod.toString();

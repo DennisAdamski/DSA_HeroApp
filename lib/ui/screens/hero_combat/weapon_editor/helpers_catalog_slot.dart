@@ -16,7 +16,8 @@ MainWeaponSlot weaponSlotFromCatalog(
   final kkBase = tpkk?.basis ?? 0;
   final kkThreshold = tpkk?.schwelle ?? 1;
   final breakFactorMatch = RegExp(r'-?\d+').firstMatch(weapon.breakFactor);
-  final breakFactor = int.tryParse(breakFactorMatch?.group(0) ?? '') ?? 0;
+  final katalogBruchfaktor = int.tryParse(breakFactorMatch?.group(0) ?? '');
+  final breakFactor = katalogBruchfaktor ?? 0;
   final rangedProfile = combatType == WeaponCombatType.ranged
       ? RangedWeaponProfile(
           reloadTime: weapon.reloadTime,
@@ -33,6 +34,7 @@ MainWeaponSlot weaponSlotFromCatalog(
     kkBase: kkBase,
     kkThreshold: kkThreshold,
     breakFactor: breakFactor,
+    breakFactorKatalog: katalogBruchfaktor,
     tpDiceCount: tpDiceCount < 1 ? 1 : tpDiceCount,
     tpFlat: tpFlat,
     wmAt: weapon.atMod,
