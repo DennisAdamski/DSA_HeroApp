@@ -361,18 +361,9 @@ void main() {
         talentId: 'tal_nah',
         weaponType: 'Kurzschwert',
         bonuses: <WaffenmeisterBonus>[
-          WaffenmeisterBonus(
-            type: WaffenmeisterBonusType.atWmBonus,
-            value: 2,
-          ),
-          WaffenmeisterBonus(
-            type: WaffenmeisterBonusType.paWmBonus,
-            value: 1,
-          ),
-          WaffenmeisterBonus(
-            type: WaffenmeisterBonusType.iniBonus,
-            value: 1,
-          ),
+          WaffenmeisterBonus(type: WaffenmeisterBonusType.atWmBonus, value: 2),
+          WaffenmeisterBonus(type: WaffenmeisterBonusType.paWmBonus, value: 1),
+          WaffenmeisterBonus(type: WaffenmeisterBonusType.iniBonus, value: 1),
           WaffenmeisterBonus(type: WaffenmeisterBonusType.tpKkReduction),
           WaffenmeisterBonus(
             type: WaffenmeisterBonusType.maneuverReduction,
