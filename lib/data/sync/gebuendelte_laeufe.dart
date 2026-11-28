@@ -22,6 +22,9 @@ class GebuendelteLaeufe {
   /// Ob für [schluessel] gerade ein Lauf aussteht.
   bool laeuft(String schluessel) => _laufend.containsKey(schluessel);
 
+  /// Ob für irgendeinen Schlüssel ein Lauf aussteht.
+  bool get laeuftEtwas => _laufend.isNotEmpty;
+
   /// Stößt [lauf] für [schluessel] an.
   ///
   /// Läuft bereits einer, wird genau ein Folgelauf vorgemerkt und die Zukunft

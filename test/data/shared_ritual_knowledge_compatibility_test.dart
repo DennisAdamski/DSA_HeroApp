@@ -123,12 +123,14 @@ void main() {
           ritualKnowledge: {'gildenmagier': _knowledge.copyWith(value: 12)},
         ),
       );
+      await a.warteAufUebertragungen();
       await a.syncNow();
       await b.saveHero(
         _hero.copyWith(
           ritualKnowledge: {'gildenmagier': _knowledge.copyWith(value: 11)},
         ),
       );
+      await b.warteAufUebertragungen();
       expect(b.currentStatus.openConflicts, hasLength(1));
       final conflict = b.currentStatus.openConflicts.single;
       await b.resolveConflict(conflict.id, SyncResolutionChoice.keepRemote);

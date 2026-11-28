@@ -20,6 +20,7 @@ const String _geweihter = 'bestand-f03';
 Future<void> _importiere(SyncTestGeraet geraet, Bestandsheld held) async {
   final HeroTransferBundle bundle = ladeBestandsheld(held);
   await geraet.repo.saveHero(bundle.hero);
+  await geraet.repo.warteAufUebertragungen();
   await geraet.repo.saveHeroState(bundle.hero.id, bundle.state);
 }
 
@@ -31,6 +32,7 @@ Future<void> _aendere(
 ) async {
   final held = (await geraet.lokal.loadHeroById(heroId))!;
   await geraet.repo.saveHero(aenderung(held));
+  await geraet.repo.warteAufUebertragungen();
 }
 
 void main() {
@@ -280,11 +282,13 @@ void main() {
         var (repo, schliessen) = await starte();
         final bundle = ladeBestandsheld(Bestandsheld.kriegerNormal);
         await repo.saveHero(bundle.hero);
+        await repo.warteAufUebertragungen();
         await repo.syncNow();
         final vorher = cloud.heldSchreibvorgaenge[_krieger]!;
 
         remote.offline = true;
         await repo.saveHero(bundle.hero.copyWith(dukaten: '20'));
+        await repo.warteAufUebertragungen();
         await schliessen();
 
         (repo, schliessen) = await starte();

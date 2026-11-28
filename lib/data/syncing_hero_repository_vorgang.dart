@@ -221,9 +221,9 @@ extension _KonfliktVorgaenge on SyncingHeroRepository {
       await _uebernimmOnlineLoeschung(details);
       return true;
     }
-    // Laufende Zustands-Uploads erst abwarten: Sie würden sonst die Online-
-    // Revision verändern, auf der die Entscheidung geplant wird.
-    await _zustandsUploads.warteAufAlle();
+    // Laufende Uploads erst abwarten: Sie würden sonst die Online-Revision
+    // verändern, auf der die Entscheidung geplant wird.
+    await warteAufUebertragungen();
     final bestehender = _vorgaenge[SyncKonfliktVorgang.schluessel(heroId)];
     if (bestehender != null) {
       ids.addAll(bestehender.betroffeneIds);

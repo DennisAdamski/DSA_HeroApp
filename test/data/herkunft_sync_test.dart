@@ -30,6 +30,8 @@ Future<void> _aendere(
   );
   addTearDown(container.dispose);
   await container.read(heroActionsProvider).updateHero(_id, aenderung);
+  // Der Upload läuft im Hintergrund; die Tests prüfen danach den Online-Stand.
+  await geraet.repo.warteAufUebertragungen();
 }
 
 // Ersetzt die Einträge einer Herkunftsgruppe wie der Editor.
@@ -81,6 +83,7 @@ void main() {
     b = SyncTestGeraet(cloud);
     final bundle = ladeBestandsheld(Bestandsheld.strukturierteMerkmale);
     await a.repo.saveHero(bundle.hero);
+    await a.repo.warteAufUebertragungen();
     await a.repo.saveHeroState(_id, bundle.state);
     await _aendere(a, (held) => held.copyWith(dukaten: '12'));
     await a.repo.syncNow();
