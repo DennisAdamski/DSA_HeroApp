@@ -1199,5 +1199,160 @@
     "hinweise": "enc:3:1MTsoqUsogud3SlnbHMaODxrSYCJb7HdXww5t57aTqf1xfQr6uwfgnKswMbaKwDlX0r8RccuBnGza00U5OiZ+vznilnfgar0e7xrCn7K/dENQkcE5p6Ytc6t4b2nV7nPxhT7WUGLvu8efLlqyGS5/fklmkaSsV78ed5GCPhB5Fy1+D1srzt8/NobF5JJYVzA4eJ9iedzlMWOryZ+sNIDO2Ixa73cEsEjJ1FoJMWX1XMqz+/MCJWEsF9YWpuaL4MLLA3GX57/D8gUhw43A1aIgqhpwMeZWtM1ZLFdaZWZ1Leudl18yfd4SFEkZJ7Do7JsgVC5hGVS/ymM5gsiZ19USnALyGp7Ek+yhQZlJqER75Y=",
     "hausregel_text": "enc:3:YQG82W/cvKQRqgs9yuoMR/W4avrPpUSryRqzRgT1gOPIAvXFN1feH+hAGVGrNFgD5EHzkt6ZHiCN+CVGaZladZjz/icYwsGY011MbN8xfJKiD+7N4loAJbtB1n0RScFYJMPcn4eCejw3bQ3b5aqIBCKX8usH+TJUPYAexD8F8A2P2DSjFTgCL7S0Ds+2YdccRGNBWIJJMgoqMWq3qGyRcMgwe/P7UwP0s1Bj9vJuX7nxrrvWqX6+nnAie1hyBwja+w90F0T/UW4Mdb6pFpx6fuDLwIeq3T4mprICEumCxzintb086/st6e93i4SNkyprebFc9c+wyC8coVIPC+UNZygRumkO0HNZ9TeW4gD7XYZCy4nTmovbegvosTfEVOhBhOUlD+1+ARSzy4DQMlCNvXqE7vkBY/Utxaw+X8++bj0yftsFLDM0iLeFL1tmzOc4nnV2bpSJGgNipLEb0y2NyV4Y+7sAg6vhiBeQJaDbR0sWFov2IPX0LzVQG3iQCJmvHj8=",
     "hausregel_quelle": "Hausregel-Dokument „Zeit, Magie & Balancing“, S. 1"
+  },
+  {
+    "id": "kampf_waffenlos",
+    "titel": "Waffenloser Kampf (Raufen und Ringen)",
+    "thema": "kampf",
+    "schlagworte": [
+      "Raufen",
+      "Ringen",
+      "Faust",
+      "Tritt",
+      "Schlägerei",
+      "unbewaffnet",
+      "TP(A)",
+      "Wirtshaus"
+    ],
+    "quellen": [
+      "Wege des Schwerts, S. 87–88",
+      "Errata WdS, S. 7–8"
+    ],
+    "kurztext": "enc:3:1JLv1dd1EOJvIDsaHwsqQN8pytq37hMdrSNIRUZD1ABJscUIv50H6qy1fPaPo4infTZIdv8IRUGbLaNLqEopy+rALF0yhutzLLKg1fSVnEEyGcfXAOagg6ktL/mfilNzkXxS7oKR7TZKxdDdQPslXI6RZjoVNrDd9lkbS61Qc7YtG4rIu9QwPbSu5JwzgMgWFZRrg1Ry/jr73x076QfrAn4GGTD9YPWRWyjxDjbPYkXpEawSZy4ZIHOlKrrlUbDk+FN0a9GnbObSon8yb7wUBBWOr2ePEuGcqeLrDjq4Ui/UyMwMQF0qfovBe2c9rk9BTiUyV7niC245tIdkiK0G9BpXUBCuJSfyh3L0NqEJ5CQiPOtMxxs7/kQayOxo0qE65ALiSQfxXg1f/yXJolIR9n74yuvig6uUCrxfDsfCub3xItf4NrfqB758Wo/woj3drjhVKbKwD4Wy1AoTkWk11oul66JX8EGcxUCjxNCbrnEPOnMxLS/IgcQoria1QE26epsWW5HABAHUeOSbOwGSbJGoDLA6OMxyCwOYOzlY4bFG1l6S+hXPjXAKtCxhljmFMpNQ6uHnzBS6gMI3829Wv0W1wOHmIf5tUvA8PWx304uttrddLflP9G9Ab9FAUpldatNU8Gn1WcmeqSGlQI5n94ExV24TC6z5sia9AtGDTIMh9DBAOWO6edBAevN9taGjt/CpnKa69dPTu7PFQ2l5sww=",
+    "hinweise": "enc:3:BT3OTZXbCULfdusmHgXZmDF+pZjZRWRjgEtYH2i1fdvCD92eixh97E10Aj0Wai+21ARpyGA6g8wYchNZHwOr0oLD9Hl/nfvo0BQ2T3Ivx4RQ/z/nQyNFwtCdguhPzJXWPsCIqV4FxDmh3w2cXFiX2Lls9e5jobDrcI1mN4HcGgSry/vOUqtKb8L66cOg++n3Np8By0KveeS+yIOvGwvMbINNLztjGU/l9Fj6t8WLEqkmt3kwWqpOcminyXq2LndNMFn5G0YwTkF6Gt5ak4eK4dPQHvncC5eSQDwhU1REkTYgz0hOVDmaB65rJCHU+U5MWH2IU0ZsR/L69JifDGOgBGx0BmQpQMpxtDQLhps9nsYiGjn4PZU7zm+ky0KlZMxofpCKhWPchPOA4ASS4+7oIZEwRZzMUB0BjabV14j1+LL+BzZFhBwq6LCy1PHawdxdDibo9tXtNjVZMr1T5LeGHR4eJ1g05WgxL5lEKwa3Nrv/zai5a9x1vRQPl6JdfpZaQejgyWpaleMOoBWps3beZxLspAjowdAKFkrQL/7Q1OoIJL/ccWsvhXzA9kCF/Jzig7/79788NpjYwYM+lSz/sO91xSxOPdcSTS11+S86na7js4eue8tvcRyDgJ10XYsAxa59hyINWtPyI1SY0AHY8x4xSL2AN4+n9DrCE0TAq9XMtAqxGhxkydAW4QwPb91cqLMRISz0W0ankkuAlic4GPmxVvNDYVimDdp9YXDGUhSh4pDsEno0UilrnfRo/tYfUVPpWWfweYPTEVrG2iPUigD/CJEpbD6aS2Wa3pWQ034SzlYQ5Z2gvlCN2FG6Mp3AQGi7INAGfcpotGaGgpDIrIheIQfdfdVj5L7gQiQlfAW+M8iDhQB4xkvVoLbmoU7E2uKNPuy9U+EF/JYtAV5/pg=="
+  },
+  {
+    "id": "umgebung_kaelte",
+    "titel": "Kälteschaden und Kälteschutz",
+    "thema": "umgebung",
+    "schlagworte": [
+      "Kälte",
+      "Frost",
+      "Erfrierung",
+      "Winter",
+      "Kleidung",
+      "Kälteschutz",
+      "Firunkälte",
+      "Schneesturm"
+    ],
+    "quellen": [
+      "Wege des Schwerts, S. 144–146"
+    ],
+    "kurztext": "enc:3:ck75U6qlKPgFWvtX4tUSdwTLw7fGuLXhtZHWOqptEPSKpz35MZRs+SgXvxyvhWP/ZvDAJA7lfz+SdmkhQ3o8k7ZH+wJL/F1ziWoPBpLjwpik4tE6RQYOsVoEOuf4XVOq5z19aP1S5Grr3id7f9KWVA9UdCaLFH8ds63ZE0V7eywckZ5HlIULfS5ywRoiI7nhASBbvl9c8EuTZNPqf5PAbmK+/5pkFoncy1JHIS6donx8sWV6Cvhdn2pSd863XUI5KPpFa8Cl5DTrog/hMIkjzQIr0GKJuZPoQpyv2nn7MnUFwzUzTa07YuILQKq8FDbOpB+uqFyNAVLNRPx6DX3/gcQXTeB6RwJdKvKdfqlzYrd1Dmd0zWnr4u/G5xZFhJ/KrrNR8KA8ELHjqRm1nwwHtzUvUMQiJbnrjJpH3CIkyIg68XR7zYFNOCZK4cUS+7GNtREi9sFghWnXr+NO7YrbFW1vrI93YzROZiPLMaiTFX8XzJPFQAM7NXHqmW1mmVBvy9P3ekfkgDWqv9jmBfSHcoXxDhaQOsnvNL9yNOLUBqvdmejrNm2iXRDlEvE2wGVZi9kt2eoRaAsvoh12oMmDTT8yjrxiIrT/BZuNiZPx6eevqceEuxgYH7of6zfCgOTyYMQxaS1qj2lkMvHfoNq2q+QG05EQNtRgEcs=",
+    "hinweise": "enc:3:hdQIRlGzlMqo15lDqMGT6WAihSpm9bywjNidb0M6T0zSW49Sczr/r3aqoBYqwZrkx3clN3rEaD5YgmEIdR4140cp2ezboHplbVZ2xvIipVSUrDko4Moi3HRovwLtL/hge3uT61chlp1eZR19J5ZMlpOQ4PhkKc6TYYg7as4VTCLShDo31J56dOVxrfv0biPYqNcY1l5cJa6DJbnCx/SGmvRod67ujZAYTYrOSnhdWdc9N+va1nGb/oxoKLtGgNkc7HA6/vT1UqfYC7j75ENEuZqDgyu5ArC34EI4NEfkjpJCySb78QV9iV1I0M2q1sjg63brljCmGwT5w+s1VocjgcrpL9SXIJQz4eDwu74m8nvZv926NUG30sKHgtDUeKdKYg4PvwNvSAYsH55SOU84TTgqtkvJ4oP4QFAdx6WUiNyAmcpgTnFV0eYYqifMGL8Ca9DngSrxrvjNXtCFR1fnoqQ7LsR5MMl+Uhc7ZagyscAYb8LTV0GS0G7yB1aAYgW22Sq/2iIDZlpO32cXT8ayLgz4r0/EzCDrQNPpx0Irr3uMjkjg8KypSnlNji51sRmRHECChMNho+uYmgHo/7P5/Wo42SfuQZu15ZvbOvSZB+Iandjcg2FoSd5HNJeCP54UMObX"
+  },
+  {
+    "id": "umgebung_hitze_feuer",
+    "titel": "Hitze- und Feuerschaden",
+    "thema": "umgebung",
+    "schlagworte": [
+      "Hitze",
+      "Feuer",
+      "Flammen",
+      "brennen",
+      "Wüste",
+      "Verbrennung",
+      "Khômglut",
+      "Öl"
+    ],
+    "quellen": [
+      "Wege des Schwerts, S. 146"
+    ],
+    "kurztext": "enc:3:6MFW+NsDodFqdAErPy09uxImz9eqZ5Xq6RtUKSzMtsPLiremSzceEwMHRnfzrCYTY3/MiQgDNmqGRfatZZpZmKb5FSpwBoD6Bf5m0OsU57UoI4rN+Kry5sV8Qc+tr2HKzwP2KHd+p34dHmZ2XbsWjsTooFKX0vSVK6DgrCbNH+/ecvdmwxP7bVX6OeQa6daMpaf59HeA41zgrXLdVaU99nCDVwV/R17L9Ub+gPsWz8VMP4EaZPeTKzw2B5QZ2GJWfvEPh0Vgc4TF/bN8dNkI1Mx9x3mWRW0UGvtasLyTklWn1MbBMuLn9N5MOU8QMZOp3A2MoAWoxR+oKTBEdhqsunw1z1p1C7O7Gjs7Sz5qLl1vRC6D/2eg4i/+GFPkLftgUAuBqUmOgzbcpYLRCBShSfrmudrSHHmpLQ8mxZ1STU2jB8Z9+Qoo0SdcGAOoG6r0wmSeJtN3CesAesbmjB0J1p3KOt8icT1F0Crh1IVlYm8nXpUxye8pw70Y0nzpHRR1kE2GKYXhTaJnwh6iPSTIygj1vNJdAvlsV8k4ZwU3nAYFRNsdwNOX29cQSarwS5Zus/ezY94l0uJ7nFSDt6vBr8ph9wNyKIJhdxTSgONZWwmgGubLWIqfgbi0O6WENctgy5LFwFHuAH53qIB0VW9IHiz3p/8q6MOHa3OkzHu1aKaCvSgQ71PHm7B4nSxxPQ4JZIAVm0RJg5o3dRF/Zb66Gm5HcAQP2gjhv87PfGVPf9o+",
+    "hinweise": "enc:3:WTf9YFzDNKqDerYXoJM5VdUIUZyxcw8V5pO9n65GuMXc/gDBBG9aTXbWhnEedIv7YdHDKlUTeghGqY84YZqDPg8IOeeTtfJqTPxzkQAI1ICWB7aFcLj5Iv3eS64lCzXSwX3MA/YtUvAAt2rCqYLVg9S+e3ge1wLPeCY5sHJZd5QzNE4Zj1AGGIqBPcIobXomcgVeTBHR5OD9sm6ISM7k4frBDr8dVAhNqavU6cXoehM2GOuYsMFRsCjYoJek7K65gdpFqRe2KcC4fu+9ryZHoJIM7qlHdQvZrNmeu1/JkQzm2Kr8VgsuG/GgxfbiQE8sNMt2+lEvkXuGSKZfRQV4dhNoearCjCI+jOdx4tgSSdpCJK+js8/wqkSKTVz0IhZ/GA0yGyge4s8ApdWRPfU2BOHadVKk816WPgtX1+s7B5X5miywOgg9AqZ/pceO5ujYoq2DWLocg6QXOegWxB6QFFJe8qSsKA=="
+  },
+  {
+    "id": "umgebung_ersticken",
+    "titel": "Luft anhalten und Ersticken",
+    "thema": "umgebung",
+    "schlagworte": [
+      "Ersticken",
+      "Ertrinken",
+      "Luft anhalten",
+      "tauchen",
+      "Würgegriff",
+      "Rauch",
+      "Atemnot"
+    ],
+    "quellen": [
+      "Wege des Schwerts, S. 146–147"
+    ],
+    "kurztext": "enc:3:0R0ZHx/XsHXofeArF59PvJRU5IYDuBel8aEYuhRFh51icmcxNqeFdEL750MF/MJTvGLLUgcpxjsxSVjC519amv4x9rLfFrNu9i2eeUIaz4TNls45QUW3hJ/wDSoeCqv5PjmxNWR8VcX+MX07mlphjORIcCJjiYTm7GsdJe1Ir+Zq5fF1IzZK/ngl2EMq7q4yG72XabGTW8gcnvyjKFsMHpm35HGPTV9p8I5dO+Yz5NmP2VutaBKjORCPPqTmu8ykO6lm97PpEWGmuPj92y9PwjnU4phzoghhdJkNEsSbX/UNYOfjQF/jPL7cYEkfP1KL7hJ4j6EXJRLoKr7YZC1CQ4K9GMq5Cc+yoS/Uv8QPDfg0VK40b9XUCrtdyMMWqFrre4gynCHSyjGpBv8KpFtodjCXm4DoMkbx2HzxgszPIzvexi6L6VzFWeEryHZBM4OA56kheQJCRb7lrjEuWGSwlMBIkvwIk8xUHovsV4s0go9+uw3Krk9n5fj1inqZ+XjprlXza61HoNMeXovFI8UGQhimjniRsm04mqHapfQ7fKgRFguICXRAIV4ADM905L61v0KUorMZxWw=",
+    "hinweise": "enc:3:WK6G+JioZzs9zlWZoMGDgqULtoIBPFyHHNxsqyFUhFEHSn7Ub/qwzKQQDNYIlPb2uKW492m4FpDjcD5WX8XU+ZnO4uN7EJD4bYSvzEYUlLN5AABxGErgelxwv8p/uZQihN2Q5BRIoYVxsEFe"
+  },
+  {
+    "id": "umgebung_durst_hunger",
+    "titel": "Durst und Hunger",
+    "thema": "umgebung",
+    "schlagworte": [
+      "Verdursten",
+      "Verhungern",
+      "Wasser",
+      "Ration",
+      "Proviant",
+      "Nahrung",
+      "Wassermangel"
+    ],
+    "quellen": [
+      "Wege des Schwerts, S. 147"
+    ],
+    "kurztext": "enc:3:CmVfrysyDvKCL92KCIgZlR51JiA7By5y+FghfQlzg51BAcWuudguhGKzhEK3FFD+VPe6F3YypSomZyfKcCxQnP8+6vwthtQCDffwvaURnOTl+LVLnEMj8WuBfgP6EAF8XWkjlfa0J786gaj//GbIYLMoynclLqqp8CbPRJAHEIbAu/5LwItpLJ+jLx5cm/RLQ58R1JmF/nF3AAR7ZqAAUs4J6evdbROqIXrPVcXqwPBwmPvNJHb1+3LTU6IjiSh8WCP7Qo7ydGjDRBjPebWmqQPbN+/Ar+7tq7yYorUX7dB4+usw7VJNEO0qxuDGBxsgPutSLLsZBdYRkJ0tlfzxz6lsFHn1sYPY1+HpKHBm0R721Xld7RUmCwENWiYgLvs05FliuPIdrSccZevmYcREvLBjXHl2Uu0HQuZo7aIxpJKHF3lAF+GUH281BGEadDo4cMHWSmjrzxUexX4jl1C0anH3Z3D403l/K1e4uJI8YNiD9iBOhOgsVI+1lcbiQ1ngxH/mUknq9MD2ShlewhfikaRKUPQFjPxyMVG5pengxPIgE9qwFMmp2nIBs2Hmu5bdoggUW+KmDS23+z0VnMeAWLsguB/lNyvvy7ngst26QQBTIKFGZbSbOxksJq+2xER1idNTiDZiXXQVv3CQyW/s314edCj+jN+r8s4cKbZNTDeq2zACE5/Bwx54FdZQBQWCQuFRS2KE0Fd6uxyA3weywahc",
+    "hinweise": "enc:3:8RRcN+DAnPgN715iG6k117AYAep35kNgGODI/HOxeqOXsgapN59m2OK4IUnWVon5IPeHfAS/ymQskMKdv8dmzFwZnVaW/co0V6mYUMD/T3eDXstHztP8JaALRdJ61E5oqZk5quJfJAqhooy8srQUuGRxyyRlRN9vv7cQlZK33Z7znMumb5h/plrvDgc/LUOpfPX4V64HWlB4NYqQimNR8Vju8haWWKRtq3a5OJaQQv5wpFT0oFWp3yxUqGw++urLXyEQzZtHqtQ0OF5QbPjr0Ku8U3HWG2gZ311VPbaxVPvrJC+g6cqHd0+5ygyVBNfhkwgjrUGCWglp1iSzetAApmWyXFxIexnnOh4Ihkxq3nAZJp3M8ZktYrjwbV2bZScufGgwkDKy+0na7yzoS4ZVfdprZIiZ80eOtN+t1H8vNxu/M/0ychAdDfAeQgHm"
+  },
+  {
+    "id": "zustaende_gifte",
+    "titel": "Gifte: Stufe, KO-Probe und Arten",
+    "thema": "zustaende",
+    "schlagworte": [
+      "Gift",
+      "Vergiftung",
+      "Giftstufe",
+      "Waffengift",
+      "Einnahmegift",
+      "Kontaktgift",
+      "Atemgift",
+      "Biss"
+    ],
+    "quellen": [
+      "Wege des Schwerts, S. 147–148"
+    ],
+    "kurztext": "enc:3:S6uaW3IMMrciklPqFoqjRvMeJq/N/xQfOY5wE8Et+WydQbHr1eKZAIkevnNQb6jbvK2xZwrMVETeF89iXw4Bn97hGAtRc2nB3wbXeLj8V++PsH+jRJsyOIZYB6eaPALkPkjsWeJ3S7EXe0cqWFuj973eK8LtEqR5FlKvN+a3KeNw2NyEe6ne+v2ajmpMZHY/p/nPUahkXDe0vDpDFAkwDwbf1X+z4fQXGw3UcfrVyi3ssMrh9YCfFrk/jz1BDhNziEOqabao3e8ito0aBvlLc3GH8ij7Xv6NfWEfwDRwHDPMZGFa1J6jTDK0gAL1LbBFl9wxrE69osO8qE2bxzK4A3GVYFcMqU3p61ThiqLWI1BRtoitZEyY/OhDPfFar7lDHK2BfeqMytkm7hNWeJIRJZv3OUM9uLguay/lMk7QBfVSwSw0NvpnR804825JYPsUw5TIF3bSuu5TG73i5gSjNYF6xSDvf7FaJXvXbgxzzXlzqPcUrjq7aZL50eCEiEZghsxlMFFZ5VkmeiXXBuVWY74PVuyyU/OGBnpZpT7WvNLvnXZfIChxWVB9ozy29KvN9s1Rv/eWSqp2HecnkPDn2PbsZ4QhpnABPCWAR5fUSxRoPbqHyth3tqZ3RJeJJs2BQPvPpxZ8DV/w03N9KQuFYpaoqU4ce1EvdKr39t0pQLqUCRlu5KDjHaDKyJp8OMaPpu70mIx9BHa8Rvve8tuJDRm72gInIM88wsFJfsUpYOz6gg==",
+    "hinweise": "enc:3:HnBO4n5TTtCqt975iQjMSosyyDlliad3wAEykGv0wqwYVhaBc+Q3PrzhMAGrwwHdL8SKzsPrFFEq7PK0utXIoWKeOAy9vomuVX1Cq0niwzHvMEF9rJN+lTThVIvkB5+IhVOTuSH3KCk0U957BL4dBOJoC5xM3WCQ3VPJeKEMVDD6LPdCIbZp2Y/AKNPO+IYbouO7o5u0QytNBSXbF2TdRwBDDTO50u++J8sGQMqImEc9bmSXqXRuSyYyW1QFl6yyXot4JMk6uEsqH3DsjnYmKWFoir1Entwvn4P9AY0emrwkw73jAuk2r/UNDKN2OPy6av9CcPQ33h8YjqlgaWTiXqqK0NJ3hLZAF0LMtgKhJr05pFBsjhwY5P6SvYWZYZpU/jSzDa2pcBf8/49iDwubrOLA1isJ5p9ukxD+4ppraLmm99jHOYmtReWQBN/ph0zyl7QgAJIPnSkUm1Q2Ztjhoq3YcElVIkksYqnQw2Cc7xl313KKeXDEkNEgC5onjs6A7GZb8EJ3JPzdCpSBZLr0fyXV6JdiP3yAziyD9IaD0SWpcKrch0Vlyg=="
+  },
+  {
+    "id": "zustaende_krankheiten",
+    "titel": "Krankheiten: Ansteckung, Verlauf, Behandlung",
+    "thema": "zustaende",
+    "schlagworte": [
+      "Krankheit",
+      "Ansteckung",
+      "Seuche",
+      "Fieber",
+      "Heilkunde Krankheiten",
+      "Krankheitsstufe"
+    ],
+    "quellen": [
+      "Wege des Schwerts, S. 151–153"
+    ],
+    "kurztext": "enc:3:Cn1apwicVYJySglfZZi0mEoaxvSxdhfFPcx6aCT4Tf7+I1BuSIIlIosYn4D+xhCna4tRnFgetZ7MtS/JQX3pDkFqW3nK6CKPgkzRLiS69P+qrXRKlO/zb9EwU8Zv8rR96h80+pO7d8WCTavp0YbB68VNYcutAloGEd6nyz16GQQ7wOv+MqrbcRHEFSCufaNDAk0MAV7mhxtO+qLXq9+tacgqTLvmWJlzXsKzD0itcIUh447aJQALrq9P72FmlHROUNzqd4vor+81jBizObDREmUvf1w0LZa8IsqfMnF5blIl4Sn3KHUDSuUf3AUp1cJo86146LqisMIoXWWnYfOnsFxgilyBu1jdc15l7vXIZwjh9A2TXrd1KYP5qXjtEYDuD0eIaLSTBUZvEIP7HtSHTjQK0biyE3It5/kAjFqV6YOBuWbaYltRMaS3ajLIDygTMH7WekNaPeCTzRuahD03XuGmOPUAgOoZuIdeMBUSr2VkHkZ992iJdpIR3rN+pMJ7SyFsClTAZFAIwe2XffY0z35UBuwWUvPlbhyOGn1TqXrHykH1YC9gp08SDus3n+aAYtF8z/tkUFioyuCf+qm6ArQQtg0diX+84Zac1tRjskvNY75LWFig08UubeQkVAvrsvTf3+7cufWrlREuz3qFuL6jtDDs7egCT0nFnuK9rFFRCG5Eb8MXG/k00ORadZ2SuVE5V9suzo0ueM8PZonkQVWVBnwEUUFm/z2t",
+    "hinweise": "enc:3:lNLNM88+5j4KqX0QmGIiKDGfya2tOOwc+NnG3N8UWQcAY2m7GetJn/015ZZU9KljaNtH0xCm0UjSBk9ZisZnbqkQttLV+YdNtYpJ2fQK5JnEkgQTSt3Whnec5riHILhzdhZJmk6frs5h/vyhMR9/AZVWotej2Fo0ai3RUDmmzODG7+X3+HmawZ0477VpyypUarhwLlaeaIO9oWAbwi1gVwSA2rwFxIAHYdmtIa/2wgFbdDcoHE+rgv6Li1oHBfH3Lu2LCAHn1vYf9YN/nnu5lNMiSSNt1ANo35HxQrq9IAG6g1yxdjirpee/B7G5Sj72DnnhJ/KV4e+nOF7Tx5NgrSZ0LkWGu9Xuz/A7XfFI4FjwWzTC0bEWrXwyXeQmuf7VqK6dhwXZu7f5Pw9ObdiW3eZQoLiNneMQiGYMgGLGEvCVBGhIQrXB7+MKb3pzY+waiCXBdC8gOlenm+KG1j+BSmlkYMhAkUDrlGAsDQQnWtKZpNPpvrQ+8bijkxWccUgPujBDQkwDYMz6Fa44rb+1Gbw/qteJF3fW2bduRZkIOOeCHBWTz2IlLLoCTRLHsfA8vNnnUKXYCxEO8maVrMVn2clhCpiGDumPay2zzZL/Oe9xVhkmIgLOZX2jbTZA5YJBKpEld3ryea+aUcxL5CSJoeWEJlrU/Hh0btLQyIn8tUsym3NvvMsiecEU4YwNOI+8PUroTnxs5sT9QUKEKs/0DL+J"
+  },
+  {
+    "id": "wunden_wundfieber",
+    "titel": "Wundfieber",
+    "thema": "wunden",
+    "schlagworte": [
+      "Wundfieber",
+      "Entzündung",
+      "Infektion",
+      "Biss",
+      "rostige Waffe",
+      "Fieber"
+    ],
+    "quellen": [
+      "Wege des Schwerts, S. 157–158"
+    ],
+    "kurztext": "enc:3:z0ymgm1H31BevRbgiBTuxo7HqllUr9wHw7rKtu801DU/t/FozaDvgQv6vR19gUMMYU3MqQ2HEL2gOP0/T//me4jPHtEfKXEEdrQVueQuoVuRutL7Zbkaai342e/xZNY/1PwTi/hJ1E4zhTgN7F/IazZH1IsTrk5mXsrL/F+mRUs0QALPAG8gC5jlX3y76P0YtaaGj7/VV4yFGsoH/AQVghaKunrNQiMSsdYyT9eBUGi/LoKFGU6PJTRHzYKKFDcdNCjTIHlK8ZPlyZvTJP5siQyEL7tMCGW1WIHcdJfeQKny2Y0XR+B1UlzN4AHeTSLoNJR4b38OHXoWCrivSSRUjyfs4uWv7d8DOKKDKoGvENVHjVx6nY5joVAtG27fJ5xS4jN86GUx92D2wwqX3gRCa2OU8ldA5JVVY1kc9CbiYx5dr1SI4BIE7sFd6rB6g7vZF4pB7QW6dPX4A67v4CM/1uuSpnjTNl94IqnyTnetiVDHWyLizCyN+slRTWI6EqSbUCTZKKjoY3wDi902Fv2TVslmDLhhZRQKr/yfzE0ekUjRm19MiAY2ksx1hED2XJR/NmfNkmKmknB0GuDB1I1GTS/wnEUVS2fKCYI0sEnZ0Cbb3ozeg0Ru52VwIp8c/6ThdyBr5B2fcdhCuP1c0L6hb3zXj5e+O/TVta0kthylTE2RlVJ2",
+    "hinweise": "enc:3:xBVxhSTwQWuXJTBIATg0wRJbfQUqvbmKPgC7+UXJ/46/6PCf2ARG2uzN7ZN9fSsnuUqortjIlh1t7vgUVxxLkHjqqfVuICGOeNs3XfWSZYoT3UWlZp9x8huaqzL75MebrEjujV3a1YgHcqw0zsBsZirsDUj+GG6dNMiyiU1sUppZM+eZV8KTnxELkN9/DXQ1QATN5MFsGf0F5OWyYqsDg5HQALdHpsduqHfr1/8sqb9HpnTChzjKsFN2U7fDcRlNsiYIZWBHQnkyPmvbOGflGs1dZkq/GMvXUwgCJMnI+HorjYtjmwP4WelLZ2EMt6i2DySeJNzoyCoCL16+I8+53upk5ujiXtQHvqk5F7uTskhe1MYfziPZukCOV5tNWNpGNofEhXO2/5oKqdnc5COIc8tQ5dZ/Gg62J7rr"
   }
 ]

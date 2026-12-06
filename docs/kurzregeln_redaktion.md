@@ -72,10 +72,15 @@ Verschlüsselt (v3, `PROTECTED_FIELDS`): `kurztext`, `hinweise` (Liste),
 6. Erst jetzt committen – nie die Klartextfassung (CLAUDE.md Regel 13).
    Klartextentwürfe gehören nicht ins Repo (am besten außerhalb ablegen).
 
-## Stand (23.10.2026)
+## Stand (06.12.2026)
 
-- 67 Einträge: Proben 5, Kampf 36 (Grundlagen, 19 Manöver, Glück und Patzer),
-  Fernkampf 6, Magie 5, Zustände 4, Reiten 4, Wunden 3, Umgebung 2, Heilung 2.
+- 75 Einträge: Proben 5, Kampf 37 (Grundlagen, 19 Manöver, Glück und Patzer,
+  waffenloser Kampf), Fernkampf 6, Umgebung 6, Zustände 6, Magie 5, Reiten 4,
+  Wunden 4, Heilung 2.
+- Ergänzt am 06.12.2026 (WdS S. 87–88, 144–158): Waffenloser Kampf, Kälte,
+  Hitze und Feuer, Luft anhalten und Ersticken, Durst und Hunger, Gifte,
+  Krankheiten, Wundfieber. Die Hausregeln ändern diese Themen nur über
+  Sonderfertigkeiten (Epische Stufen), daher ohne Hausregelblock.
 - Quellen: Basisregelwerk, Wege des Schwerts, Wege der Zauberei, Errata WdS.
 - Bewusst ohne Eintrag: **Furcht** (DSA 4.1 regelt sie nur über einzelne
   Zauber und Wesen, nicht als allgemeinen Zustand) und **Paralyse** (nur als
@@ -83,8 +88,8 @@ Verschlüsselt (v3, `PROTECTED_FIELDS`): `kurztext`, `hinweise` (Liste),
   enthalten.
 - Nicht aufgenommen, weil selten am Tisch: Klingenwand, Windmühle, Formation,
   Waffe zerbrechen, Tod von Links, Schildspalter, Festnageln, Doppelangriff,
-  Klingensturm, Trefferzonensystem, Waffenloser Kampf, Kälte- und Hitzeschaden,
-  Krankheiten und Gifte.
+  Klingensturm, Trefferzonensystem, waffenlose Manöver der Kampfstile, einzelne
+  Gifte und Krankheiten (nur die allgemeinen Regeln und Wundfieber stehen drin).
 - Ein Hinweis zum Fernkampf-Eintrag: Im Buch weichen Text und Tabelle bei den
   Zuschlägen für Schüsse ins Kampfgetümmel voneinander ab; der Eintrag folgt
   dem Text und nennt die Abweichung.

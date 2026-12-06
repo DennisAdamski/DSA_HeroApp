@@ -208,6 +208,9 @@ Teilumfang festlegen. Nach Wichtigkeit sortiert.
   Hausregel getrennt, v3-verschlüsselt (`kurzregeln.json`); läuft offline auch
   auf Mobil. Aufbau, Redaktionsablauf und bewusste Lücken (Furcht, Paralyse,
   seltene Manöver) in [kurzregeln_redaktion.md](kurzregeln_redaktion.md).
+  **Ausbau 06.12.2026:** acht weitere Einträge (75 gesamt): Waffenloser Kampf,
+  Kälte, Hitze und Feuer, Ersticken, Durst und Hunger, Gifte, Krankheiten,
+  Wundfieber (WdS, mit DSA-MCP belegt).
   **Offen:** inhaltliche Durchsicht der Einträge am Spieltisch und Ausbau um
   weitere Themen; optional ein Aktualisierungsweg über Firestore. Beobachtung
   (zum Stand davor): „Regeln“ verlangt
