@@ -225,6 +225,8 @@ Ausgelagert aus der früheren `CLAUDE.md` (Stand 16.10.2026), Wortlaut unveränd
   (episch, EuE-Pakete) sind davon unberuehrt. Ergaenzt wurden dabei
   `man_geschuetzmeister` (WdH S. 280) und der Text von `man_formations_parade`
   (WdS S. 68; ohne `typ`, darauf baut `gefecht_freigabe_rules_test.dart`).
+  Ebenso neu formuliert: `wirkung` und `technik` der 12 Vertrautenrituale
+  (`vertrautenmagie_rituale.json`, Preset per Sync-Tool nachgezogen).
   Offen: Elementarbund-SF (Epische Stufen S. 69–76).
 - **Geschuetzte Texte ausserhalb der Sektionen (KAT-01, 16.11.2026):**
   `alchimika.json` (`wirkung`, `qualitaeten[].wirkung`; der Bulk-Decrypt
