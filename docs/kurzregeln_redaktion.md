@@ -74,22 +74,30 @@ Verschlüsselt (v3, `PROTECTED_FIELDS`): `kurztext`, `hinweise` (Liste),
 
 ## Stand (06.12.2026)
 
-- 75 Einträge: Proben 5, Kampf 37 (Grundlagen, 19 Manöver, Glück und Patzer,
-  waffenloser Kampf), Fernkampf 6, Umgebung 6, Zustände 6, Magie 5, Reiten 4,
-  Wunden 4, Heilung 2.
+- 100 Einträge: Proben 5, Kampf 55 (Grundlagen, Manöver, Glück und Patzer,
+  Trefferzonen, waffenloser Kampf mit Stilen und Manövern), Fernkampf 7,
+  Umgebung 6, Zustände 12, Magie 5, Reiten 4, Wunden 4, Heilung 2.
 - Ergänzt am 06.12.2026 (WdS S. 87–88, 144–158): Waffenloser Kampf, Kälte,
   Hitze und Feuer, Luft anhalten und Ersticken, Durst und Hunger, Gifte,
   Krankheiten, Wundfieber. Die Hausregeln ändern diese Themen nur über
   Sonderfertigkeiten (Epische Stufen), daher ohne Hausregelblock.
+- Zweiter Ausbau am 06.12.2026 (WdS S. 61–72, 89–93, 107–111, 148–158):
+  Doppelangriff, Festnageln, Klingensturm, Schild-Attacke, Schildspalter, Tod
+  von Links, Formation, Klingenwand, Waffe zerbrechen, Windmühle, Beidhändiger
+  Kampf, Halbschwert, Trefferzonen, Gezielter Schlag, Gezielter Schuss,
+  waffenlose Stile sowie Raufen-, Ringen- und Abwehrmanöver, Listen der Gifte,
+  giftigen Tiere und Giftpflanzen, Ansteckung durch Tierbisse und zwei
+  Krankheitslisten. Hausregeln: Klingenwand mit Klingentänzer (S. 2), BK II
+  beim Raufen nur mit Versteckter Klinge (S. 4, auch am Eintrag Waffenloser
+  Kampf), Zonenwunden (S. 2–3).
 - Quellen: Basisregelwerk, Wege des Schwerts, Wege der Zauberei, Errata WdS.
 - Bewusst ohne Eintrag: **Furcht** (DSA 4.1 regelt sie nur über einzelne
-  Zauber und Wesen, nicht als allgemeinen Zustand) und **Paralyse** (nur als
-  Zauberwirkung). Betäubung, Schmerz, Erschöpfung und Kampfunfähigkeit sind
-  enthalten.
-- Nicht aufgenommen, weil selten am Tisch: Klingenwand, Windmühle, Formation,
-  Waffe zerbrechen, Tod von Links, Schildspalter, Festnageln, Doppelangriff,
-  Klingensturm, Trefferzonensystem, waffenlose Manöver der Kampfstile, einzelne
-  Gifte und Krankheiten (nur die allgemeinen Regeln und Wundfieber stehen drin).
+  Zauber und Wesen, nicht als allgemeinen Zustand). Paralyse steht nur als
+  Krankheit (Basiliskenblick) drin, nicht als Zauberwirkung. Betäubung,
+  Schmerz, Erschöpfung und Kampfunfähigkeit sind enthalten.
+- Noch nicht aufgenommen: Suchtkrankheiten und Entzug (WdS S. 158). Bei den
+  Giften ist die Zuordnung voller und halber Wirkung von Mandragora aus dem
+  Tabellenlayout erschlossen; Arax hat im Buch keinen Beginn und keine Dauer.
 - Ein Hinweis zum Fernkampf-Eintrag: Im Buch weichen Text und Tabelle bei den
   Zuschlägen für Schüsse ins Kampfgetümmel voneinander ab; der Eintrag folgt
   dem Text und nennt die Abweichung.
