@@ -216,6 +216,16 @@ Ausgelagert aus der früheren `CLAUDE.md` (Stand 16.10.2026), Wortlaut unveränd
   `resolveProtectedValue` (Locked-Hinweis ohne Passwort; v3-Werte brauchen
   den `catalogKeyV3Provider`-Schluessel); Regelrechnung darf
   kein verschluesseltes Feld lesen.
+- **Erklaertexte in eigenen Worten (06.12.2026):** Die frueher woertlich aus
+  WdH/WdS/WdZ uebernommenen `erklarung_lang` der allgemeinen, magischen und
+  karmalen SF sowie der Manoever (112 Eintraege, dazu 14 Klartext-
+  `beschreibung`) sind neu formuliert, Regelinhalt unveraendert. Neue Texte
+  ebenfalls in eigenen Worten schreiben; reine Listen (Rituale mit Kosten und
+  Verbreitung) bleiben naturgemaess nah an der Quelle. Hausregeltexte
+  (episch, EuE-Pakete) sind davon unberuehrt. Ergaenzt wurden dabei
+  `man_geschuetzmeister` (WdH S. 280) und der Text von `man_formations_parade`
+  (WdS S. 68; ohne `typ`, darauf baut `gefecht_freigabe_rules_test.dart`).
+  Offen: Elementarbund-SF (Epische Stufen S. 69–76).
 - **Geschuetzte Texte ausserhalb der Sektionen (KAT-01, 16.11.2026):**
   `alchimika.json` (`wirkung`, `qualitaeten[].wirkung`; der Bulk-Decrypt
   entschluesselt auch `CatalogSourceData.alchimika`, Anzeigen lesen
