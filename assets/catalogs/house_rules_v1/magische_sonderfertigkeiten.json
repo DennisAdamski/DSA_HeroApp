@@ -5097,5 +5097,219 @@
         "text": "Ruf des Bienenstocks erfordert Unsichtbare Chronik; Bienentanz erfordert Winterlager; Traumwissen erfordert Traumseherin. Vorritual der gewählten Variante manuell prüfen."
       }
     ]
+  },
+  {
+    "id": "emsf_elementarbund",
+    "name": "Elementarbund",
+    "gruppe": "magisch",
+    "typ": "sonderfertigkeit",
+    "kategorie": "Elementarbund",
+    "seite": "Epische Stufen S. 69–72",
+    "beschreibung": "Ein Dschinn wird dauerhaft an den Körper des Helden gebunden; er wirkt fortan Zauber gemeinsam mit ihm (Elementarsymbiont).",
+    "voraussetzungen": "MU 18, MR 15, TaW Magiekunde 15, SF Eiserner Wille I, SF Gedankenschutz, mindestens 10.000 Gesamt-AP; keine Geweihten",
+    "kosten": "1000 AP",
+    "erklarung_lang": "enc:3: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",
+    "quelle": "Epische Stufen S. 69–72",
+    "hausregel": true,
+    "ruleMeta": {
+      "origin": "house_rule",
+      "sourceKey": "epic_rules_v1.magic_sf",
+      "citations": [
+        {
+          "source": "Epische Stufen.pdf",
+          "locator": "S. 69–72",
+          "excerpt": "Der Elementarbund"
+        }
+      ]
+    },
+    "voraussetzungen_struktur": [
+      {
+        "art": "eigenschaft",
+        "code": "MU",
+        "min": 18
+      },
+      {
+        "art": "talent",
+        "name": "Magiekunde",
+        "min": 15
+      },
+      {
+        "art": "sonderfertigkeit",
+        "name": "Eiserner Wille I"
+      },
+      {
+        "art": "sonderfertigkeit",
+        "name": "Gedankenschutz"
+      },
+      {
+        "art": "hinweis",
+        "text": "MR 15 (mit Eiserner Wille I und Gedankenschutz faktisch 18)"
+      },
+      {
+        "art": "hinweis",
+        "text": "Mindestens 10.000 Gesamt-AP"
+      },
+      {
+        "art": "hinweis",
+        "text": "Geweihte können keine Elementarsymbionten werden"
+      },
+      {
+        "art": "hinweis",
+        "text": "Der Dschinn muss dem Bund freiwillig zustimmen"
+      }
+    ]
+  },
+  {
+    "id": "emsf_abspaltung",
+    "name": "Abspaltung",
+    "gruppe": "magisch",
+    "typ": "sonderfertigkeit",
+    "kategorie": "Elementarbund",
+    "seite": "Epische Stufen S. 72",
+    "beschreibung": "Der Dschinn löst sich für eine SR vom Symbionten und handelt als eigenständiger Gefährte.",
+    "voraussetzungen": "SF Elementarbund; Loyalität des Dschinns 15 (beim Lernen und bei jedem Einsatz)",
+    "kosten": "600 AP",
+    "erklarung_lang": "enc:3:eZ+zTvkTfpWAIWuQoIsWA7/rApnSHUA7dx6UN5W4jq25vIezOv+mG8gAah6VKxhB7hJ1wcAY+bWHZr0J03wuzNFlRabk+l2ReXrweg46SwB+ZIEw3BuRHehSl1+E3yactjiAukmbAYqxx8K7gTQtbPlALt8R9bmSmOS4w1qqj2cjDYSvAkAm/od3n9njOiY/vKSgL815QHgfiN5pVJyfAKtbLFpwQXQY4GAro8qnc9cta0h4qc2cYC9jkehok71HYZ0Ny+9jGOADldqMtyzPVbfRsXtaI91VWREO1s+tE69PrzWcOH5jGMRNLlhoUfxV62cw7TQEOSeyc9wlXT73X/Ar9KtabCBjNUSXOgm626pxvjP4DlXaHQKf2QUbdGQUtwQb2QgmKC+Ho3Ow3PV70BqkP64G7PL0ZGU7S+Wu5YR4AZLR04/yVs2YThpMI4VhUmGPKhqdkEW4fe6q+YkfVYIHbDXmXf8uriQzWQM=",
+    "quelle": "Epische Stufen S. 72",
+    "hausregel": true,
+    "ruleMeta": {
+      "origin": "house_rule",
+      "sourceKey": "epic_rules_v1.magic_sf",
+      "citations": [
+        {
+          "source": "Epische Stufen.pdf",
+          "locator": "S. 72",
+          "excerpt": "Der Elementarbund"
+        }
+      ]
+    },
+    "voraussetzungen_struktur": [
+      {
+        "art": "sonderfertigkeit",
+        "name": "Elementarbund"
+      },
+      {
+        "art": "hinweis",
+        "text": "Loyalität des Dschinns mindestens 15, beim Lernen und bei jedem Einsatz"
+      }
+    ]
+  },
+  {
+    "id": "emsf_astraler_zugriff",
+    "name": "Astraler Zugriff",
+    "gruppe": "magisch",
+    "typ": "sonderfertigkeit",
+    "kategorie": "Elementarbund",
+    "seite": "Epische Stufen S. 72",
+    "beschreibung": "Der Dschinn trägt immer die Hälfte der Zauberkosten, im Notfall sogar alles.",
+    "voraussetzungen": "SF Elementarbund; MU + CH mindestens 36",
+    "kosten": "300 AP",
+    "erklarung_lang": "enc:3:5d9lfIArKkRp+2GaocUGCW8Uwq6QQ7Vardic0QShbGi74RE1QKsvZt5jZ0BZJOqmtgVRpPpkZe5c44W7BZa+pYTC15fxIw1RmJztuMUJJ2E+r0BHlq4U36/YsEeFoqZkoHLC78o16aP+v4drqPFsVuGpoUuvnPWKhq2CCMKgcD4EJsTYUT3Tz2g4qwXvrL0z1squHem0vML4xvUPMQ+XKEBNGg9767RuJ4FxuhIvmEctfqH3WkRNogTEZJnEXQrW0F3zNcZpL9ieBGo8UlbpVFLrTaRKeBgeugIlfI+LwXa225pFj2d5PrejX0fuYiXOKYM6DUfrpqgvEZscldOAJ9WhmaOEgoQNw0i8UyZ4wRY4BeEi1iifLLg+6mSN04M3PH88KRJ88KFGESuJ9u8h1bW1",
+    "quelle": "Epische Stufen S. 72",
+    "hausregel": true,
+    "ruleMeta": {
+      "origin": "house_rule",
+      "sourceKey": "epic_rules_v1.magic_sf",
+      "citations": [
+        {
+          "source": "Epische Stufen.pdf",
+          "locator": "S. 72",
+          "excerpt": "Der Elementarbund"
+        }
+      ]
+    },
+    "voraussetzungen_struktur": [
+      {
+        "art": "sonderfertigkeit",
+        "name": "Elementarbund"
+      },
+      {
+        "art": "hinweis",
+        "text": "MU und CH zusammen mindestens 36"
+      }
+    ]
+  },
+  {
+    "id": "emsf_vertiefter_bund",
+    "name": "Vertiefter Bund",
+    "gruppe": "magisch",
+    "typ": "sonderfertigkeit",
+    "kategorie": "Elementarbund",
+    "seite": "Epische Stufen S. 73",
+    "beschreibung": "Der Symbiont übernimmt Teile vom Wesen seines Dschinns: neue Fähigkeiten, aber schwerere Kontrolle.",
+    "voraussetzungen": "SF Elementarbund; MU 20, MR 21, SF Eiserner Wille II",
+    "kosten": "1200 AP",
+    "erklarung_lang": "enc:3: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",
+    "quelle": "Epische Stufen S. 73",
+    "hausregel": true,
+    "ruleMeta": {
+      "origin": "house_rule",
+      "sourceKey": "epic_rules_v1.magic_sf",
+      "citations": [
+        {
+          "source": "Epische Stufen.pdf",
+          "locator": "S. 73",
+          "excerpt": "Der Elementarbund"
+        }
+      ]
+    },
+    "voraussetzungen_struktur": [
+      {
+        "art": "sonderfertigkeit",
+        "name": "Elementarbund"
+      },
+      {
+        "art": "eigenschaft",
+        "code": "MU",
+        "min": 20
+      },
+      {
+        "art": "sonderfertigkeit",
+        "name": "Eiserner Wille II"
+      },
+      {
+        "art": "hinweis",
+        "text": "MR 21"
+      }
+    ]
+  },
+  {
+    "id": "emsf_zauberbund",
+    "name": "Zauberbund",
+    "gruppe": "magisch",
+    "typ": "sonderfertigkeit",
+    "kategorie": "Elementarbund",
+    "seite": "Epische Stufen S. 73",
+    "beschreibung": "Der Symbiont addiert den halben ZfW seines Dschinns zum eigenen, wenn beide den Zauber beherrschen.",
+    "voraussetzungen": "SF Elementarbund; IN + CH mindestens 36, SF Astraler Zugriff",
+    "kosten": "1200 AP",
+    "erklarung_lang": "enc:3:yztZlfXfSaGc5IrsGgdVekQnbVrCw0geWa14psZO9xo1FexmUl18Z5I8dFnLKp4pDfcpZ9HzK+t5jJVMasIAJzyCpyf1QVJ4DlasRWBLhZvnMVw+g2dyXO26wdr7NcTNcTIaokihIDkV83ayxBkeUAq+8bfNtpKZaOvkEjDKNyVdLUvralOK5JV9anxxyEl1zh2BGaxP1c4TcY/Lj4bj/BIOu+6T8KCw8PD6wG6J4BOwcE37JzvSPuIlm6gN35a0kni3uIIipNqqcHimfq6LnmRg4Gah0B+goMfT7f63PJJdMDVJT/vB6toWbdivJmlJ2EIxbrEN1ZHM5A==",
+    "quelle": "Epische Stufen S. 73",
+    "hausregel": true,
+    "ruleMeta": {
+      "origin": "house_rule",
+      "sourceKey": "epic_rules_v1.magic_sf",
+      "citations": [
+        {
+          "source": "Epische Stufen.pdf",
+          "locator": "S. 73",
+          "excerpt": "Der Elementarbund"
+        }
+      ]
+    },
+    "voraussetzungen_struktur": [
+      {
+        "art": "sonderfertigkeit",
+        "name": "Elementarbund"
+      },
+      {
+        "art": "sonderfertigkeit",
+        "name": "Astraler Zugriff"
+      },
+      {
+        "art": "hinweis",
+        "text": "IN und CH zusammen mindestens 36"
+      }
+    ]
   }
 ]

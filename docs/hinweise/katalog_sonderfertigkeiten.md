@@ -227,7 +227,10 @@ Ausgelagert aus der früheren `CLAUDE.md` (Stand 16.10.2026), Wortlaut unveränd
   (WdS S. 68; ohne `typ`, darauf baut `gefecht_freigabe_rules_test.dart`).
   Ebenso neu formuliert: `wirkung` und `technik` der 12 Vertrautenrituale
   (`vertrautenmagie_rituale.json`, Preset per Sync-Tool nachgezogen).
-  Offen: Elementarbund-SF (Epische Stufen S. 69–76).
+  Die Elementarbund-SF (Epische Stufen S. 69–73, `emsf_elementarbund` und
+  vier Folge-SF) stehen in `magische_sonderfertigkeiten.json`; offen sind die
+  vier Symbiontenzauber (S. 74–76) und die Regelmechanik des Bundes, siehe
+  `docs/rules_mapping_house_rules_v1.md`.
 - **Geschuetzte Texte ausserhalb der Sektionen (KAT-01, 16.11.2026):**
   `alchimika.json` (`wirkung`, `qualitaeten[].wirkung`; der Bulk-Decrypt
   entschluesselt auch `CatalogSourceData.alchimika`, Anzeigen lesen
