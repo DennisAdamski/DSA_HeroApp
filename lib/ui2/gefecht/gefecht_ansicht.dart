@@ -21,6 +21,7 @@ import 'gefecht_zauberwirkungen.dart';
 import 'gefecht_patzer.dart';
 import 'gefecht_klingen.dart';
 import 'gefecht_grossmeister.dart';
+import 'gefecht_tischhinweise.dart';
 
 import 'package:dsa_heldenverwaltung/state/gefecht_provider.dart';
 import 'package:dsa_heldenverwaltung/state/gefecht_patzer_provider.dart';
@@ -29,7 +30,9 @@ import 'package:dsa_heldenverwaltung/state/hero_computed_snapshot.dart';
 import 'package:dsa_heldenverwaltung/state/hero_providers.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/artefakt_zauber_liste_rules.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/gefecht_rules.dart';
+import 'package:dsa_heldenverwaltung/rules/derived/gefecht_ablauf_rules.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/gefecht_grossmeister_rules.dart';
+import 'package:dsa_heldenverwaltung/rules/derived/gefecht_tischhinweise_rules.dart';
 import 'package:dsa_heldenverwaltung/ui2/spielen/karto_held_schreiben.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/gefecht_lage_rules.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/gefecht_patzer_rules.dart';
@@ -44,6 +47,12 @@ import 'package:dsa_heldenverwaltung/ui2/shell/karto_gefechts_adapter.dart';
 import 'package:dsa_heldenverwaltung/ui2/spielen/karto_abschnitt.dart';
 import 'package:dsa_heldenverwaltung/ui2/spielen/karto_ressourcenleiste.dart';
 import 'package:dsa_heldenverwaltung/ui2/widgets/karto_probenkuerzel.dart';
+import 'package:dsa_heldenverwaltung/ui2/widgets/karto_flaeche.dart';
+import 'package:dsa_heldenverwaltung/ui2/widgets/karto_heldensiegel.dart';
+import 'package:dsa_heldenverwaltung/ui2/widgets/karto_papier.dart';
+import 'package:dsa_heldenverwaltung/ui2/theme/karto_heldensiegel_profil.dart';
+import 'package:dsa_heldenverwaltung/ui2/theme/karto_tokens.dart';
+import 'package:dsa_heldenverwaltung/ui2/foundation/karto_spacing.dart';
 
 import 'gefecht_aktionsdialog.dart';
 
@@ -133,11 +142,40 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
           canPop: !_busy,
           child: Scaffold(
             appBar: AppBar(
-              title: const Text('Gefecht'),
+              // Schmal fehlt der Platz neben „Probe“ und „Beenden“.
+              title:
+                  snapshot == null ||
+                      kartoBreiteVon(context) == KartoBreite.schmal
+                  ? const Text('Gefecht')
+                  : Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        KartoHeldensiegel(
+                          groesse: 28,
+                          profil: KartoSiegelProfil.ausAngaben(
+                            rasse: snapshot.hero.background.rasse,
+                            kultur: snapshot.hero.background.kultur,
+                            magisch:
+                                snapshot.resourceActivation.magic.isEnabled,
+                            karmal:
+                                snapshot.resourceActivation.divine.isEnabled,
+                          ),
+                        ),
+                        const SizedBox(width: Abstand.normal),
+                        const Flexible(
+                          child: Text(
+                            'Gefecht',
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                    ),
               // Fixiert: die schwankenden Kampfwerte bleiben beim Scrollen sichtbar.
               bottom: s != null && snapshot != null
                   ? GefechtKampfwerteLeiste(
                       werte: gefechtsKampfwerte(s, snapshot, katalog),
+                      runde: s.runde,
+                      rundenwerte: _rundenwerte(s, snapshot, katalog),
                     )
                   : null,
               actions: [
@@ -159,164 +197,175 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
                     kartoBreiteVon(context) == KartoBreite.schmal
                 ? _schnellleiste(s, snapshot, katalog)
                 : null,
-            body: s == null
-                ? const Center(child: Text('Kein laufendes Gefecht.'))
-                : snapshot == null
-                ? Center(
-                    child: geladen.hasError
-                        ? Text('Spielwerte nicht geladen: ${geladen.error}')
-                        : const CircularProgressIndicator(),
-                  )
-                : LayoutBuilder(
-                    builder: (context, constraints) {
-                      final w = gefechtswerteFuer(snapshot, katalog: katalog);
-                      final angriff = _angriff(s, snapshot, katalog);
-                      final verteidigung = _verteidigung(s, snapshot, katalog);
-                      final manoever = _manoever(s, snapshot, katalog);
-                      final ressourcen = _vitalwerte(snapshot);
-                      final magie = GefechtMagie(
-                        werte: snapshot,
-                        katalog: katalog,
-                        zuletzt: s.zuletztGewirkt,
-                        talentBeOverride: ref.watch(
-                          talentBeOverrideProvider(widget.heroId),
-                        ),
-                        epicAdvantagesActive: ref.watch(
-                          heroEpicAdvantagesActiveProvider(widget.heroId),
-                        ),
-                        gesperrt: _busy,
-                        onZauber: (z) => _run(
-                          () => zeigeGefechtsWirken(
-                            context: context,
-                            ref: ref,
-                            heroId: widget.heroId,
-                            bestand: _bruecke,
-                            zauber: z,
+            body: KartoPapier(
+              child: s == null
+                  ? const Center(child: Text('Kein laufendes Gefecht.'))
+                  : snapshot == null
+                  ? Center(
+                      child: geladen.hasError
+                          ? Text('Spielwerte nicht geladen: ${geladen.error}')
+                          : const CircularProgressIndicator(),
+                    )
+                  : LayoutBuilder(
+                      builder: (context, constraints) {
+                        final w = gefechtswerteFuer(snapshot, katalog: katalog);
+                        final angriff = _angriff(s, snapshot, katalog);
+                        final verteidigung = _verteidigung(
+                          s,
+                          snapshot,
+                          katalog,
+                        );
+                        final manoever = _manoever(s, snapshot, katalog);
+                        final ressourcen = _vitalwerte(snapshot);
+                        final magie = GefechtMagie(
+                          werte: snapshot,
+                          katalog: katalog,
+                          zuletzt: s.zuletztGewirkt,
+                          talentBeOverride: ref.watch(
+                            talentBeOverrideProvider(widget.heroId),
                           ),
-                        ),
-                        onKarma: (t) => _run(
-                          () => zeigeGefechtsWirken(
-                            context: context,
-                            ref: ref,
-                            heroId: widget.heroId,
-                            bestand: _bruecke,
-                            talent: t,
+                          epicAdvantagesActive: ref.watch(
+                            heroEpicAdvantagesActiveProvider(widget.heroId),
                           ),
-                        ),
-                        onAuftrag: (titel, probe, beschreibung) => _run(
-                          () => _aktion(
-                            s,
-                            snapshot,
-                            katalog,
-                            Gefechtsaktion.handlung,
-                            titel,
-                            probe: probe,
-                            manuell: true,
-                            beschreibung: beschreibung,
-                          ),
-                        ),
-                      );
-                      return SingleChildScrollView(
-                        padding: const EdgeInsets.all(16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            GefechtRundenleiste(
-                              onAktion: _run,
-                              zustand: s,
-                              werte: w,
-                              gesperrt: _busy,
-                              onAendern: _controller.setzen,
-                              onRunde: () =>
-                                  _run(() async => _naechsteRunde(s)),
-                            ),
-                            if (_fehler != null) _fehlerhinweis(_fehler!),
-                            ..._lagebanner(snapshot),
-                            const SizedBox(height: 12),
-                            GefechtPatzer(
+                          gesperrt: _busy,
+                          onZauber: (z) => _run(
+                            () => zeigeGefechtsWirken(
+                              context: context,
+                              ref: ref,
                               heroId: widget.heroId,
-                              bestand: () => _bruecke,
-                              gesperrt: _busy,
-                              onAktion: _run,
+                              bestand: _bruecke,
+                              zauber: z,
                             ),
-                            if (s.handlung != null) _handlung(s, snapshot),
-                            GefechtKlingenkarte(
+                          ),
+                          onKarma: (t) => _run(
+                            () => zeigeGefechtsWirken(
+                              context: context,
+                              ref: ref,
                               heroId: widget.heroId,
-                              bestand: () => _bruecke,
-                              gesperrt: _busy,
-                              onAktion: _run,
+                              bestand: _bruecke,
+                              talent: t,
                             ),
-                            GefechtAnordnung(
-                              breite: constraints.maxWidth,
-                              meisterschaft: _meisterschaft(s, snapshot),
-                              vitalwerte: ressourcen,
-                              angriff: angriff,
-                              verteidigung: verteidigung,
-                              manoever: manoever,
-                              magie: Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  magie,
-                                  const SizedBox(height: 16),
-                                  _zauberwirkungen(),
-                                ],
+                          ),
+                          onAuftrag: (titel, probe, beschreibung) => _run(
+                            () => _aktion(
+                              s,
+                              snapshot,
+                              katalog,
+                              Gefechtsaktion.handlung,
+                              titel,
+                              probe: probe,
+                              manuell: true,
+                              beschreibung: beschreibung,
+                            ),
+                          ),
+                        );
+                        return SingleChildScrollView(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              GefechtRundenleiste(
+                                onAktion: _run,
+                                zustand: s,
+                                werte: w,
+                                gesperrt: _busy,
+                                onAendern: _controller.setzen,
+                                onRunde: () =>
+                                    _run(() async => _naechsteRunde(s)),
                               ),
-                              weitere: [
-                                _weitere(s, snapshot, katalog),
-                                GefechtReservekarte(
-                                  heroId: widget.heroId,
-                                  bestand: () => _bruecke,
-                                  gesperrt: _busy,
-                                  onAktion: _run,
+                              if (_fehler != null) _fehlerhinweis(_fehler!),
+                              ..._lagebanner(snapshot),
+                              const SizedBox(height: 12),
+                              GefechtPatzer(
+                                heroId: widget.heroId,
+                                bestand: () => _bruecke,
+                                gesperrt: _busy,
+                                onAktion: _run,
+                                teil: GefechtPatzerTeil.folgen,
+                              ),
+                              if (s.handlung != null) _handlung(s, snapshot),
+                              GefechtKlingenkarte(
+                                heroId: widget.heroId,
+                                bestand: () => _bruecke,
+                                gesperrt: _busy,
+                                onAktion: _run,
+                              ),
+                              GefechtAnordnung(
+                                breite: constraints.maxWidth,
+                                meisterschaft: _meisterschaft(s, snapshot),
+                                hinweise: _tischhinweise(snapshot, katalog),
+                                vitalwerte: ressourcen,
+                                angriff: angriff,
+                                verteidigung: verteidigung,
+                                manoever: manoever,
+                                magie: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    magie,
+                                    const SizedBox(height: 16),
+                                    _zauberwirkungen(),
+                                  ],
                                 ),
-                              ],
-                              begegnung: [
-                                GefechtGegnerkarte(
-                                  heroId: widget.heroId,
-                                  waffenDk: w.waffenDk,
-                                  fernkampf: w.fernkampf,
-                                  gesperrt: _busy,
-                                  onAktion: _run,
-                                ),
-                                GefechtInitiativkarte(
-                                  heroId: widget.heroId,
-                                  gesperrt: _busy,
-                                  onAktion: _run,
-                                ),
-                                GefechtBegleiter(
-                                  begleiter: snapshot.hero.companions,
-                                  zustaende: snapshot.state.begleiterZustaende,
-                                  gesperrt: _busy,
-                                  // Nur Würfel: kein Schreibweg, nichts wird
-                                  // am Gegner gebucht.
-                                  onProbe: (request) => _run(
-                                    () => _bruecke.gefechtsProbe(
-                                      context: context,
-                                      ref: ref,
-                                      heroId: widget.heroId,
-                                      request: request,
+                                weitere: [
+                                  _weitere(s, snapshot, katalog),
+                                  GefechtReservekarte(
+                                    heroId: widget.heroId,
+                                    bestand: () => _bruecke,
+                                    gesperrt: _busy,
+                                    onAktion: _run,
+                                  ),
+                                ],
+                                begegnung: [
+                                  GefechtGegnerkarte(
+                                    heroId: widget.heroId,
+                                    waffenDk: w.waffenDk,
+                                    fernkampf: w.fernkampf,
+                                    gesperrt: _busy,
+                                    onAktion: _run,
+                                  ),
+                                  GefechtInitiativkarte(
+                                    heroId: widget.heroId,
+                                    gesperrt: _busy,
+                                    onAktion: _run,
+                                  ),
+                                  GefechtBegleiter(
+                                    begleiter: snapshot.hero.companions,
+                                    zustaende:
+                                        snapshot.state.begleiterZustaende,
+                                    gesperrt: _busy,
+                                    // Nur Würfel: kein Schreibweg, nichts wird
+                                    // am Gegner gebucht.
+                                    onProbe: (request) => _run(
+                                      () => _bruecke.gefechtsProbe(
+                                        context: context,
+                                        ref: ref,
+                                        heroId: widget.heroId,
+                                        request: request,
+                                      ),
                                     ),
                                   ),
-                                ),
-                              ],
-                              ausruestung: Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  _ausruestung(snapshot),
-                                  if (gefechtsArtefakte(snapshot.hero)
-                                      .isNotEmpty) ...[
-                                    const SizedBox(height: 16),
-                                    _artefakte(snapshot),
-                                  ],
                                 ],
+                                ausruestung: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    _ausruestung(snapshot),
+                                    if (gefechtsArtefakte(snapshot.hero)
+                                        .isNotEmpty) ...[
+                                      const SizedBox(height: 16),
+                                      _artefakte(snapshot),
+                                    ],
+                                  ],
+                                ),
                               ),
-                            ),
-                            widget.bestand.spielProtokoll(snapshot),
-                          ],
-                        ),
-                      );
-                    },
-                  ),
+                              widget.bestand.spielProtokoll(snapshot),
+                            ],
+                          ),
+                        );
+                      },
+                    ),
+            ),
           ),
         ),
       ),
@@ -348,6 +397,50 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
         ),
       ),
     );
+  }
+
+  // Verbleibende Aktionen und Marken der Runde für die Kampfwerteleiste.
+  List<(String, String)> _rundenwerte(
+    Gefechtszustand s,
+    HeroComputedSnapshot snapshot,
+    RulesCatalog? katalog,
+  ) {
+    final w = gefechtswerteFuer(snapshot, katalog: katalog);
+    return [
+      ('AT', '${gefechtsAngriffe(s)}'),
+      ('PA', '${gefechtsParaden(s, w)}'),
+      ('Frei', '${gefechtFreieMarken(s, w)}'),
+      ('Zusatz', '${gefechtZusatzMarken(s, w)}'),
+    ];
+  }
+
+  // Epische Kampfbox und Tischhinweise; leere Gruppen erscheinen nicht.
+  List<Widget> _tischhinweise(
+    HeroComputedSnapshot snapshot,
+    RulesCatalog? katalog,
+  ) {
+    final alle = gefechtsTischhinweise(
+      snapshot: snapshot,
+      epicAdvantagesActive: ref.watch(
+        heroEpicAdvantagesActiveProvider(widget.heroId),
+      ),
+      catalog: katalog,
+    );
+    bool box(GefechtTischhinweis h) =>
+        h.quelle == GefechtHinweisQuelle.episch ||
+        h.quelle == GefechtHinweisQuelle.kampfstil;
+    final episch = [
+      for (final h in alle)
+        if (box(h)) h,
+    ];
+    final weitere = [
+      for (final h in alle)
+        if (!box(h)) h,
+    ];
+    return [
+      if (episch.isNotEmpty) GefechtEpischeKampfbox(hinweise: episch),
+      if (weitere.isNotEmpty) GefechtTischhinweiskarte(hinweise: weitere),
+    ];
   }
 
   // Karte und Ausführung rufen dieselbe Freigabe auf; auch Sperren erklären sich.
@@ -409,9 +502,8 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
   }
 
   // Fehler bleiben sichtbar, bis die nächste Aktion beginnt oder er geschlossen wird.
-  Widget _fehlerhinweis(String text) => Card(
+  Widget _fehlerhinweis(String text) => _warnflaeche(
     key: const ValueKey('gefecht-fehler'),
-    color: Theme.of(context).colorScheme.errorContainer,
     child: ListTile(
       leading: const Icon(Icons.error_outline),
       title: Text(text),
@@ -429,6 +521,7 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
     RulesCatalog? k,
   ) => KartoAbschnitt(
     titel: 'Angriff',
+    symbol: Icons.sports_martial_arts,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -499,6 +592,7 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
     RulesCatalog? k,
   ) => KartoAbschnitt(
     titel: 'Verteidigung',
+    symbol: Icons.shield_outlined,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -552,6 +646,7 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
     RulesCatalog? k,
   ) => KartoAbschnitt(
     titel: 'Weitere Aktionen',
+    symbol: Icons.more_horiz,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -605,6 +700,14 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
           Gefechtsaktion.handlung,
           'Manuelle Sonderaktion',
           manuell: true,
+        ),
+        // Einstieg in den Bruchtest; offene Folgen stehen oben in der Ansicht.
+        GefechtPatzer(
+          heroId: widget.heroId,
+          bestand: () => _bruecke,
+          gesperrt: _busy,
+          onAktion: _run,
+          teil: GefechtPatzerTeil.einstieg,
         ),
       ],
     ),

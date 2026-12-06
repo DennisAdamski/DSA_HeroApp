@@ -26,6 +26,7 @@ class _GefechtManoeverlisteState extends State<GefechtManoeverliste> {
   @override
   Widget build(BuildContext context) => KartoAbschnitt(
     titel: 'Manöver',
+    symbol: Icons.swap_calls,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

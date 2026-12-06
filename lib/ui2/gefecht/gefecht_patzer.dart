@@ -44,6 +44,18 @@ void starteGefechtsPatzer({
       );
 }
 
+/// Welcher Teil der Patzerkarte an dieser Stelle steht.
+enum GefechtPatzerTeil {
+  /// Einstieg und offene Folgen an einer Stelle (eigenständig).
+  alles,
+
+  /// Nur offene Folgen; ohne offene Folge bleibt die Stelle leer.
+  folgen,
+
+  /// Nur der Bruchtest-Einstieg, solange keine Folge offen ist.
+  einstieg,
+}
+
 /// Geführte tatsächliche Patzer und ausdrücklich festgestellte Bruchtestanlässe.
 class GefechtPatzer extends ConsumerStatefulWidget {
   /// Alle Bedienungen verwenden den übergeordneten Gefechts-Guard.
@@ -53,8 +65,12 @@ class GefechtPatzer extends ConsumerStatefulWidget {
     required this.bestand,
     required this.gesperrt,
     required this.onAktion,
+    this.teil = GefechtPatzerTeil.alles,
   });
   final String heroId;
+
+  /// Teil der Karte; die Gefechtsansicht trennt Einstieg und Folgen.
+  final GefechtPatzerTeil teil;
 
   /// Löst die Gefechtsbrücke erst beim Bedienen auf; die Anzeige braucht sie nicht.
   final KartoGefechtsAdapter Function() bestand;
@@ -103,6 +119,17 @@ class _GefechtPatzerState extends ConsumerState<GefechtPatzer> {
         _fehler != null;
     // Ohne offene Folge bleibt nur der Einstieg sichtbar; die Erklärung steht
     // im Bruchtestdialog, damit die Ansicht nicht dauerhaft wächst.
+    if (offen && widget.teil == GefechtPatzerTeil.einstieg ||
+        !offen && widget.teil == GefechtPatzerTeil.folgen) {
+      return const SizedBox.shrink();
+    }
+    if (!offen && widget.teil == GefechtPatzerTeil.einstieg) {
+      return OutlinedButton(
+        key: const ValueKey('gefecht-bruchtest'),
+        onPressed: sperre ? null : () => _run(_bruchAnlass),
+        child: const Text('Bruchtest'),
+      );
+    }
     if (!offen) {
       return Align(
         alignment: Alignment.centerLeft,

@@ -27,6 +27,7 @@ void main() {
         overrides: [
           heroRepositoryProvider.overrideWithValue(repository),
           dunkelModusProvider.overrideWith((ref) => false),
+          oberflaecheProvider.overrideWithValue(Oberflaeche.codex),
           authServiceProvider.overrideWithValue(authService),
           authUserProvider.overrideWith((ref) => Stream.value(user)),
         ],

@@ -141,7 +141,7 @@ final dunkelModusProvider = Provider<bool>((ref) {
 /// Schnellzugriff auf die aktive Oberflaeche (bestehend oder Neubau).
 final oberflaecheProvider = Provider<Oberflaeche>((ref) {
   return ref.watch(appSettingsProvider).valueOrNull?.oberflaeche ??
-      Oberflaeche.codex;
+      Oberflaeche.kartograph;
 });
 
 /// Geraetelokale Freigabe fuer Animationen.

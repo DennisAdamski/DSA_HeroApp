@@ -103,15 +103,27 @@ extension _GefechtAnsichtTeile on _GefechtAnsichtState {
     ];
     return [
       for (final t in texte)
-        Card(
+        _warnflaeche(
           key: ValueKey('gefecht-lage-$t'),
-          color: Theme.of(context).colorScheme.errorContainer,
           child: ListTile(
             leading: const Icon(Icons.warning_amber_rounded),
             title: Text(t),
           ),
         ),
     ];
+  }
+
+  // Warnungen auf gesiegelter Fläche: Siegelrot getönt statt Material-Karte.
+  Widget _warnflaeche({required Key key, required Widget child}) {
+    final karto = context.karto;
+    return Padding(
+      key: key,
+      padding: const EdgeInsets.only(top: Abstand.normal),
+      child: KartoFlaeche(
+        toenung: karto.siegel.withValues(alpha: 0.12),
+        child: ListTileTheme(iconColor: karto.siegel, child: child),
+      ),
+    );
   }
 
   // Talent- und Eigenschaftsproben laufen über denselben Guard wie Aktionen.
@@ -209,6 +221,7 @@ extension _GefechtAnsichtTeile on _GefechtAnsichtState {
         ? const SizedBox.shrink()
         : KartoAbschnitt(
             titel: 'Artefakte',
+            symbol: Icons.auto_awesome_outlined,
             child: Material(
               type: MaterialType.transparency,
               child: Column(
@@ -246,6 +259,7 @@ extension _GefechtAnsichtTeile on _GefechtAnsichtState {
 
   Widget _ausruestung(HeroComputedSnapshot snapshot) => KartoAbschnitt(
     titel: 'Geführte Ausrüstung',
+    symbol: Icons.backpack_outlined,
     aktion: TextButton(
       onPressed: _busy
           ? null

@@ -134,7 +134,24 @@ Ausgelagert aus der früheren `CLAUDE.md` (Stand 16.10.2026), Wortlaut unveränd
   Gefecht: `gefecht_probenwahl.dart` mit Zeitbedarf aus `gefecht_talent_rules.dart`.
   Benannte Handlungen (WdS S. 55) liefert `gefecht_aktionskatalog_rules.dart`
   mit `gefecht_aktionswahl.dart`; die LeP-/AuP-Lage (`gefecht_lage_rules.dart`)
-  erscheint nur als Banner. Inventar und „Gegenstand benutzen“:
+  erscheint nur als Banner. Nicht berechnete Kampfwirkungen sammelt
+  `gefechtsTischhinweise` (`gefecht_tischhinweise_rules.dart`): epische
+  Haupteigenschafts-Boni mit `kampf: true` (`epicKampfBoni`), epische SF und
+  der aktive Klingentänzer füllen die Epische Kampfbox („Kampfstil“ ohne
+  epischen Eintrag), nicht gerechnete Kampf-SF (Ausschlussliste
+  `_gerechneteKampfSf`), kampfrelevante allgemeine/magische/karmale SF
+  (`_kampfrelevanteSf`, Katalog-`beschreibung`), Vor-/Nachteile
+  (`_kampfMerkmale`, eigene Kurztexte), Artefakte/Geweihtes, Zauberhinweise
+  und Elixier-Nebenwirkungen die Karte „Am Spieltisch beachten“
+  (`gefecht_tischhinweise.dart`). Beide Boxen klappen über eine eigene
+  `KartoKachelSteuerung` ein (Stand in `PageStorage`). Rundenzähler und
+  verbleibende AT/PA/Frei/Zusatz stehen als Rundenmarke in der
+  Kampfwerteleiste; der Bruchtest-Einstieg (`GefechtPatzerTeil.einstieg`)
+  liegt in „Weitere Aktionen“, offene Folgen (`folgen`) bleiben oben. Waffen-/Großmeister-Wirkungen zeigt weiter
+  allein die Meisterschaftskarte. `GefechtAnordnung` legt jeden Spaltenabschnitt
+  in eine `KartoKachelSteuerung(kennung: 'gefecht')` und gibt ihm so die
+  Heldenbogen-Fassung; die Vitalwerte setzen die Steuerung innen zurück.
+  Inventar und „Gegenstand benutzen“:
   `gefecht_inventar.dart` mit `gefecht_inventar_rules.dart`; abgebucht wird
   erst beim Abschluss nach Bestätigung über `inventar_verbrauch_rules.dart`
   (`menge` vor `anzahl`, frisch über `updateHero`). Begleiter
