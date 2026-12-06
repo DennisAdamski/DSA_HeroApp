@@ -855,7 +855,7 @@
     "typ": "sonderfertigkeit",
     "kategorie": "Handwerk",
     "seite": "Wege der Helden S. 277",
-    "beschreibung": "Ermöglicht das effektive Fälschen von Schriftstücken und Kunstwerken sowie das Erkennen solcher Fälschungen.",
+    "beschreibung": "Schriftstücke und Kunstwerke überzeugend fälschen und Fälschungen anderer durchschauen.",
     "voraussetzungen": "Alchimie 5, Malen/Zeichnen 7, Schriftlicher Ausdruck 5; passende Schriften 7+",
     "voraussetzungen_struktur": [
       {
@@ -1118,7 +1118,7 @@
     "typ": "sonderfertigkeit",
     "kategorie": "Handel",
     "seite": "Wege der Helden S. 278",
-    "beschreibung": "Ein Tier (meist ein Pferd) kann optisch aufgewertet werden, um einen höheren Preis beim Verkauf zu erzielen.",
+    "beschreibung": "Ein Tier, meist ein Pferd, für den Verkauf besser aussehen lassen, als es ist.",
     "voraussetzungen": "Reiten, Sich Verkleiden, Abrichten und Überreden jeweils TaW 7",
     "voraussetzungen_struktur": [
       {
