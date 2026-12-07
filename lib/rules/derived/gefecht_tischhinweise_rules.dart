@@ -8,7 +8,9 @@
 library;
 
 import 'package:dsa_heldenverwaltung/catalog/rules_catalog.dart';
+import 'package:dsa_heldenverwaltung/domain/artefakt_daten.dart';
 import 'package:dsa_heldenverwaltung/domain/attribute_codes.dart';
+import 'package:dsa_heldenverwaltung/domain/hero_inventory_entry.dart';
 import 'package:dsa_heldenverwaltung/domain/inventory_item_modifier.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/combat_special_ability_state.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/epic_main_attribute_rules.dart';
@@ -41,6 +43,9 @@ enum GefechtHinweisQuelle {
   elixier,
 }
 
+/// Eine gespeicherte Zusatzangabe zu einem Hinweis (Bezeichnung, Wert).
+typedef GefechtHinweisAngabe = ({String label, String wert});
+
 /// Ein einzelner Hinweis: kurze Kennung plus Klartext.
 class GefechtTischhinweis {
   /// Erzeugt einen unveränderlichen Hinweis.
@@ -48,6 +53,7 @@ class GefechtTischhinweis {
     required this.quelle,
     required this.titel,
     required this.text,
+    this.angaben = const <GefechtHinweisAngabe>[],
   });
 
   /// Gruppe des Hinweises.
@@ -59,15 +65,88 @@ class GefechtTischhinweis {
   /// Der eigentliche Hinweis.
   final String text;
 
+  /// Weitere gespeicherte Angaben für die Detailansicht; leer = keine.
+  final List<GefechtHinweisAngabe> angaben;
+
   @override
   bool operator ==(Object other) =>
       other is GefechtTischhinweis &&
       other.quelle == quelle &&
       other.titel == titel &&
-      other.text == text;
+      other.text == text &&
+      other.angaben.length == angaben.length &&
+      [for (var i = 0; i < angaben.length; i++) angaben[i] == other.angaben[i]]
+          .every((gleich) => gleich);
 
   @override
-  int get hashCode => Object.hash(quelle, titel, text);
+  int get hashCode => Object.hash(quelle, titel, text, Object.hashAll(angaben));
+}
+
+// Nicht leere Angaben; Leerraum wird gekürzt.
+List<GefechtHinweisAngabe> _angaben(Map<String, String> werte) =>
+    List<GefechtHinweisAngabe>.unmodifiable([
+      for (final e in werte.entries)
+        if (e.value.trim().isNotEmpty) (label: e.key, wert: e.value.trim()),
+    ]);
+
+List<GefechtHinweisAngabe> _sfAngaben({
+  required String kategorie,
+  required String voraussetzungen,
+  required String kosten,
+  required String verbreitung,
+  required String quelle,
+  required String seite,
+}) => _angaben({
+  'Kategorie': kategorie,
+  'Voraussetzungen': voraussetzungen,
+  'Kosten': kosten,
+  'Verbreitung': verbreitung,
+  'Quelle': [
+    quelle.trim(),
+    if (seite.trim().isNotEmpty) 'S. ${seite.trim()}',
+  ].where((t) => t.isNotEmpty).join(', '),
+});
+
+String _artefaktArt(ArtefaktArt art) => switch (art) {
+  ArtefaktArt.matrixgeber => 'Matrixgeber',
+  ArtefaktArt.spruchspeicherEinmalig => 'Spruchspeicher (einmalig)',
+  ArtefaktArt.spruchspeicherAufladbar => 'Spruchspeicher (aufladbar)',
+  ArtefaktArt.spruchspeicherSemipermanent => 'Spruchspeicher (semipermanent)',
+  ArtefaktArt.zaubertalisman => 'Zaubertalisman',
+  ArtefaktArt.spruchspeicherPermanent => 'Spruchspeicher (permanent)',
+};
+
+String _zauberZeile(ArtefaktZauber z) => [
+  z.name + (z.variante.trim().isEmpty ? '' : ' (${z.variante.trim()})'),
+  if (z.repraesentation.trim().isNotEmpty) z.repraesentation.trim(),
+  if (z.zfw != null) 'ZfW ${z.zfw}',
+  if (z.kostenAsp != null) '${z.kostenAsp} AsP',
+  if (z.reichweite.trim().isNotEmpty) 'Reichweite ${z.reichweite.trim()}',
+  if (z.wirkungsdauer.trim().isNotEmpty) 'Dauer ${z.wirkungsdauer.trim()}',
+  if (z.zielHinweis.trim().isNotEmpty) 'Ziel ${z.zielHinweis.trim()}',
+  if (z.notiz.trim().isNotEmpty) z.notiz.trim(),
+].join(' · ');
+
+// Alles, was am Inventareintrag zu Herkunft, Modifikatoren und Artefakt steht.
+List<GefechtHinweisAngabe> _eintragAngaben(HeroInventoryEntry? e) {
+  if (e == null) return const <GefechtHinweisAngabe>[];
+  final a = e.artefaktDaten;
+  final mods = [
+    for (final m in e.modifiers)
+      '${m.targetId} ${m.wert >= 0 ? '+' : ''}${m.wert}'
+          '${m.beschreibung.trim().isEmpty ? '' : ' (${m.beschreibung.trim()})'}',
+  ];
+  return _angaben({
+    'Herkunft': e.herkunft,
+    'Beschreibung': e.beschreibung,
+    'Modifikatoren': mods.join('\n'),
+    if (a != null) ...{
+      'Art': _artefaktArt(a.art) + (a.defekt ? ' – defekt' : ''),
+      'Ersteller': a.ersteller,
+      'Auslöser': a.ausloeser,
+      'Gespeicherte Zauber': a.alleZauber.map(_zauberZeile).join('\n'),
+    },
+  });
 }
 
 // Nicht-epische Kampf-SF, die die Kampfrechnung bereits einbezieht
@@ -241,6 +320,14 @@ List<GefechtTischhinweis> gefechtsTischhinweise({
             : GefechtHinweisQuelle.sonderfertigkeit,
         titel: sf.name,
         text: sf.beschreibung.trim(),
+        angaben: _sfAngaben(
+          kategorie: sf.kategorie,
+          voraussetzungen: sf.voraussetzungen,
+          kosten: sf.kosten,
+          verbreitung: sf.verbreitung,
+          quelle: sf.quelle,
+          seite: sf.seite,
+        ),
       ),
     );
   }
@@ -268,6 +355,14 @@ List<GefechtTischhinweis> gefechtsTischhinweise({
             : GefechtHinweisQuelle.sonderfertigkeit,
         titel: sf.name,
         text: sf.beschreibung.trim(),
+        angaben: _sfAngaben(
+          kategorie: sf.kategorie,
+          voraussetzungen: sf.voraussetzungen,
+          kosten: sf.kosten,
+          verbreitung: sf.verbreitung,
+          quelle: sf.quelle,
+          seite: sf.seite,
+        ),
       ),
     );
   }
@@ -293,7 +388,15 @@ List<GefechtTischhinweis> gefechtsTischhinweise({
     required String artefaktText,
     required bool geweiht,
     required String geweihtText,
+    String instanzId = '',
+    HeroInventoryEntry? eintrag,
   }) {
+    eintrag ??= instanzId.isEmpty
+        ? null
+        : hero.inventoryEntries
+              .where((e) => e.instanzId == instanzId)
+              .firstOrNull;
+    final angaben = _eintragAngaben(eintrag);
     final titel = name.trim().isEmpty ? 'Gegenstand' : name.trim();
     if (artefakt) {
       hinweise.add(
@@ -303,6 +406,7 @@ List<GefechtTischhinweis> gefechtsTischhinweise({
           text: artefaktText.trim().isEmpty
               ? 'Artefakt (ohne Beschreibung)'
               : artefaktText.trim(),
+          angaben: angaben,
         ),
       );
     }
@@ -314,6 +418,7 @@ List<GefechtTischhinweis> gefechtsTischhinweise({
           text: geweihtText.trim().isEmpty
               ? 'Geweiht (ohne Beschreibung)'
               : 'Geweiht: ${geweihtText.trim()}',
+          angaben: angaben,
         ),
       );
     }
@@ -335,6 +440,7 @@ List<GefechtTischhinweis> gefechtsTischhinweise({
       artefaktText: waffe.artifactDescription,
       geweiht: waffe.isGeweiht,
       geweihtText: waffe.geweihtDescription,
+      instanzId: waffe.inventarInstanzId,
     );
   }
   final nebenhand = config.offhandEquipment;
@@ -348,6 +454,7 @@ List<GefechtTischhinweis> gefechtsTischhinweise({
       artefaktText: e.artifactDescription,
       geweiht: e.isGeweiht,
       geweihtText: e.geweihtDescription,
+      instanzId: e.inventarInstanzId,
     );
   }
   for (final teil in config.armor.pieces.where((t) => t.isActive)) {
@@ -357,6 +464,7 @@ List<GefechtTischhinweis> gefechtsTischhinweise({
       artefaktText: teil.artifactDescription,
       geweiht: teil.isGeweiht,
       geweihtText: teil.geweihtDescription,
+      instanzId: teil.inventarInstanzId,
     );
   }
   // Getragene magische Gegenstände ohne Kampf-Slot (Ringe, Amulette …).
@@ -371,6 +479,7 @@ List<GefechtTischhinweis> gefechtsTischhinweise({
       artefaktText: eintrag.magischDescription,
       geweiht: eintrag.isGeweiht,
       geweihtText: eintrag.geweihtDescription,
+      eintrag: eintrag,
     );
   }
 
@@ -405,6 +514,7 @@ List<GefechtTischhinweis> gefechtsTischhinweise({
         quelle: GefechtHinweisQuelle.elixier,
         titel: effektName(instanz.effectId, catalog),
         text: teile.length > 1 ? teile.sublist(1).join(' · ') : quelle,
+        angaben: _angaben({'Quelle': quelle}),
       ),
     );
   }

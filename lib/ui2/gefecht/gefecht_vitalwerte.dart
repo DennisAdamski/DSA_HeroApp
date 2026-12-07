@@ -17,10 +17,14 @@ class GefechtVitalwerte extends StatelessWidget {
     required this.werte,
     required this.child,
     this.aktionen,
+    this.haltung,
   });
 
   /// Schnellzugriffe in der Überschrift, auch bei eingeklappter Kachel.
   final Widget? aktionen;
+
+  /// Haltungswahl in der Zeile unter dem Titel, auch eingeklappt bedienbar.
+  final Widget? haltung;
 
   /// Stabile Identität für den lokalen Aufklappzustand der Karte.
   final String heroId;
@@ -72,6 +76,7 @@ class GefechtVitalwerte extends StatelessWidget {
           subtitle: Wrap(
             spacing: 12,
             runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Text(
                 'LeP ${state.currentLep} / ${maxima.maxLep}',
@@ -88,6 +93,7 @@ class GefechtVitalwerte extends StatelessWidget {
                     '${wundZoneLabel[zone]}: ${wunden[zone]} '
                     '${wunden[zone] == 1 ? 'Wunde' : 'Wunden'}',
                   ),
+              ?haltung,
             ],
           ),
           initiallyExpanded: gefechtDurchhaltenOeffnen(

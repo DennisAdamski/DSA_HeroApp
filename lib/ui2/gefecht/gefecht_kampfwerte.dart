@@ -24,6 +24,7 @@ class GefechtKampfwerteLeiste extends StatelessWidget
     required this.werte,
     this.runde,
     this.rundenwerte = const [],
+    this.onNaechsteRunde,
   });
 
   /// Kampfwerte im aktuellen Gefechtsstand.
@@ -36,6 +37,9 @@ class GefechtKampfwerteLeiste extends StatelessWidget
   /// fertig gezählt von den Gefechtsregeln.
   final List<(String, String)> rundenwerte;
 
+  /// Rundenwechsel; `null` (etwa während einer Aktion) sperrt den Knopf.
+  final VoidCallback? onNaechsteRunde;
+
   /// Höhe der Leiste.
   static const double hoehe = 40;
 
@@ -47,17 +51,41 @@ class GefechtKampfwerteLeiste extends StatelessWidget
     return SizedBox(
       key: const ValueKey('gefecht-kampfwerte'),
       height: hoehe,
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 8),
-        // Wenige Einträge: alle gebaut, damit jeder erreichbar bleibt.
-        child: Row(
-          children: [
-            if (runde != null) _Rundenmarke(runde: runde!, werte: rundenwerte),
-            for (final w in werte)
-              _Eintrag(wert: w, onTap: () => zeigeGefechtKampfwert(context, w)),
-          ],
-        ),
+      child: Row(
+        children: [
+          // Fest links: der Rundenwechsel bleibt auch beim Wischen erreichbar.
+          Padding(
+            padding: const EdgeInsets.only(left: 8),
+            child: FilledButton.tonal(
+              key: const ValueKey('gefecht-naechste-runde'),
+              onPressed: onNaechsteRunde,
+              style: FilledButton.styleFrom(
+                visualDensity: VisualDensity.compact,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+              ),
+              child: const Text('Nächste Runde'),
+            ),
+          ),
+          Expanded(
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              // Wenige Einträge: alle gebaut, damit jeder erreichbar bleibt.
+              child: Row(
+                children: [
+                  if (runde != null)
+                    _Rundenmarke(runde: runde!, werte: rundenwerte),
+                  for (final w in werte)
+                    _Eintrag(
+                      wert: w,
+                      onTap: () => zeigeGefechtKampfwert(context, w),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

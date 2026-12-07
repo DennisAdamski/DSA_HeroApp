@@ -77,6 +77,9 @@ Ausgelagert aus der früheren `CLAUDE.md` (Stand 16.10.2026), Wortlaut unveränd
   Grundwerte werden von Anzeige, Dialog und frischer Auftragsprüfung verwendet.
   `gefecht_zusatz_rules.dart` verbindet konkrete Zusatzproben mit Ausrüstung,
   vorherigen regulären Aktionen und derselben nicht kumulativen Zusatzmarke.
+  „Nächste Runde“ steht in der Kampfwerteleiste, die Ansage mit Zielwahl im
+  Angriffskopf, die Haltung im Vitalwerte-Kopf; die Rundenleiste hält nur
+  Gegnerzahl, DK, Kontakt und Korrektur.
   `ui2/gefecht/` trennt Einstieg, Rundenleiste, Ansicht, Aktionsdialog,
   Manöverliste, Ausrüstung und Magie. Weitere Gefechtsregelmodule betreffen
   Auftragsprüfung, Dauerhandlungen und echte Talent-/Zauberproben.

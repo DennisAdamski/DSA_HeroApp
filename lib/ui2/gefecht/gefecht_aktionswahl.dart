@@ -165,7 +165,8 @@ class _Aktionswahl extends StatelessWidget {
               title: Text(gefechtsAktionsname(e.key)),
               subtitle: Text(
                 e.value.status == Gefechtsfreigabe.gesperrt
-                    ? gefechtsHauptgrund(e.value) ?? 'Gesperrt'
+                    ? '${gefechtsAktionsregel(e.key)}\n'
+                          '${gefechtsHauptgrund(e.value) ?? 'Gesperrt'}'
                     : gefechtsAktionsregel(e.key),
               ),
               enabled: e.value.status != Gefechtsfreigabe.gesperrt,

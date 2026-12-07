@@ -74,6 +74,51 @@ String gefechtsAktionsregel(GefechtsBenannteAktion a) => switch (a) {
         'Abwehraktion.',
 };
 
+/// Kurzer Regeltext der Kampfaktionen, der unter dem Knopfnamen steht.
+///
+/// Eigene Zusammenfassung der in `pruefeGefechtsaktion` umgesetzten Regeln;
+/// keine Zahlen, die dort nicht ebenfalls stehen.
+String gefechtsKampfaktionRegel(
+  Gefechtsaktion a, {
+  bool distanzwechsel = false,
+  bool zusatzParade = false,
+}) => switch (a) {
+  Gefechtsaktion.angriff when distanzwechsel =>
+    'Wechselt als Teil der Attacke die Distanzklasse, ohne Schaden: eine DK '
+        'annähern ohne Zuschlag, eine DK entfernen +4, zwei DK +8.',
+  Gefechtsaktion.angriff =>
+    'Eine Aktion: AT-Probe mit der geführten Waffe (Fernkampf: FK). Gelingt '
+        'sie und wird nicht abgewehrt, folgt der Trefferpunktwurf.',
+  Gefechtsaktion.parade =>
+    'Eine Aktion: PA-Probe mit der geführten Waffe; mit Fernkampfwaffe nicht '
+        'möglich. Weitere Gegner im Blick erschweren die Probe.',
+  Gefechtsaktion.schildparade =>
+    'Eine Aktion: Parade mit dem geführten Schild (Schild-PA).',
+  Gefechtsaktion.freiesAusweichen =>
+    'Freie Aktion: Ausweichen-Probe ohne Rückweichen. Danach bist du '
+        'desorientiert und brauchst zuerst die Aktion Position.',
+  Gefechtsaktion.gezieltesAusweichen =>
+    'Eine Aktion (Ausweichen I): Ausweichen-Probe mit Rückweichen um eine DK, '
+        'erschwert nach DK (H +8, N +4, S +2); zwei DK zurück +4 zusätzlich.',
+  Gefechtsaktion.position =>
+    'Aufstehen, dem Gegner wieder zuwenden oder den Kampfstil wechseln. '
+        'Beendet die Desorientierung nach freiem Ausweichen.',
+  Gefechtsaktion.orientieren =>
+    'IN-Probe, um sich im Kampf neu zu ordnen: Bei Erfolg kehrt verlorene INI '
+        'zurück und der Ansagefolgemalus endet. Mit Aufmerksamkeit ohne Probe.',
+  Gefechtsaktion.handlung =>
+    'Frei geführte Handlung ohne automatische Regelwirkung; Dauer und Wirkung '
+        'werden am Tisch bestätigt.',
+  Gefechtsaktion.freieAktion =>
+    'Kostet nur eine freie Aktion und verlangt keine Kampfprobe.',
+  Gefechtsaktion.zusatzaktion when zusatzParade =>
+    'Zusätzliche Parade: nur mit passender Ausrüstung und Sonderfertigkeit, '
+        'erst nach einer regulären Parade.',
+  Gefechtsaktion.zusatzaktion =>
+    'Zusätzliche Attacke: nur mit passender Ausrüstung und Sonderfertigkeit, '
+        'erst nach einer regulären Attacke.',
+};
+
 /// Prüft das Budget einer benannten Handlung mit denselben Grundsperren.
 Gefechtspruefung pruefeGefechtsBenannteAktion(
   Gefechtszustand s,

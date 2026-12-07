@@ -141,7 +141,8 @@ class GefechtTischhinweiskarte extends StatelessWidget {
   }
 }
 
-// Messingpunkt, Kennung als Etikett und der Hinweis als Fließtext.
+// Messingpunkt, Kennung als Etikett und der Hinweis als Fließtext; Tippen
+// öffnet die gespeicherten Angaben.
 class _HinweisZeile extends StatelessWidget {
   const _HinweisZeile({required this.hinweis});
 
@@ -153,38 +154,86 @@ class _HinweisZeile extends StatelessWidget {
     final texte = Theme.of(context).textTheme;
     return Padding(
       padding: const EdgeInsets.only(bottom: Abstand.normal),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(
-              top: Abstand.knapp,
-              right: Abstand.normal,
+      child: InkWell(
+        key: ValueKey(
+          'gefecht-hinweis-${hinweis.quelle.name}-${hinweis.titel}',
+        ),
+        onTap: () => showDialog<void>(
+          context: context,
+          builder: (_) => _HinweisDialog(hinweis: hinweis),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(
+                top: Abstand.knapp,
+                right: Abstand.normal,
+              ),
+              child: Icon(Icons.circle, size: 5, color: karto.messing),
             ),
-            child: Icon(Icons.circle, size: 5, color: karto.messing),
-          ),
-          Expanded(
-            child: Text.rich(
-              TextSpan(
-                children: [
-                  if (hinweis.titel.isNotEmpty)
-                    TextSpan(
-                      text: '${hinweis.titel}  ',
-                      style: texte.etikett.copyWith(
-                        color: karto.schriftLeise,
-                        fontWeight: FontWeight.w600,
+            Expanded(
+              child: Text.rich(
+                TextSpan(
+                  children: [
+                    if (hinweis.titel.isNotEmpty)
+                      TextSpan(
+                        text: '${hinweis.titel}  ',
+                        style: texte.etikett.copyWith(
+                          color: karto.schriftLeise,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
+                    TextSpan(
+                      text: hinweis.text,
+                      style: texte.fliess.copyWith(color: karto.schrift),
                     ),
-                  TextSpan(
-                    text: hinweis.text,
-                    style: texte.fliess.copyWith(color: karto.schrift),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+            Icon(Icons.chevron_right, size: 16, color: karto.schriftLeise),
+          ],
+        ),
       ),
+    );
+  }
+}
+
+// Detailansicht eines Hinweises: Text und alle gespeicherten Angaben.
+class _HinweisDialog extends StatelessWidget {
+  const _HinweisDialog({required this.hinweis});
+
+  final GefechtTischhinweis hinweis;
+
+  @override
+  Widget build(BuildContext context) {
+    final texte = Theme.of(context).textTheme;
+    return AlertDialog(
+      title: Text(hinweis.titel.isEmpty ? 'Hinweis' : hinweis.titel),
+      content: SingleChildScrollView(
+        child: SelectionArea(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(hinweis.text),
+              for (final a in hinweis.angaben) ...[
+                const SizedBox(height: Abstand.normal),
+                Text(a.label, style: texte.titleSmall),
+                const SizedBox(height: Abstand.knapp),
+                Text(a.wert),
+              ],
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('Schließen'),
+        ),
+      ],
     );
   }
 }

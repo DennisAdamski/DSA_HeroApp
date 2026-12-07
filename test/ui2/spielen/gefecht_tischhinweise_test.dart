@@ -108,4 +108,31 @@ void main() {
     expect(find.text('Kampfstil'), findsOneWidget);
     expect(find.text('Epischer Kampf'), findsNothing);
   });
+
+  testWidgets('Tippen auf einen Hinweis öffnet die gespeicherten Angaben', (
+    tester,
+  ) async {
+    await zeige(
+      tester,
+      const GefechtTischhinweiskarte(
+        hinweise: [
+          GefechtTischhinweis(
+            quelle: GefechtHinweisQuelle.artefakt,
+            titel: 'Flammenschwert',
+            text: 'Brennt bei Treffer.',
+            angaben: [(label: 'Auslöser', wert: 'Zünd-Wort')],
+          ),
+        ],
+      ),
+    );
+    await tester.tap(
+      find.byKey(const ValueKey('gefecht-hinweis-artefakt-Flammenschwert')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Auslöser'), findsOneWidget);
+    expect(find.text('Zünd-Wort'), findsOneWidget);
+    await tester.tap(find.text('Schließen'));
+    await tester.pumpAndSettle();
+    expect(find.text('Zünd-Wort'), findsNothing);
+  });
 }

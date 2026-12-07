@@ -57,8 +57,12 @@ import 'package:dsa_heldenverwaltung/ui2/foundation/karto_spacing.dart';
 import 'gefecht_aktionsdialog.dart';
 
 import 'package:dsa_heldenverwaltung/rules/derived/gefecht_filter_rules.dart';
+import 'package:dsa_heldenverwaltung/rules/derived/gefecht_aktionskatalog_rules.dart';
 
 import 'gefecht_rundenleiste.dart';
+import 'gefecht_ansage.dart';
+import 'gefecht_haltung.dart';
+import 'gefecht_zielwahl.dart';
 import 'gefecht_ausruestung.dart';
 import 'gefecht_magie.dart';
 import 'gefecht_manoeverliste.dart';
@@ -80,6 +84,9 @@ import 'package:dsa_heldenverwaltung/rules/derived/gefecht_kampfmittel_rules.dar
 import 'gefecht_fehlertext.dart';
 
 part 'gefecht_ansicht_teile.dart';
+
+/// Ab dieser Fensterbreite passen Kopfzeile und Kampfwerte in eine Zeile.
+const double _kLeisteImKopfAb = 1280;
 
 /// Responsive Spielansicht eines flüchtigen Gefechts mit echten Heldendaten.
 class GefechtAnsicht extends ConsumerStatefulWidget {
@@ -130,6 +137,18 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
         .asData
         ?.value;
     final snapshot = geladen.asData?.value;
+    // Breit genug: die Kampfwerte sitzen einzeilig in der Kopfzeile.
+    final leisteImKopf = MediaQuery.sizeOf(context).width >= _kLeisteImKopfAb;
+    final leiste = s != null && snapshot != null
+        ? GefechtKampfwerteLeiste(
+            werte: gefechtsKampfwerte(s, snapshot, katalog),
+            runde: s.runde,
+            rundenwerte: _rundenwerte(s, snapshot, katalog),
+            onNaechsteRunde: _busy
+                ? null
+                : () => _run(() async => _naechsteRunde(s)),
+          )
+        : null;
     // Strg/Cmd+K öffnet wie im Spielbereich die Probenauswahl, hier aber
     // gefechtsbewusst; solange diese Route oben liegt, schweigt das
     // Workspace-Kürzel darunter.
@@ -148,7 +167,9 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
                       kartoBreiteVon(context) == KartoBreite.schmal
                   ? const Text('Gefecht')
                   : Row(
-                      mainAxisSize: MainAxisSize.min,
+                      mainAxisSize: leisteImKopf
+                          ? MainAxisSize.max
+                          : MainAxisSize.min,
                       children: [
                         KartoHeldensiegel(
                           groesse: 28,
@@ -162,22 +183,21 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
                           ),
                         ),
                         const SizedBox(width: Abstand.normal),
-                        const Flexible(
-                          child: Text(
-                            'Gefecht',
-                            overflow: TextOverflow.ellipsis,
+                        if (leisteImKopf && leiste != null) ...[
+                          const Text('Gefecht'),
+                          const SizedBox(width: Abstand.normal),
+                          Expanded(child: leiste),
+                        ] else
+                          const Flexible(
+                            child: Text(
+                              'Gefecht',
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
-                        ),
                       ],
                     ),
               // Fixiert: die schwankenden Kampfwerte bleiben beim Scrollen sichtbar.
-              bottom: s != null && snapshot != null
-                  ? GefechtKampfwerteLeiste(
-                      werte: gefechtsKampfwerte(s, snapshot, katalog),
-                      runde: s.runde,
-                      rundenwerte: _rundenwerte(s, snapshot, katalog),
-                    )
-                  : null,
+              bottom: leisteImKopf ? null : leiste,
               actions: [
                 TextButton.icon(
                   key: const ValueKey('gefecht-probe'),
@@ -216,7 +236,7 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
                           katalog,
                         );
                         final manoever = _manoever(s, snapshot, katalog);
-                        final ressourcen = _vitalwerte(snapshot);
+                        final ressourcen = _vitalwerte(s, snapshot);
                         final magie = GefechtMagie(
                           werte: snapshot,
                           katalog: katalog,
@@ -270,8 +290,6 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
                                 werte: w,
                                 gesperrt: _busy,
                                 onAendern: _controller.setzen,
-                                onRunde: () =>
-                                    _run(() async => _naechsteRunde(s)),
                               ),
                               if (_fehler != null) _fehlerhinweis(_fehler!),
                               ..._lagebanner(snapshot),
@@ -455,6 +473,7 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
     GefechtsKampfmittelwahl? kampfmittel,
     bool zusatzParade = false,
     GefechtsDialogzweck zweck = GefechtsDialogzweck.aktion,
+    String? regeltext,
   }) {
     final auftrag = GefechtAuftrag(
       aktion: aktion,
@@ -481,6 +500,14 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
         : pruefeGefechtAuftrag(s, snapshot, katalog, auftrag);
     return GefechtAktionsknopf(
       titel: titel,
+      regeltext:
+          regeltext ??
+          m?.erklarung ??
+          gefechtsKampfaktionRegel(
+            aktion,
+            distanzwechsel: zweck == GefechtsDialogzweck.distanzklasse,
+            zusatzParade: zusatzParade,
+          ),
       pruefung: p,
       onPressed: _busy || katalog == null
           ? null
@@ -522,9 +549,23 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
   ) => KartoAbschnitt(
     titel: 'Angriff',
     symbol: Icons.sports_martial_arts,
+    aktion: GefechtAnsage(
+      zustand: s,
+      werte: gefechtswerteFuer(snapshot, katalog: k),
+      onAendern: _controller.setzen,
+      gesperrt: _busy,
+      onAktion: _run,
+    ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        GefechtZielwahl(
+          heroId: widget.heroId,
+          waffenDk: gefechtswerteFuer(snapshot, katalog: k).waffenDk,
+          fernkampf: gefechtswerteFuer(snapshot, katalog: k).fernkampf,
+          gesperrt: _busy,
+          onAktion: _run,
+        ),
         Text('Geführt: ${gefechtsAngriffsanzeige(snapshot)?.name ?? '–'}'),
         Text('TP ${gefechtsAngriffsanzeige(snapshot)?.tp ?? '–'}'),
         if (s.ansageFolgemalus > 0)
@@ -637,7 +678,14 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
                   Gefechtsfreigabe.gesperrt,
           // Finte und Wuchtschlag sind Ansagen der Attacke, keine eigene Aktion.
           knopf: (m) => kGefechtsBasismanoever.contains(m.id)
-              ? _knopf(s, snapshot, k, Gefechtsaktion.angriff, m.name)
+              ? _knopf(
+                  s,
+                  snapshot,
+                  k,
+                  Gefechtsaktion.angriff,
+                  m.name,
+                  regeltext: m.erklarung,
+                )
               : _knopf(s, snapshot, k, gefechtsManoeveraktion(m), m.name, m: m),
         );
   Widget _weitere(
