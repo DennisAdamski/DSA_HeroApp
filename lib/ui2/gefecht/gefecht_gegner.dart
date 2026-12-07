@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:dsa_heldenverwaltung/ui2/spielen/karto_abschnitt.dart';
 import 'package:dsa_heldenverwaltung/domain/gefecht_gegner.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/gefecht_gegner_rules.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/gefecht_ueberzahl_rules.dart';
@@ -56,182 +57,173 @@ class GefechtGegnerkarte extends ConsumerWidget {
       if (neu != null) controller.profilSpeichern(neu);
     }
 
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                Text('Gegner', style: Theme.of(context).textTheme.titleLarge),
-                TextButton(
-                  onPressed: blockiert ? null : () => onAktion(bearbeiten),
-                  child: const Text('+ Gegner'),
-                ),
-              ],
+    return KartoAbschnitt(
+      titel: 'Gegner',
+      symbol: Icons.person_search_outlined,
+      aktion: TextButton(
+        onPressed: blockiert ? null : () => onAktion(bearbeiten),
+        child: const Text('+ Gegner'),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (lage.isNotEmpty) Text(lage, key: const ValueKey('gegner-lage')),
+          if (begegnung.gegner.isEmpty)
+            const Text(
+              'Name und INI erfassen; LeP, RS und KO dürfen unbekannt '
+              'bleiben. Nur für diese Begegnung.',
             ),
-            if (lage.isNotEmpty) Text(lage, key: const ValueKey('gegner-lage')),
-            if (begegnung.gegner.isEmpty)
-              const Text(
-                'Name und INI erfassen; LeP, RS und KO dürfen unbekannt '
-                'bleiben. Nur für diese Begegnung.',
-              ),
-            for (final g in begegnung.gegner.values)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      '${g.name} · ${_schadenstext(g)} · RS ${g.rs ?? "?"} · '
-                      '${_initext(g, ueberzahl)}',
-                    ),
-                    if (_zusatztext(g).isNotEmpty) Text(_zusatztext(g)),
-                    Wrap(
-                      spacing: 6,
-                      children: [
-                        for (final st in GefechtsgegnerStatus.values)
-                          ChoiceChip(
-                            key: ValueKey('gegner-status-${g.id}-${st.name}'),
-                            label: Text(gefechtsgegnerStatusLabel[st]!),
-                            selected: g.status == st,
-                            onSelected: gesperrt
-                                ? null
-                                : (_) => onAktion(
-                                    () async =>
-                                        controller.statusSetzen(g.id, st),
-                                  ),
+          for (final g in begegnung.gegner.values)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    '${g.name} · ${_schadenstext(g)} · RS ${g.rs ?? "?"} · '
+                    '${_initext(g, ueberzahl)}',
+                  ),
+                  if (_zusatztext(g).isNotEmpty) Text(_zusatztext(g)),
+                  Wrap(
+                    spacing: 6,
+                    children: [
+                      for (final st in GefechtsgegnerStatus.values)
+                        ChoiceChip(
+                          key: ValueKey('gegner-status-${g.id}-${st.name}'),
+                          label: Text(gefechtsgegnerStatusLabel[st]!),
+                          selected: g.status == st,
+                          onSelected: gesperrt
+                              ? null
+                              : (_) => onAktion(
+                                  () async => controller.statusSetzen(g.id, st),
+                                ),
+                        ),
+                    ],
+                  ),
+                  if (gefechtsGegnerHandelt(g))
+                    DropdownButton<String?>(
+                      key: ValueKey('gegner-bindet-${g.id}'),
+                      isExpanded: true,
+                      value: teilnehmer.contains(g.bindet) ? g.bindet : null,
+                      items: [
+                        const DropdownMenuItem<String?>(
+                          value: null,
+                          child: Text('bindet niemanden'),
+                        ),
+                        for (final t in teilnehmer)
+                          DropdownMenuItem<String?>(
+                            value: t,
+                            child: Text(
+                              'bindet ${name(t)}',
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
                       ],
+                      onChanged: gesperrt
+                          ? null
+                          : (t) => onAktion(
+                              () async => controller.bindungSetzen(g.id, t),
+                            ),
                     ),
-                    if (gefechtsGegnerHandelt(g))
-                      DropdownButton<String?>(
-                        key: ValueKey('gegner-bindet-${g.id}'),
-                        isExpanded: true,
-                        value: teilnehmer.contains(g.bindet) ? g.bindet : null,
-                        items: [
-                          const DropdownMenuItem<String?>(
-                            value: null,
-                            child: Text('bindet niemanden'),
-                          ),
-                          for (final t in teilnehmer)
-                            DropdownMenuItem<String?>(
-                              value: t,
-                              child: Text(
-                                'bindet ${name(t)}',
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                        ],
-                        onChanged: gesperrt
-                            ? null
-                            : (t) => onAktion(
-                                () async => controller.bindungSetzen(g.id, t),
-                              ),
-                      ),
-                    if (gefechtsGegnerStatusvorschlag(g) case final v?)
-                      Wrap(
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        spacing: 8,
-                        children: [
-                          Text(v.grund),
-                          TextButton(
-                            key: ValueKey('gegner-vorschlag-${g.id}'),
-                            onPressed: gesperrt
-                                ? null
-                                : () => onAktion(
-                                    () async =>
-                                        controller.statusSetzen(g.id, v.status),
-                                  ),
-                            child: Text(
-                              'Als ${gefechtsgegnerStatusLabel[v.status]} markieren',
-                            ),
-                          ),
-                        ],
-                      ),
+                  if (gefechtsGegnerStatusvorschlag(g) case final v?)
                     Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       spacing: 8,
                       children: [
-                        OutlinedButton(
-                          key: ValueKey('gegner-ziel-${g.id}'),
-                          onPressed:
-                              blockiert ||
-                                  s == null ||
-                                  !gefechtsGegnerAngreifbar(g)
+                        Text(v.grund),
+                        TextButton(
+                          key: ValueKey('gegner-vorschlag-${g.id}'),
+                          onPressed: gesperrt
                               ? null
-                              : () => onAktion(() async {
-                                  ref
-                                      .read(gefechtProvider(heroId).notifier)
-                                      .setzen(
-                                        waehleGefechtsgegner(
-                                          s,
-                                          g,
-                                          heldId: heroId,
-                                          startDk: gefechtsStartDk(
-                                            waffenDk,
-                                            fernkampf: fernkampf,
-                                          ),
-                                        ),
-                                      );
-                                }),
+                              : () => onAktion(
+                                  () async =>
+                                      controller.statusSetzen(g.id, v.status),
+                                ),
                           child: Text(
-                            s?.kontext.gegnerId == g.id ? '✓ Ziel' : 'Als Ziel',
+                            'Als ${gefechtsgegnerStatusLabel[v.status]} markieren',
                           ),
                         ),
-                        TextButton(
-                          onPressed: blockiert
-                              ? null
-                              : () => onAktion(() => bearbeiten(g)),
-                          child: const Text('Werte ändern'),
-                        ),
-                        TextButton(
-                          onPressed: blockiert
-                              ? null
-                              : () => onAktion(() async {
-                                  final tp = await showDialog<int>(
-                                    context: context,
-                                    builder: (_) =>
-                                        GefechtGegnerschadendialog(gegner: g),
-                                  );
-                                  if (tp != null) {
-                                    controller.schaden(
-                                      gegnerId: g.id,
-                                      buchungId: UniqueKey().toString(),
-                                      tp: tp,
-                                    );
-                                  }
-                                }),
-                          child: const Text('Treffer übernehmen'),
-                        ),
-                        if (g.treffer.isNotEmpty)
-                          TextButton(
-                            key: ValueKey('gegner-rueck-${g.id}'),
-                            onPressed: blockiert
-                                ? null
-                                : () => onAktion(() async {
-                                    controller.trefferZuruecknehmen(
-                                      gegnerId: g.id,
-                                      buchungId: g.treffer.last.buchungId,
-                                    );
-                                  }),
-                            child: const Text('Letzten Treffer zurücknehmen'),
-                          ),
                       ],
                     ),
-                  ],
-                ),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      OutlinedButton(
+                        key: ValueKey('gegner-ziel-${g.id}'),
+                        onPressed:
+                            blockiert ||
+                                s == null ||
+                                !gefechtsGegnerAngreifbar(g)
+                            ? null
+                            : () => onAktion(() async {
+                                ref
+                                    .read(gefechtProvider(heroId).notifier)
+                                    .setzen(
+                                      waehleGefechtsgegner(
+                                        s,
+                                        g,
+                                        heldId: heroId,
+                                        startDk: gefechtsStartDk(
+                                          waffenDk,
+                                          fernkampf: fernkampf,
+                                        ),
+                                      ),
+                                    );
+                              }),
+                        child: Text(
+                          s?.kontext.gegnerId == g.id ? '✓ Ziel' : 'Als Ziel',
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: blockiert
+                            ? null
+                            : () => onAktion(() => bearbeiten(g)),
+                        child: const Text('Werte ändern'),
+                      ),
+                      TextButton(
+                        onPressed: blockiert
+                            ? null
+                            : () => onAktion(() async {
+                                final tp = await showDialog<int>(
+                                  context: context,
+                                  builder: (_) =>
+                                      GefechtGegnerschadendialog(gegner: g),
+                                );
+                                if (tp != null) {
+                                  controller.schaden(
+                                    gegnerId: g.id,
+                                    buchungId: UniqueKey().toString(),
+                                    tp: tp,
+                                  );
+                                }
+                              }),
+                        child: const Text('Treffer übernehmen'),
+                      ),
+                      if (g.treffer.isNotEmpty)
+                        TextButton(
+                          key: ValueKey('gegner-rueck-${g.id}'),
+                          onPressed: blockiert
+                              ? null
+                              : () => onAktion(() async {
+                                  controller.trefferZuruecknehmen(
+                                    gegnerId: g.id,
+                                    buchungId: g.treffer.last.buchungId,
+                                  );
+                                }),
+                          child: const Text('Letzten Treffer zurücknehmen'),
+                        ),
+                    ],
+                  ),
+                ],
               ),
-            const Divider(),
-            GefechtEigeneSeite(
-              heroId: heroId,
-              gesperrt: gesperrt,
-              onAktion: onAktion,
             ),
-          ],
-        ),
+          const Divider(),
+          GefechtEigeneSeite(
+            heroId: heroId,
+            gesperrt: gesperrt,
+            onAktion: onAktion,
+          ),
+        ],
       ),
     );
   }

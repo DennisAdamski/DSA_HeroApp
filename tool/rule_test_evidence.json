@@ -7532,6 +7532,13 @@
         "note": "Wege der Zauberei S. 14 (Chunk 4973) und Liber Liturgium S. 10-11 (Chunk 25844) erneut gelesen: misslungener Zauber kostet die halbe AsP aufgerundet (5 -> 3), Wiederholung +3 je Fehlversuch, Liturgiegrade 5 KaP je Grad mit Probenzuschlag (Grad-1) x 2, Misslingen kostet 1/5 der KaP (mindestens 1). Zauberkontrolle, Konzentrationsstärke und die Hausregel zu Liturgiekenntnis sind nicht erneut gelesen."
       }
     },
+    "test/rules/gefecht_tischhinweise_rules_test.dart": {
+      "kind": "product_contract",
+      "status": "verified",
+      "summary": "Die Datei sichert die Tischhinweise der Gefechtsansicht: Die Epische Kampfbox zeigt für epische Helden nur die nicht eingerechneten Haupteigenschafts-Kampfboni und bleibt ohne epischen Status oder bei ausgeschalteter Regel leer. Kampf-Sonderfertigkeiten, Artefakt- und geweihte Waffen, Elixier-Nebenwirkungen, kampfrelevante magische Sonderfertigkeiten, Ängste und der Klingentänzer-Kampfstil erscheinen nur, wenn die App sie nicht selbst einrechnet.",
+      "rationale": "Alle sieben Tests gelesen: Sie prüfen Filter- und Auswahllogik (was erscheint als Hinweis, was nicht) auf vorhandenen Katalog- und Heldendaten. Die Boni-Texte selbst stammen unverändert aus epic_main_attribute_rules (dort inventarisiert); die Datei behauptet keine neue Zahl, Formel oder Voraussetzung einer Regel. Produktvertragsaussage ohne neue DSA-Regelbehauptung; daher keine MCP-Suche nötig.",
+      "sources": []
+    },
     "test/rules/gefecht_zauberliste_rules_test.dart": {
       "kind": "product_contract",
       "status": "verified",

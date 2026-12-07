@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:dsa_heldenverwaltung/ui2/spielen/karto_abschnitt.dart';
 import 'package:dsa_heldenverwaltung/ui_shared/layout/breiten_schwellen.dart';
 
 /// Breite, ab der die Gefechtsansicht zweispaltig wird.
@@ -28,11 +29,16 @@ class GefechtAnordnung extends StatelessWidget {
     required this.begegnung,
     required this.ausruestung,
     this.meisterschaft,
+    this.hinweise = const <Widget>[],
   });
 
   /// Waffenmeister/Großmeister der geführten Waffe; steht bei den
   /// Vitalwerten, weil Pool und Schalter jede KR gebraucht werden.
   final Widget? meisterschaft;
+
+  /// Epische Kampfbox und Tischhinweise; stehen direkt nach der
+  /// Meisterschaft, weil sie dieselbe Art Tischregel tragen.
+  final List<Widget> hinweise;
 
   /// Verfügbare Breite aus dem umgebenden `LayoutBuilder`.
   final double breite;
@@ -45,12 +51,21 @@ class GefechtAnordnung extends StatelessWidget {
   final List<Widget> begegnung;
   final Widget ausruestung;
 
-  // Einheitlicher Abstand zwischen gestapelten Abschnitten.
+  // Einheitlicher Abstand zwischen gestapelten Abschnitten. Die Steuerung
+  // gibt jedem äußeren Abschnitt die Heldenbogen-Fassung der Spielkacheln;
+  // ohne Rückrufe entstehen keine Bedienknöpfe.
   Widget _spalte(List<Widget> kinder) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       for (final k in kinder)
-        Padding(padding: const EdgeInsets.only(bottom: 16), child: k),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: KartoKachelSteuerung(
+            kennung: 'gefecht',
+            dicht: false,
+            child: k,
+          ),
+        ),
     ],
   );
 
@@ -60,6 +75,7 @@ class GefechtAnordnung extends StatelessWidget {
       return _spalte([
         vitalwerte,
         ?meisterschaft,
+        ...hinweise,
         angriff,
         verteidigung,
         manoever,
@@ -79,6 +95,7 @@ class GefechtAnordnung extends StatelessWidget {
             child: _spalte([
               vitalwerte,
               ?meisterschaft,
+              ...hinweise,
               verteidigung,
               ...weitere,
               ...begegnung,
@@ -96,6 +113,7 @@ class GefechtAnordnung extends StatelessWidget {
           child: _spalte([
             vitalwerte,
             ?meisterschaft,
+            ...hinweise,
             ausruestung,
             ...begegnung,
           ]),

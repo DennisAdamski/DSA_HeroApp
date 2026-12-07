@@ -27,6 +27,7 @@ class EpicMainAttributeBonus {
     required this.code,
     required this.text,
     required this.umsetzung,
+    this.kampf = false,
   });
 
   /// Haupteigenschaft, an die der Bonus gebunden ist.
@@ -37,6 +38,9 @@ class EpicMainAttributeBonus {
 
   /// Unterstuetzungsgrad in dieser App.
   final EpicBonusUmsetzung umsetzung;
+
+  /// Ob der Bonus im Gefecht wirkt (Epische Kampfbox der Gefechtsansicht).
+  final bool kampf;
 }
 
 /// Alle Haupteigenschafts-Boni in Charakterblatt-Reihenfolge.
@@ -51,6 +55,13 @@ const List<EpicMainAttributeBonus> epicMainAttributeBonuses =
         code: AttributeCode.mu,
         text: 'MR +7 gegen angstauslösende Zauber',
         umsetzung: EpicBonusUmsetzung.manuell,
+        kampf: true,
+      ),
+      EpicMainAttributeBonus(
+        code: AttributeCode.mu,
+        text: 'MU-Proben gegen Schreckgestalt u. Ä. wiederholen',
+        umsetzung: EpicBonusUmsetzung.manuell,
+        kampf: true,
       ),
       EpicMainAttributeBonus(
         code: AttributeCode.mu,
@@ -73,16 +84,19 @@ const List<EpicMainAttributeBonus> epicMainAttributeBonuses =
         code: AttributeCode.kl,
         text: 'AT/PA/TP gegen analysiertes Ziel +1',
         umsetzung: EpicBonusUmsetzung.manuell,
+        kampf: true,
       ),
       EpicMainAttributeBonus(
         code: AttributeCode.inn,
         text: 'Gefahreninstinkt-Immunität gegen Überraschung',
         umsetzung: EpicBonusUmsetzung.manuell,
+        kampf: true,
       ),
       EpicMainAttributeBonus(
         code: AttributeCode.inn,
         text: 'Finten gegen den Helden um 2 erschwert',
         umsetzung: EpicBonusUmsetzung.hinweis,
+        kampf: true,
       ),
       EpicMainAttributeBonus(
         code: AttributeCode.ch,
@@ -103,16 +117,19 @@ const List<EpicMainAttributeBonus> epicMainAttributeBonuses =
         code: AttributeCode.ff,
         text: 'FF-Probe ersetzt Ausweichen gegen Fernwaffen',
         umsetzung: EpicBonusUmsetzung.manuell,
+        kampf: true,
       ),
       EpicMainAttributeBonus(
         code: AttributeCode.ge,
         text: 'Gezieltes Ausweichen bereits auf ⅓ des Wertes',
         umsetzung: EpicBonusUmsetzung.manuell,
+        kampf: true,
       ),
       EpicMainAttributeBonus(
         code: AttributeCode.ge,
         text: 'Immunität gegen Passierschläge durch Ausweichen',
         umsetzung: EpicBonusUmsetzung.manuell,
+        kampf: true,
       ),
       EpicMainAttributeBonus(
         code: AttributeCode.ko,
@@ -138,6 +155,7 @@ const List<EpicMainAttributeBonus> epicMainAttributeBonuses =
         code: AttributeCode.ko,
         text: 'Erschöpfung durch unterdrückte Wunden halbiert',
         umsetzung: EpicBonusUmsetzung.hinweis,
+        kampf: true,
       ),
       EpicMainAttributeBonus(
         code: AttributeCode.kk,
@@ -153,11 +171,13 @@ const List<EpicMainAttributeBonus> epicMainAttributeBonuses =
         code: AttributeCode.kk,
         text: 'Niederwerfen-KK-Probe wiederholen',
         umsetzung: EpicBonusUmsetzung.manuell,
+        kampf: true,
       ),
       EpicMainAttributeBonus(
         code: AttributeCode.kk,
         text: 'Zurückdrängen möglich',
         umsetzung: EpicBonusUmsetzung.manuell,
+        kampf: true,
       ),
     ];
 
@@ -392,6 +412,35 @@ List<EpicMainAttributeBonus> activeEpicMainAttributeBonuses({
     epicMainAttributeBonuses.where(
       (bonus) =>
           isEpicMainAttribute(mainAttributes: mainAttributes, code: bonus.code),
+    ),
+  );
+}
+
+/// Allgemeiner epischer Vorteil aus Kap. 2.1, in eigenen Worten.
+///
+/// Gilt fuer jeden epischen Helden unabhaengig von Haupteigenschaften und
+/// wirkt auf die gegnerische Probe; deshalb nur als Hinweis im Gefecht.
+const String kEpischGlueckstrefferHinweis =
+    'Glückliche Attacken gegen dich halbieren PA bzw. Ausweichen erst '
+    'nach allen anderen Erschwernissen.';
+
+/// Die im Gefecht wirksamen Haupteigenschafts-Boni, die die App nicht
+/// einrechnet (Epische Kampfbox).
+///
+/// Leer, wenn die Regel nicht greift oder der Held nicht episch ist.
+List<EpicMainAttributeBonus> epicKampfBoni({
+  required bool ruleActive,
+  required bool isEpisch,
+  required Attributes mainAttributes,
+}) {
+  return List<EpicMainAttributeBonus>.unmodifiable(
+    activeEpicMainAttributeBonuses(
+      ruleActive: ruleActive,
+      isEpisch: isEpisch,
+      mainAttributes: mainAttributes,
+    ).where(
+      (bonus) =>
+          bonus.kampf && bonus.umsetzung != EpicBonusUmsetzung.automatisch,
     ),
   );
 }

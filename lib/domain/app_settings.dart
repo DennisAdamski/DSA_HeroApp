@@ -54,7 +54,7 @@ class AppSettings {
     this.heroStoragePath,
     this.lastSelectedHeroId,
     this.avatarApiConfig = const AvatarApiConfig(),
-    this.oberflaeche = Oberflaeche.codex,
+    this.oberflaeche = Oberflaeche.kartograph,
     this.tabellenAnsicht = TabellenAnsicht.automatisch,
     this.abenteuerSortierung = AbenteuerSortierung.zuletztBearbeitet,
     this.summaryRailCollapsed = false,
@@ -179,7 +179,7 @@ class AppSettings {
     'heroStoragePath': heroStoragePath,
     'lastSelectedHeroId': lastSelectedHeroId,
     'avatarApiConfig': avatarApiConfig.toJson(),
-    'oberflaeche': oberflaeche.name,
+    'oberflaecheV2': oberflaeche.name,
     'tabellenAnsicht': tabellenAnsicht.name,
     'abenteuerSortierung': abenteuerSortierung.name,
     'summaryRailCollapsed': summaryRailCollapsed,
@@ -203,10 +203,12 @@ class AppSettings {
         ? rawHeroStoragePath.trim()
         : null;
     final lastSelectedHeroId = _parseNullableString(json['lastSelectedHeroId']);
-    final rawOberflaeche = json['oberflaeche'] as String?;
+    // Der alte Schluessel 'oberflaeche' wird bewusst ignoriert: er stand fast
+    // ueberall auf 'codex', so wechseln alle Bestandsgeraete einmalig zu Kartograph.
+    final rawOberflaeche = json['oberflaecheV2'] as String?;
     final oberflaeche =
         Oberflaeche.values.where((v) => v.name == rawOberflaeche).firstOrNull ??
-        Oberflaeche.codex;
+        Oberflaeche.kartograph;
     final rawAnsicht = json['tabellenAnsicht'] as String?;
     final tabellenAnsicht =
         TabellenAnsicht.values.where((v) => v.name == rawAnsicht).firstOrNull ??

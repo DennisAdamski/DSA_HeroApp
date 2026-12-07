@@ -37,8 +37,12 @@ Die Umsetzung und ihre Prüfungen werden je Teilpaket hier nachgeführt.
 - Zustand/Freigaben und einmaliger Probe-Modus implementiert. Erste Tests
   decken Umwandlung, INI-Fixierung, Ausweichsperren, SK-II-Paraden, Abbruch,
   Doppelbuchung und die bisherigen Probeaufrufer ab.
-- Einstieg und responsive Ansicht implementiert. Die Rundenleiste läuft über
-  die ganze Breite; Haltung, Gegner und DK stehen neben der direkten Ansage.
+- Einstieg und responsive Ansicht implementiert. „Nächste Runde“ sitzt fest in
+  der Kampfwerteleiste, die Ansage (`GefechtAnsage`) im Kopf des Angriffs mit
+  Zielwahl (`GefechtZielwahl`, setzt `kontext.gegnerId` wie „Als Ziel“), die
+  Haltung (`GefechtHaltungswahl`) in der Vitalwerte-Kachel. Die Rundenleiste
+  behält nur Gegnerzahl, DK, Gegnerkontakt und Manuelle Korrektur und umbricht
+  erst bei Platzmangel.
   Manöver sind suchbar und ihre Liste bleibt in der Höhe begrenzt. Auf dem
   Handy stehen Angriff, Manöver und Verteidigung vor den Vitalwerten.
 - Ausrüstung und Fachdialoge verbunden: verzögerter Waffenwechsel, frische

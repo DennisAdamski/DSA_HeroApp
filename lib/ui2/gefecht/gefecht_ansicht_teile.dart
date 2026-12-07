@@ -103,15 +103,27 @@ extension _GefechtAnsichtTeile on _GefechtAnsichtState {
     ];
     return [
       for (final t in texte)
-        Card(
+        _warnflaeche(
           key: ValueKey('gefecht-lage-$t'),
-          color: Theme.of(context).colorScheme.errorContainer,
           child: ListTile(
             leading: const Icon(Icons.warning_amber_rounded),
             title: Text(t),
           ),
         ),
     ];
+  }
+
+  // Warnungen auf gesiegelter Fläche: Siegelrot getönt statt Material-Karte.
+  Widget _warnflaeche({required Key key, required Widget child}) {
+    final karto = context.karto;
+    return Padding(
+      key: key,
+      padding: const EdgeInsets.only(top: Abstand.normal),
+      child: KartoFlaeche(
+        toenung: karto.siegel.withValues(alpha: 0.12),
+        child: ListTileTheme(iconColor: karto.siegel, child: child),
+      ),
+    );
   }
 
   // Talent- und Eigenschaftsproben laufen über denselben Guard wie Aktionen.
@@ -141,56 +153,62 @@ extension _GefechtAnsichtTeile on _GefechtAnsichtState {
   }
 
   // Fachdialoge behalten die vorhandenen Schreibwege und den gemeinsamen Guard.
-  Widget _vitalwerte(HeroComputedSnapshot snapshot) => GefechtVitalwerte(
-    heroId: widget.heroId,
-    werte: snapshot,
-    aktionen: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        IconButton(
-          tooltip: 'Schaden erhalten',
-          icon: const Icon(Icons.heart_broken_outlined),
-          onPressed: _busy
-              ? null
-              : () => _run(
-                  () => widget.bestand.schadenErhalten(
-                    context: context,
-                    ref: ref,
-                    heroId: widget.heroId,
-                  ),
-                ),
+  Widget _vitalwerte(Gefechtszustand s, HeroComputedSnapshot snapshot) =>
+      GefechtVitalwerte(
+        heroId: widget.heroId,
+        werte: snapshot,
+        haltung: GefechtHaltungswahl(
+          zustand: s,
+          onAendern: _controller.setzen,
+          gesperrt: _busy,
         ),
-        IconButton(
-          tooltip: 'Effekte verwalten',
-          icon: const Icon(Icons.auto_fix_high),
-          onPressed: _busy
-              ? null
-              : () => _run(
-                  () => widget.bestand.effekte(
-                    context: context,
-                    heroId: widget.heroId,
-                  ),
-                ),
-        ),
-      ],
-    ),
-    child: Column(
-      children: [
-        KartoRessourcenleiste(
-          werte: snapshot,
-          onBearbeiten: (r) => _run(
-            () => widget.bestand.ressourceBearbeiten(
-              context: context,
-              heroId: widget.heroId,
-              ressource: r,
+        aktionen: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            IconButton(
+              tooltip: 'Schaden erhalten',
+              icon: const Icon(Icons.heart_broken_outlined),
+              onPressed: _busy
+                  ? null
+                  : () => _run(
+                      () => widget.bestand.schadenErhalten(
+                        context: context,
+                        ref: ref,
+                        heroId: widget.heroId,
+                      ),
+                    ),
             ),
-          ),
+            IconButton(
+              tooltip: 'Effekte verwalten',
+              icon: const Icon(Icons.auto_fix_high),
+              onPressed: _busy
+                  ? null
+                  : () => _run(
+                      () => widget.bestand.effekte(
+                        context: context,
+                        heroId: widget.heroId,
+                      ),
+                    ),
+            ),
+          ],
         ),
-        widget.bestand.spielZustand(heroId: widget.heroId, werte: snapshot),
-        widget.bestand.spielEffekte(heroId: widget.heroId, werte: snapshot),
-      ],
-    ),
-  );
+        child: Column(
+          children: [
+            KartoRessourcenleiste(
+              werte: snapshot,
+              onBearbeiten: (r) => _run(
+                () => widget.bestand.ressourceBearbeiten(
+                  context: context,
+                  heroId: widget.heroId,
+                  ressource: r,
+                ),
+              ),
+            ),
+            widget.bestand.spielZustand(heroId: widget.heroId, werte: snapshot),
+            widget.bestand.spielEffekte(heroId: widget.heroId, werte: snapshot),
+          ],
+        ),
+      );
   // Laufende Zauberwirkungen bleiben im Gefecht sichtbar und bedienbar.
   Widget _zauberwirkungen() => GefechtZauberwirkungen(
     heroId: widget.heroId,
@@ -209,6 +227,7 @@ extension _GefechtAnsichtTeile on _GefechtAnsichtState {
         ? const SizedBox.shrink()
         : KartoAbschnitt(
             titel: 'Artefakte',
+            symbol: Icons.auto_awesome_outlined,
             child: Material(
               type: MaterialType.transparency,
               child: Column(
@@ -246,6 +265,7 @@ extension _GefechtAnsichtTeile on _GefechtAnsichtState {
 
   Widget _ausruestung(HeroComputedSnapshot snapshot) => KartoAbschnitt(
     titel: 'Geführte Ausrüstung',
+    symbol: Icons.backpack_outlined,
     aktion: TextButton(
       onPressed: _busy
           ? null

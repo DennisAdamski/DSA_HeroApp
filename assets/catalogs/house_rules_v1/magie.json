@@ -1700,6 +1700,42 @@
     "variants": "enc:3:O1Lm4NHBuxhrnbe9Sm24w17byf1NOqDHMezmHyMthSvMplLPuB7jwYIsmCpzdCmq5LVZySHPu8VeOpXrdPtH25Byn9SvrPtMsazMCmL2NF4kelzn6vgOu41cFYW/ixY/EDa1ZdYJq4J/KT9LsH3L7Cn9s0PA/h0HPl4PT8MVig0xjLd2iHArJNlnFigZjqvUrOHmv/Oa+fy1oxrLfsS3PJh6GeXr8odXi7w/0YxD16KYnF9YSeC5emgsVL9BCOwlcoycVmmkp7QsRbaNMGU5Rc2Wyi2gSr+G2rzrzIpc66xEEILNCoV8Wx3bzAouhZ3FA4okjjLA2Y1VrAh686FiAzQ1czkJi54eIqAYY7dPalySYTOAMqHFsdUeCkGbdhSBYTjILIzjy6Lq3jM9neXtiT8ptMNUQh7ue9A680uP3vcu32xbrqA3Pvf2xol5ijUF4VCLjs1XI7Gz8jId82uILVMW5mxPbQFLEnORW8hR88968gr6JyIMvb3Q0R7EL/xYWz6mz7T8mhzv6aAeFh5AdqLT9cJnNm8WKyHz5cf7L9BqLhUkrC3zfgzyffNOosDVsmXNIc4BRmwl5ipOOrBdbQe5lXlXSVcSo9VtVMPxz58yMVrMbyFjDugN/E6BmHd+p8zPcc7vaRXdbHEUXEk="
   },
   {
+    "id": "spell_elementare_einheit",
+    "name": "Elementare Einheit",
+    "tradition": "",
+    "steigerung": "F",
+    "attributes": [
+      "Mut",
+      "Klugheit",
+      "Charisma"
+    ],
+    "availability": "",
+    "traits": "Herbeirufung, Elementar (allgemein)",
+    "modifier": "",
+    "castingTime": "2 Kampfrunden",
+    "aspCost": "10 AsP",
+    "range": "selbst",
+    "duration": "ZfP* KR",
+    "modifications": "",
+    "category": "Herbeirufung, Elementar (allgemein)",
+    "source": "Epische Stufen S. 74",
+    "active": true,
+    "targetObject": "selbst",
+    "wirkung": "enc:3:2UFhVdOcOG5cJDu7r0V9wvpFZ+d12BJhqLFcNlrqD5QmYGtYMYYPGmTyEe3V/nWZZYYkeezselpK5qbZMon0B/OWfsIy0/LlHhGuj1+8noXDuTLRDPoaVESWIxssbAyGHC1dARvETptYo3bo103XLuW7ReFESI/XGYtIbdF9yCOHdEHnajjNgam/fNqDvxT5Wji7GM1zd0OlOVf2z7+F9lJ2NK4N6znTedUUvruSt2KYRwhrGLHqzZzutQc3yLCDo6jiWcin7ZlUQLbchntTGfCmxLlo5aKAQ/5RjKSGJrG27NtMvqNooLF+fQKtG9R6tiKWn+cn+8tOc6RGbtswZi7gstCm/6sFWLyv8IOiW33nhTZBd0cxQLAMoOj0bfwO/qrDXFKm3eUQ4wkMtsagzlG+xQzhSc1cP7bDkbhp2s9Mjv966ciSgHUaimhcCuET2YTMCm3yvM4248WVeg2Oxk2RZfNIXLKsg4i7H8plEgNw6GVFqPILC6/mzyLVGiuz3vkg5POIDsv/mW1+sbVG4x4kc4FSBTOo5ljhnODPbbrL2ZhGM4MHYmgxkK8pazKu7HobGMhwtq2EV4+aP++VTtOKtuMU9+1bQLWiNagcXSMAlD9cH/5m3+rCHFtE5+of1SoW7iq6KmVgnSvW/e1Dut+IUV+uAT3Ckq9hSK/z51VPJJOCuUQA7XWxxh8/TgYvM/c8bHs8Btxgj17OCXDJ7ku2kLizOSr5oO9DoTPuG57Usj444JDhXQrz29VtyGVmcpCvkpPYd559UpqUqEXuA/ga5lD840Dzad2XDCzIEl7xVtEL+3t/d4lBNpFMp1aEOgpqwwD1sJDsqbWVJWQFfN2gHHH1Tw0PVZm1KcUGmj/SO7X1nd8HAD/xcw+4/yQ5BfXxBVYFOgC7xw9lFm4EEfUAYJSrRD8ALuChpw8=",
+    "variants": [],
+    "ruleMeta": {
+      "origin": "house_rule",
+      "sourceKey": "epic_rules_v1.magic_sf",
+      "citations": [
+        {
+          "source": "Epische Stufen.pdf",
+          "locator": "S. 74",
+          "excerpt": "Elementare Einheit"
+        }
+      ]
+    }
+  },
+  {
     "id": "spell_elementarer_diener",
     "name": "Elementarer Diener",
     "tradition": "",
@@ -1723,6 +1759,42 @@
     "targetObject": "Einzelwesen",
     "wirkung": "enc:3:NhLXTT6cVrr7c4MB+HYl8aqUF4uvMnDGkWuevhKqcpWiNGZ1wDqGZfRT0coTNDU4SpQ0lY/T+O7Ku+iQ+VXAOCo2ui5Hy/kXQTZYMT/adQ9EDpnUwIQWVp+9Xafhz+Yyv6k+KyDc8bTmSioqiJh1Bl940oUVRZDI9apv5f6zPEPtXGUu2jBwcohSqB2W8H4wgpE/BiDbXO+LR/y6sYBnX8/iV+4EGaCcqwleeRuJmvifrCb0ecUVeWELQuzTPI/dSrSzZIcgcvG540JPoklL8LEj5HZeqa2cpUSsx+JKAxREH/54s0ZpveaG6LSqPW/+wDiioY+g5VbZiKjQWW4O6S9fJIt9+R0O4DlGag7rUVMLQBYKbWgXaSmTnU2u426y0ACfgM3Iju3Y3u1U8qz77FHXPMm6wBaj+3CsPBw5lpYUoExmUmV7FAh0aFWvvbs9u4iu/7yL4Ur0ucz7atNsiOxqAFFVMVJzcqQL4lQ21p79ohTwU8pWI1439DxaEy3lZ99KUMZnGgsTnTtd/+cpFmCMsxZQa+TbOR8XLkYZzoD2TwizwZWnPP/Nx1Nvmkxk/0gr3mqshhwv1o6ccpKrHdAHn8HaqihBgh3xa8+mrrTl5Z28B0QUde0fiGc/O3TEzF2lDV2OEhbdGU+5LbwznbCPFQUFF6YG8ws4HXqYyYIq7TtuPbeAUjEf0EiNduTDRqv+pZhi/c9QA7v1TBj7Tt/gwrPSb66TXPh6FeWuaG3i1ZZh+pM97HaXo7pmRjQny+k57w1N90niGpmZ84qvPTZ1TnuFm9XcoGKk6rXsNOoAVuBx7AUeqS2bgykurl7QUPEmov3w+WPY5pcGOJO0vBh0iAxzkW9i62wlBFsLYQtvdcC5GQUKyzIpBkwB6vCTl1ddRIV6U//TV6Swxz4sLXsAtY44Ap4n8T2FLIlI2LxWvoBsDH6x8s8l2UCxzcHzZG9P0jmOhjPdoY1jTxxWJUyM8GerxT2K6J6O5BwfXb6ExwPbTJoqly+b1K8pGJGvMMGCJ/11OGsg80+B+alyKNqyI1PmMwXTq+RrM5YDgY92IF6/o+G8g0BGR0l/fNJo7Y4mHd3gIRfTOMb1gbvP29TH8JUNSWQTouwK/Nkm8mYrlbgXJz0Bczk3ISQtbxFazDD2gUHRQdoOX5htj2D/n8WePyKZpZAdd3KJ0j75jYJ3UaCs+ETuY2XMF6klgusB6YI+/TFVstAtDd4XRXDspQdqqqsyorVoTkG8M9tjk8wemEs2a8z3hgbX9aPE7XrZOmlBXIjNQuD8Yh8fQyv+y9gDi8UhPGMJk5SrBeOwYbYdAJeK4ZPnJYpoDFyGd8b88ux76SCGhF39x7ieCkGkCTqNR8lhaMogpW11i42jQBTpfzxheIA2zkGsuUFPw1j7fCKJ1tcnchB+dKPv2BPPo0/EIXykNztdQVRA8S+EQP1qYd5ZsErPU3C760aol3wFJRzkbbh7DRw7TsXnz2OmxdqsqwpJrGaHX/+94KfzQpiH4C4SyaKAO8ap4uIrlm6QW/IsV4ZGB3voSUoo8BjaqXGeeUp8OSNQOzlYh/86cZY+PdKcbeX2HB3wsANMZGkZp+0Ew+p/oIqkdDBQz6pOA5ibvxvgHEAGki5Ak/n1FuMr2Y1ImicI9Roul2P438CLfmGpWtfVx9xYuMwfWX70NXizDQ5F22X3rgRLivzAJiXrOzsYpIScFC6qp1I/iz33kYcWgGl+i1a52jASeC1wdlsd4GSxdyY3cxXVdG2uSrNomdvUOIc9HEOOqQ5KARL676z7DsuwGrWDQEHnHJNWNZ9LXUfir7vRAX7K+gdFC1mWjrOL3ayDM3oow5agdnqGHlltoBHub4k=",
     "variants": "enc:3:fiwaPh1Ohp5EInqwRQIyHoLkNbdAD4um+V4kmP9/RX+cAHxertOVwCF+0v9dzCiQshLhEAXFkMRpgzM/7anK1cdbR3ftWBOBVOSmkHISd5oQgsBOk3masK9XzXrRjglymZc7JV6tcoWeuB/8n0UBT4EweU9gVmkC4wUSWoUO2UOJxrid2gvq1crm51gKaxqz3L4STbzigWyA/VPQsbhaJRphq863XBG2S3Rq9HjQ+ETXGWCjN2+6JRmF2IMZFEN7IwfgqZoemEiexfY8kV9sIUgNSibtYLLYDythk2e0aMv4DBJMQ1Q3NIRlvnSErlUDqhYifnmUE2RMQEzY4FRzFE4b25BtS2aLG+Be5Ct/v4DjDZtP8EJYJROnvpA="
+  },
+  {
+    "id": "spell_elementares_werkzeug",
+    "name": "Elementares Werkzeug",
+    "tradition": "",
+    "steigerung": "C",
+    "attributes": [
+      "Intuition",
+      "Fingerfertigkeit",
+      "Fingerfertigkeit"
+    ],
+    "availability": "",
+    "traits": "Form, Elementar (allgemein)",
+    "modifier": "",
+    "castingTime": "2 Kampfrunden",
+    "aspCost": "1 AsP pro Zeiteinheit",
+    "range": "selbst",
+    "duration": "variabel",
+    "modifications": "Kosten",
+    "category": "Form, Elementar (allgemein)",
+    "source": "Epische Stufen S. 74",
+    "active": true,
+    "targetObject": "selbst",
+    "wirkung": "enc:3:9YmP3H138NuLxlUScSqvxS4zQcl48mXg6envbrAjcRq691jpSU/yZRcu5AGrkyEl72Elr30cKtRxXAocijRWm5xtSvvcIHV/GnaasdCVIc6wiEFsJC5tHHShInAal4obZuGupeSkKkLkWykd4pdZ15Aq8f3tNQqHqt2v6eSDsMx3nS+R1kq4tNveNmN8NBVNR7kxwCQxsNvPDSOlToEMuRocp8RKQxkOjX8KSoJJ/yAb/grXlHVuU3ZRHfJH5XV7qxf6c7bLz14fEyABCzA3YD0zVXSjtC3LTlvjvv6bT1vhbJYPLrxelwyBwmcVlMMIXJK1zcoqSTDMcIl8zsNrDLbs504h0//mhAlF2spqiuckX/AJP2CyVzKQTxeS3hcMRE+BdVpRpoeIKvIEQFayPyJAUmKe9BEfoGxfAPx9uXcWqQXzFl6Pri61cWjzRNSRJITtm74bCajEQuxYRLi5k31sSOmqwZvjJc2wVC1+SMexgRW24rURjzT1rGUyhCJ+UzLnLNfrGl3xzQ0oyxi7Tx8KFUcV0yAoom0IkZ8l1ses8KW+BJNTEpPz2XgOaf3LZ8I8abyg6tZoX4pxU7bHLT+lu88ixV1Rxf8xEErD/BfBf6pTLFLUhRmxdRaFbp92JqMq53WG2nxnG6vYvWMZ757D+CL9/flA9sgw9cuK0bYQTWEKwtB7wR4ZqFSn0XyM5C252HlAE2tp1aMc15/qdqY=",
+    "variants": [],
+    "ruleMeta": {
+      "origin": "house_rule",
+      "sourceKey": "epic_rules_v1.magic_sf",
+      "citations": [
+        {
+          "source": "Epische Stufen.pdf",
+          "locator": "S. 74",
+          "excerpt": "Elementares Werkzeug"
+        }
+      ]
+    }
   },
   {
     "id": "spell_elfenstimme_floetenton",
@@ -1775,6 +1847,42 @@
     "variants": []
   },
   {
+    "id": "spell_erwachen_der_elemente",
+    "name": "Erwachen der Elemente",
+    "tradition": "",
+    "steigerung": "E",
+    "attributes": [
+      "Mut",
+      "Intuition",
+      "Körperkraft"
+    ],
+    "availability": "",
+    "traits": "Elementar (je nach Element)",
+    "modifier": "",
+    "castingTime": "4 Kampfrunden",
+    "aspCost": "36 AsP",
+    "range": "7 Schritt (Luft: 21 Schritt)",
+    "duration": "augenblicklich (Humus: ZfP* Aktionen)",
+    "modifications": "Kosten, Reichweite (nur Luft), Zauberdauer",
+    "category": "Elementar (je nach Element)",
+    "source": "Epische Stufen S. 75",
+    "active": true,
+    "targetObject": "Zone",
+    "wirkung": "enc:3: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",
+    "variants": "enc:3:luaCFsrFFTRsQbxAdNfhKqqsnDIiqzaa3CdrcUBbjCF1LdF3XLGWLbpfd6wtnPjEKwUGO7Stgls9z46PddqPwFt/RpqbsQtCKPF5EZfSKeGNOoDpLsdQnS/clemyMw9I6CTyiI5zM9NoOa47y3dGrN2ekGGD0m84pSx4ve2I4RLFRARuNJF0qGDk9tNghA==",
+    "ruleMeta": {
+      "origin": "house_rule",
+      "sourceKey": "epic_rules_v1.magic_sf",
+      "citations": [
+        {
+          "source": "Epische Stufen.pdf",
+          "locator": "S. 75",
+          "excerpt": "Erwachen der Elemente"
+        }
+      ]
+    }
+  },
+  {
     "id": "spell_exposami_lebenskraft",
     "name": "Exposami Lebenskraft",
     "tradition": "",
@@ -1823,6 +1931,42 @@
     "targetObject": "Einzelperson, freiwillig",
     "wirkung": "enc:3:kCrAnQLc3qQzs0zRyrBG7KXUTu8iFX24AkFm1DGW1gP5sL0/Cbc30OUrK0qSlEvFyPbKV8mPqIcebLaJ2EGPNrqMnXEY7xsKdcAKdCTcsLhiKQG1tuvriVE4nkFgXjQ0L/VIrLNL07nsP0iPWqhk/wZKlDK0reHXAHIH7+HA6pof3OvUafaqhHV0T0cR4Q1pZ4WjOGh3zP9/CULxW4rjtf4EBU/PBViLzkKc858yxWUplfP8OqM5ElHJCCnhTpSPRp7nBLIdirIlPwjKsPMGGnWb5Y1TSv7AXsFZi9qVUBJdpykkMUp7Ptn4JXiTCJva3wUXRbygdgr4byBetApcHg7ga2GuhsYmFAGx2pen/EsdVRgVqrORSxQ8ak7bzS45Y2smQiy6rxNHuqbho0PfIOjMRcPozsjIeqLEsG3drK4bXm+KNy2DKioQrn60OsY9mxIQtAne/OPN/iM9SfSp7Rpa/gpYenR2gVMVzdMLj7S3EAX9Su0mL/+fPG/TmB3Q9rO7NddsuB0uqpgwVIXeREFy46kw0zvfIUZmhUWYyjhH4vOcl+uYXzqVYRsxQFLYCsObwINr6B+YaIdXxjYzFQ==",
     "variants": "enc:3:KSxc93jgruCjTWJ7cYLW+XnHwvb4vJr8dIcpUAH8gyaKvC7vqOEVfCyZk+ByYEd/0G+lL8ZcGzJfO175v+fqSx2d3TPKCL8PRdLYbsNg4yu/mfqBSDbXJaE1OAyAwx5eDXen4jGxllXsyReC1w+aPBvIk8lMclLIYfQhg1ZDOYYl+REFQPNIOQbXxjo7Gxt54ud4gCN3u72yJhRVDXQXwpo5n0+JdZ+LcTcXSUqKvX+DICeU0SjWORbjJ62Ztg=="
+  },
+  {
+    "id": "spell_faust_des_elements",
+    "name": "Faust des Elements",
+    "tradition": "",
+    "steigerung": "D",
+    "attributes": [
+      "Mut",
+      "Gewandheit",
+      "Körperkraft"
+    ],
+    "availability": "",
+    "traits": "Form, Elementar (je nach Element)",
+    "modifier": "",
+    "castingTime": "1 freie Aktion",
+    "aspCost": "1 AsP",
+    "range": "selbst",
+    "duration": "augenblicklich",
+    "modifications": "",
+    "category": "Form, Elementar (je nach Element)",
+    "source": "Epische Stufen S. 76",
+    "active": true,
+    "targetObject": "Einzelperson",
+    "wirkung": "enc:3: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",
+    "variants": [],
+    "ruleMeta": {
+      "origin": "house_rule",
+      "sourceKey": "epic_rules_v1.magic_sf",
+      "citations": [
+        {
+          "source": "Epische Stufen.pdf",
+          "locator": "S. 76",
+          "excerpt": "Faust des Elements"
+        }
+      ]
+    }
   },
   {
     "id": "spell_favilludo_funkentanz",

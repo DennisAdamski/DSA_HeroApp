@@ -24,7 +24,10 @@ Ausgelagert aus der früheren `CLAUDE.md` (Stand 16.10.2026), Wortlaut unveränd
   `lib/ui/screens/settings/`.
 - **Die Oberfläche wird neu gebaut.** Bestand (`lib/ui/`) und Neubau
   (`lib/ui2/`, Bildsprache „Kartograph") laufen nebeneinander;
-  `AppSettings.oberflaeche` wählt unter `Einstellungen > Darstellung`. Die
+  `AppSettings.oberflaeche` wählt unter `Einstellungen > Darstellung`.
+  Standard ist Kartograph; gespeichert wird unter `oberflaecheV2`, der alte
+  Schlüssel `oberflaeche` wird ignoriert, damit Bestandsgeräte einmalig
+  umstellen. Die
   Weiche ist `AppRootSwitch` (`lib/ui2/shell/karto_app_root.dart`) als `child`
   von `SyncConflictGate` — der **einzige Verdrahtungspunkt** beider Bäume und
   die einzige Datei unter `lib/ui2/`, die aus `lib/ui/`

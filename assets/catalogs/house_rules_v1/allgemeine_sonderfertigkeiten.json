@@ -794,7 +794,7 @@
     ],
     "verbreitung": "7, kann ohne Lehrmeister erlernt werden",
     "kosten": "je 150 AP; kann nicht zu Spielbeginn gewählt werden",
-    "erklarung_lang": "enc:3:EsbaDTmty6gYiheKci0U0uLsJnyzy24Y44iSq3XJOX7xtNqD3ZVhOvb5CS3mxzS0e94FXLpsZSYTgJWyoFFLTWrARpeVNPFWLsWgklk0HI4kq+eejLlNZ8L7Dxba7AChiDwHjzUvfcrNZKIsemU/HfO1vGkiSrJMOA7KGDXOXlywlnMKOj2Td6OyKH8rS+Z6i1+n0q1Riwo++OlGYnUO00POXliPVMT667gyoKy9Pe3hDVqkWn5b0tq94QGOqZBLCWk6zxMHR4UmPGQiVX4XVl76eaW5KuFfmekMHSumg2Z1Trh1d0/3V2TD9o4m2vLfQWjdhC9Q3xQTZnTzDGskmQwl5kFmO7airouNEqxIQ7jmA3oE3r+rchcnA58Ngd85LaB2jYF3Uc+1NF4aq/cOysiVYilgXROnHP8l/ykKSxNMXapeAm2p+IeQU8xgscMXexx9vo6U0p2D2arwZmk2WqZ6+6cSxO5MhlFMipP4caWgS2TqJpd9jyh2ydaMgpHtmCGA4/cDWQ+q7ldixPEz+uA9azbhuWUBNYYxPUnxRaTXWdRZuxm34i9W/Uhz7l40oeXzgH3W8gu7VDxzLNjZcCmrZ4zZS/vGMgE6VN54oIwWLkTGKQxu8j/nP3XkWQzn9zMpBVzgddYn+wBZM8CVJNdpNc5y3HX50YJDoeoHOYpPwfsS5jr+gVAPAl6AcNY9XUc+0RcQ8LAZSS/dVnhHmpfekUb0eQBbbmsbsdlXEO+HZguqeWWQN2RLlBULAPmCYgtl9+V75S7AcEhnD+IvYEVin9T1jmbNsKarMgh7PYhaLNlJ2SjaVOcoxtjeom6gdzkYou5XKz0HRCWXqytvsmg05jAp+nwwsuP5t+fdmWwdjvJFD9ltEgJOfftvYQyvxoub/cIBh4sez4zjcaN3q1jFAXC8eUjctX/7lncKN3y+GcXq8vhFG+9ypH/NFkPtoTFF6qYNJ7bIS7ZwNq3J7mseu9duTQRoVn90OwgQnx3C08Zl7Cpxg68=",
+    "erklarung_lang": "enc:3:B2pHYFZGCdVOmTzrNFIv+CZa2E73awsdboAfNB6R6RtQxXClGvROVraUPcpDWagYrlNbnRmDYlhwoG7HyAqG6NE4ZSOJ1AdhOeua1Ri9QQ6ZEXrZg4AD+61UYRInJXXg17iV/HD++ZkXCe8eQ9PYIielgOjsoLQNOPI81+UMKyhcdzdUQwYmzukWzEZFgEp+JNdIjJU0wM2xrva8FeK3jtSDEci9Kv21fe0oAfk0Wkbu7XD2dOyokv0xErygXMwvQCnTXF9bYDjBcayVDeo/uK9PhoyVf98I7e6h0FPZqDNPGT9BZwIEff1uZJzb2OTXd1Zgj9gf8VcWeFshVA1FQtkLMocvLBQq1UhTRMjtmqpzzswejKac+KV7j6T59bF7Hgpg310/03EbmK0TUQPMiXnAktmhOXGI38OLdvQXWI6DTDLU4FzQltj/iagS6ShSLoM+Mzd5tpjDsSrh1iYypx36V6rwkT5IEIRhwoq0kuZkl0SxMQPA+znSxl2R7TEQClJh+DigACWkkTVYtFe/hPYw5QwZs5SGvE4RKbTC2ScitXEj9a1nB14BEUE1NBJ0Uhk6Lkmq34M4fh/ghT7JclAXngFC9U/SDP8TSFHERpLnTcOoGqMdeI7dEHdZFzXkFg9/Gnt02X4Lh7RGxrhPzbj11hT4rgY265CYHeEiCJoaQmtNc6x671pXw+o49gi7fbn5sXyn9sIrrSATPFSFBBIxHm8/HnJFvWsjHWwSH3lJ0RuB/8DwKTYa5DW3g8FFHxhni1OH3qawHx5P/2GiqKBQyrz1o800BAqwqqNn6PHM2IsP77oVosIhJP56g1n9+lzv",
     "quelle": "Wege der Helden",
     "hausregel": false,
     "nurEpisch": false
@@ -843,7 +843,7 @@
     ],
     "verbreitung": "2, üblicherweise bei Zunftmeistern und ähnlichen Veteranen",
     "kosten": "100 AP",
-    "erklarung_lang": "enc:3:tTVuUdtltM0M9AJ9IRn763UY+KFw9Cdqaf0RhKacaRAw4yGSKTcsUULb/Svx+hIIvJWWcPHyv/TOC4UWkOcH3fu3ni/tZCjvvrpRe9Cw13BowVEtRLHRdDqkjT4huRB9HV8TCDhhs8uVNYElJ+lLtC59KfkNrCwJ9VbLGYmR8GtETe4J3OTow6Fml4Kemn40m0H/2y25JqDjyqOX5LuVDKk/xdFs+XmVwI6kgzNM0BP8dbsgzjIy8B8MLmtLdWrD6CUc4LQuWyE4IJhfQ4GcpSbiG0rFKQ8HenNRHEAJBE89iQSQ5z7j9VHxYpyTgbSy+1JvKiAU6LDcBtgTfyCC1l4LopxQkgpdO2dwSfbA0usEVtD34uHDK2qO/Kaf15YvmrpMuP/rIzNMgakqxCdZuj1sHdOu+ghIiJsRONuJDY7X6Z8nae5T8vSzaNwkA2FFcdu4D5vh1EVVtVTatcYDPnJIfLS9/CAY6g1oYQBqfXL3pAnkpxRrc0TOVEWGT0A4PCdiNIkV6QlndEg25bJtGrqa8GXiow2JGQxfVjbUXOs5NMgxIGc3FEpNpWFCQINRo1m8Q/q0vdjaMRgP4WwJThIkCILWSNZMYbp37MWytDJpb/k1ABUMisbLSdStWYAeRxyIf05NC6sEgbGa7HGhngbaWNfRaxzA7miTJ2ZJtf3CXHnYp2VFZYmJ73vBZFTMWPReo33Iy0WZWsjsC4c4Itt4LHzt4QtnyP7mq7VRtReA0L1KQngwUsrRyP2kUdQgN2lPHusLaOnXw8FPOsamZiiLrihzwRg=",
+    "erklarung_lang": "enc:3:AyjYY5p4tIPLKD57zOgWWWFu0sEUCz9xm1EhPEKdgWKWzjDfwddlaOvjuOnf/lm0Q3auGcV6Apn00VJmM9tLFD/oSVnxptoSoB452AYS5YtUSCQflcLE5E+rUaY3B6oKqgTOLD7soOoaFI2RM1JpUd8CJ7KCZdD+NV/qLhGJ4iNmAw2wbGmdgsSOYE0GNHOM1xjyVAwH5bWiVtYiXw59Z3nSsE6rIeQkJJzGjcIpMCzVODnCaujhsE5xBE7ZIGBs/hXTFUCYTCs2gQdQH0mmWldlGHEE/IIYWGjiiOZo9FqdYSQ1ul1ySLl4gACEEfMHpqlfpkviQdctflkVsO36Fu5QAw171Bboea0lnI0iXv18SKrpd28Y/fnFBJmEwz8UURw+HPZ9XxsNnL9zLMvz8bmr4U5GJENCkjUMEVwy1wBbBAXxg0eRhBiFE9PmDHIL93APbW+cqz+s67TfonUTA/ELQsrEJkgdGbYS3ugQ0av5vP1jpxkReb2/Z6OryvN8FL9/QoXOCNDrf2TyIWiJD6xXEZbDG5VvVvlLb44DttJ4qu+trlZhr3DVISKkGqJihuo=",
     "quelle": "Wege der Helden; Auswahlliste: Wege des Schwerts S. 42",
     "hausregel": false,
     "nurEpisch": false
@@ -855,7 +855,7 @@
     "typ": "sonderfertigkeit",
     "kategorie": "Handwerk",
     "seite": "Wege der Helden S. 277",
-    "beschreibung": "Ermöglicht das effektive Fälschen von Schriftstücken und Kunstwerken sowie das Erkennen solcher Fälschungen.",
+    "beschreibung": "Schriftstücke und Kunstwerke überzeugend fälschen und Fälschungen anderer durchschauen.",
     "voraussetzungen": "Alchimie 5, Malen/Zeichnen 7, Schriftlicher Ausdruck 5; passende Schriften 7+",
     "voraussetzungen_struktur": [
       {
@@ -880,7 +880,7 @@
     ],
     "verbreitung": "2",
     "kosten": "100 AP / 2 GP",
-    "erklarung_lang": "enc:3:kbKbTYZceH+240B/Jp0V+irGyAbDjiWSK8bDzmCA4NXDOgqa5Pr0zi+qqqojssIOoG+5mwbuQeoKbTbNX9KOkJwHdU+OEippxROgs0JkX3vIp6dYzEiAmjejSGMO3/iAX3Khrl/7qBpx4rQfHFycTHCR+DEydvbkinJPg/r9E4DYff7zgA29AvtxeHcjO/G9AJgDsl6Wh9RidL25PQtgT0D9+LG4ReqNeB5SzV+CXsLFQwxsat2fvkHtAmzmNvEwnCRf2aObDyN6R2hvPV8SvxsvsxOShENjclhnc+pe4WGYYUhC0o/EX6cczhSeUF3tc1e4bFSUAw51gaQFZQDruMKV5clSM6l/FhLbzB1rh1e6Ph5ZMessUo++1BRb9nG+eOiccd9Uns2Fap/aXf4FxCaACnoiUnAdkqlyTmWlLTJsMlEeWRK/I76eamxoqugouVXJ8LkKQ/nAGZrpNh3f0kAoRLoRK4xM8M5ziqPBmvVcsblaHA/mGPSsLBxmBqfBFQjh9MAqx5yPOSzY2ieUg7B2gKwowo91sVPPXSmUjZsxo9vT4IgzVYiZjuD4a8BojvuVlS2D947Ff2j1yRUDs3A/my/7Q9rOoFMeFS3YeCKnkY1TDBUgIqEH7mteByECImeFvfIbDawC67Tb36YchKdtZ5slGMw2s2E6H5XG3UHLmaFgGCLppOV17kEaohmudfpO1bvyKcYI6Er9iZIUa5muKJLXSW3yiGUFaaV503MzMeQLFJoNysQN6HHhKGljvG8o2l75HqQRIaZ+cNSVfEH5rRSITGfxmPXeufChjh40dLOktJhJelJtxU8efIPc5Gx+tnojiFE88qhn7/5zon/EodcMs2WTTQdfaAy7kVK8fb9qHEMeAjzgwlViCUMVAUpa9+eXXNOllZqWGYiJtbWvJA==",
+    "erklarung_lang": "enc:3:2BAk0bZSECmM+z7JTdAx2QmUJ2NAvuucAgqolzDY+1mby531eYRzLd5J66UYEqG5BzxqUnMywZF2m8+OV53BEf9aeUA7ge/nRDEpMx/BFsrJDFl6+Rczud8oqBWJqsWMNdKqAwGuuR4SWmU2LEEczD1rjjXhdQrVjG3qiLfIl2CAUz8mHpYcsmQWLwRZ/Jp3/7Qtxikn3vhqkm11F3PZ1IqFVSZPgZNQpENLrSW24P7NKyFjFf8W6JfbOiJAtJfM9FOCoqRNOa/1A5u50E8RNL7w4HdzsiKN9o5KcLHx9lhp9fFE75lVPFsVZnY3guE85wPAq0smYTtmHIlVlvJOXOKndXFYXmWj7/BF90M7vzZbNnM/FNVEqRvvZxMF6zZEFXDRJ1NnoVsaAFLcEXKdItkLOdjoaC2vrGyGrpKnfuSB9rTHNaZukr4AEqlRrctJcyZebotdv9v4lv9+kxsP6SRBKotbc9gCXk4frixupS7oiOZFMRG9wTBzgpUb63lXJAROyyQ0VYM1uwWezFwsGFaf3v2kQ8z9dqcpKnpNa2CkQpHEoa97Ayj0v1tepcsh8OopCgCngFpxi7rsxW9u+JBKuXApo4md/5XzvCwb8JOFKdQ3xe5X406X/favVaWsDKNT7v44mqUnvc3c2heI/rWWXiQ5EQ30ZtjlhQ+b/yYMoc7Yxt7gFyBtdLg6lA0DDyr+fYKvx80/PW2RdEJks80ehii9iQ6NENA0lC0ZpzyoaGwyodKTU+XzPJ9GrKo9oYibJgJaRLZUFM/mW0LafFrnvpVk0LDYwQSe0bppZiEpuA5dWTKw31PKrfBGwpYTacxeK142o68gkfhPkrX+IaUi",
     "quelle": "Wege der Helden",
     "hausregel": false,
     "nurEpisch": false
@@ -960,7 +960,7 @@
     ],
     "verbreitung": "7, kann ohne Lehrmeister erlernt werden",
     "kosten": "kostenlos (0 AP) für die eigene Kultur; 150 AP (3 GP) für jede weitere Kultur; verbilligt (75 AP / 2 GP) für Helden mit dem Vorteil Soziale Anpassungsfähigkeit bzw. der Sonderfertigkeit Nandusgefälliges Wissen, doppelt verbilligt bei beidem (38 AP / 1 GP)",
-    "erklarung_lang": "enc:3:lITnsGTrCPeqo8YpMRfDORW+I7pqVhRGtcjub9vUSN175Q/lVj1h5A7PxZHZ5WFM2F4YUV7NRu4kU/XAwU7ftOh9KvP0OMPZnC0ybJbQbK21qi6x/bcFvls/8k/auJYqWewa84nD5paWvycVQwtDIXIWpVAHOGMxCSds1qgf6Tm+dE9gOqR5NFkZr1HbELCSfvcTL9DPIhBNRMbWLmaGGdEGuIRg4AMn/xU2w3c3OpfMwLJT5w/7ZCIh4TQetqpRXKYjJy9cixYmKPQg1Yk3cQkYo9h7qBYwMoxhyd1PCgbQ1xqL7rapA1RdkxHYHfitSmN826TPiKHw7AHEnfgU4nqQJJ+ZmQnvwS5mj24jJcQsjvAnzNwMNsjbrHKMzTLH4WMRCjPGDHZ7ZxNZCnZNaitnjvGBTOOVeY3CfGz2RHQ5y1FHAvqpS/QQOu8E7k5jWChTyJhEhRlIwLFm+Hskmh1zYK7uC0asYLElhXeSEWGQfNwTHAi6zFE8vk2A4NmXEe2zWbKLejnLNFQVlZj/yoo1iOhzSExUDhf48751Yg4ZhwzTmgwZT7Gm1cPlE5YBMriZdxS1nW/bNAdz7NlRhDQ1y9Qmpx4ruTvTkWHl3G16p/5RAiz1ctGJ4XFSUd2D2PvrimlZGJpHeJjWXoldKAsRSg21iL5y9+zkWi7Ihl5HExi789Jnr0so/b505bejgW1QevQ6z62C1EFFB2ooQINYmH6vfjrcm0t6c4YvojjQjxflB2KQd9LlgKNbJOhuhtlF/Zlz/fqyv+FLwACxgI2xI+I38l+/ay7RaX/XVyVaSDg7tmOBjPWRtgNlNwZv6pnTCKmqXfq8bG4G4YxGhO5vc4Zc3vR0u535zt98vp54pmyBQ6RucP1w/QnaRvLXlS6pOqe1kyTl1UBuIOiT/POBOShVsqEyzaSRiAww5EIN5w7BGCB6XWdKLmuDpNGJVMFVybgFdVG37mA8+v23VQlQ3HGic84VANlodZmaNDlAb9CxGY4rUQEvAncv6iehk5ByQXOBSquMpmiMafyapJB1CEta4ipTbDY7edhbwphP4u901CAWGV7lu0eEte+b7cMDpoguOykh2crRoCyaOzSi1Jd+GHxgLYw4wiIDhaBLdZH2z1k5ljVppYPBTI6OtZqo",
+    "erklarung_lang": "enc:3:WD+245RKQPvNuvXOaMhze8IZpQFArVxNTS+FSS88cGfLe89DGr5SQcl4kTm0GdBA/syB3wl4GaYQjU7gqr8GJGEuEPdH90ZDW0fleHvld80Cgc85FrI2sf8bVPZiqivA2kxTiktPrNrK2Zq92y1k81tAsHY1T76aOZR8U3Yl2JOPK3x3rZgzdkqkdnfos6NAOUjrtqsVYRuCywFihPypvM2/HtM5i1auMfIFFzexQrkOTy/tVjOacTa9VUaAgHyJaSpj8fUWDNeq6Yg8mOhNenwOzVRQ3ouwoXSxWsWvUA7O80Q8BdyN59Z8GSujh3mCXzWhfEv4dRpanBcKdtuoSCFLAqMA319tHUaNYX6Ot+96c8GheIuPDoPI3NDCvYbgsPsdGnxiVIdveydMNPMeu48lv1GXXO5n3TB60PK1TsiNK1vSFTQGQiX1OikbPxO32Iu3qw2kE+y/lQijWIz+7+R7ImujD6/z9KCIpXJkN7TUEJlbvyeuUrfUCzVzVmdr5ghM+cEbAp2QF2mZj38V7TS16mK4LbVBzqdKCSgyd/hYw+x2dXfsX2BkWZlXaHItLELADp49SrioXFKdAyKOZ7SnfMTQzGm3utQJ4Gr0yM0x7siVth1aaYbQ5QDHHlOUN8fdGH16De1aDrFgxBU4bATzUacjpKRb94ecaVvQxhaa6YE7RnBV7hWB1m2hf5ZJR8plZ39+PoBtJQVWFd6GJOFybP286t8dhbu7sPaRUvkxxrX4NcMynrLQZSX2eOYc/tiWHHHv9ZmIEObafAgLISkycsuhnm2Lw62LVSzPmbCpJahPXcrskgS4AT0PhPPOWtctPzWywip6sPAySko8rk9XhB3y9SGcJ4/Y26XPmWFteXAcb2KC5HrJ7P0Ujk1d1dvoQ8U=",
     "quelle": "Wege der Helden; Auswahlliste: Wege des Schwerts S. 43",
     "hausregel": false,
     "nurEpisch": false
@@ -1027,7 +1027,7 @@
     ],
     "verbreitung": "7, ergibt sich vor allem aus Praxis",
     "kosten": "200 AP (4 GP)",
-    "erklarung_lang": "enc:3:GdSR1EK9Fu5bz/nwDTikUhEEJ11i6C+LRgMKEa6ZevfBq5JqT9peZlHeqw1CzWC8YKrlysbAGJjPQ+FuhS/jBFPvYiA1pnsCSQRnCwQ2yDfGPgLcM5LsMNoehEiQ+7bxMkTZOq2pZHvgbBvUj0FhfBTohR/YjfULvuMhZQiowDU+QwgYn1zFA/YC6ZJMCl3EOxFqYL+l0IqczlziCg2kB9LU0YrP40PWA++BEGJIGZPQO9mwG5gC2WYJN77ceqX8jrk2khFojPyamO12rFZGio0v0uPvdP3InEk4uMoXmGscUZ3GePB404CQoFjRKL1qjgnEu1dEMvPqZff4XXh2qIOfvBW2Z7GUdMw7OUWgpwH4pA2UQXob2Qy66sEBLKs1vC4MDxL201MToasskYKxVo40bz6GaSbW7VPHnoNhY4wO96xYBRhsBlRjPUIUy4PXV3d9gZ/bXrPfIlGQmrbiPJD0DWMsbok923s311e0q4va4V/aBIiMoGL1+z3ssIPcN7fg09KidXX6Ai7nBMUmZut/2R6I6z2VWJGs8pI+jUoF4DHQ38BZORRgWz7SdhOhcKMbixey3C6BBioJHwFXV7uw7rQLhRQJRjrxSYjxwAZiObEvK1B1Uf8abdvoNF4RdUJIXtjcF0NlUgDy9OL2VEjqWo9WRcwiyQ7eKOi332oX4Ut9Kep3Z87u5O0d4NogbnfcxaQ31ugENxydsFJhSocT9XslLaU9WROpBWSUT/QpQ+s+lB3PM9K96KY3rG0iJZkNRl5Y1G9SkuXRY5cj6+uC2kyPPGwneo7g",
+    "erklarung_lang": "enc:3:JNX+0JKU7w41pK6PxZkndEcb28XRhttw65C8JGXjeDxGSt7EELxYmIn7lhA6YE2zCad5ZC8ZE9WempcZhDFq3F/G7aZo1afQy7OZT79Q0UkDsl5sQl0QJ0z5zvTdbs0F/+HjGg+B7aEjdXt4It5dOgBUErXHW/gkH/P7CY9uPp4Q2QisOj00AKKfP3t+MqNH0B2Oda9j47rlHwaOMbxDqqFYdjFsysllmKLAUgTzmf0r97RND/FKEghrdj5KiODkdut25Ri+m/NoCDDUNPp8KXHMCqlveHJJPvXYTvZ7b43/TyuRK2EWQsR4T04wrblWilVeOScgai2PiG0WJG/7SAne4cBbp5/oVgn7wXMxuTYnMjvnHYAdQ9wTBSK6jewaktYEbKpo1QhRpFL6PPlKqOr6Xa2DSof3NUuGi2iHHtE97bG5JB4B9OYU1DM9KJtD4ZtYs138GA0WsrNsPY7K9efxYj38kebnUl6f0hHwDT2PbO2wmunrdKUDdU3xhHO9Cr7NK8bwIYYAyia/p8sgwOjot3CTh5oQtDmGTEJSEq43X8hzjgfTS6RhwmRVT0zgRY3mt6h3wh+L",
     "quelle": "Wege der Helden",
     "hausregel": false,
     "nurEpisch": false
@@ -1055,7 +1055,7 @@
     ],
     "verbreitung": "4, bei allen Kulten und Professionen, die auf Allgemeinbildung Wert legen",
     "kosten": "200 AP (4 GP); automatisch beim Vorteil Akademische Ausbildung (Gelehrter)",
-    "erklarung_lang": "enc:3:mzpm5WRU3t5c6W85omxy2v0l/oGp9quseMEQa+2mxy3PUOCByMeRvh3lq6xLfZLtLHTcQDKwo52+tvuT9sZYAGGFwqzbtOXeFMtNVoC0Bn3Ux+uHWYa249IeOpzE+6UEojgJWDDQctkqpVM5pPF9QugbcN5Rx7DZSD25ucdlPxbFHgciubEDC9BYFPva0FWoaAINAy4lMSqC2Abr3c+LKN1chbm4DjsBl9qk/cnY4mSIqPYq3W3dCBu3zR7DgvNW50zO9xOv0UQ2Fxq5niFX+v1P/D1Voxm1fCVyr4LHgmTk8s68MbyHhnqj0Zy/cx+8Uuu7zhMa6ifKVtfEKsKY1JfGV5N94BDy4vqHZ5qOpzixQuReiBlPQCw40nwlRpG0+6VmzIr3iRLrGzbrra1O2TblVKymrqh0tc3qafbfj1WtFxU4ZHRH8xgUCXJhOoUR/LvBQZriKT6m/dhvGsGJ1mpqs1xErXSSgxG0WZySKUwgYpLeefzoXMyHRfaBo6AhPmssDc32xmspTXnR+xcQH6svPgmDKmw8Z6GwJHYh1U/zeRaVnx6ghwnVn5g9o/bAktPF2VLFcVOqUm5Ly/9dmqDOvMtK5is5eZe97C4lUMDgVsZva9lT6CsAbrTwJabvLb5hkgBsMNTbp7n7B+cPb1bMOabK4zstRA92kMIpxx5LKVv0dulB3+07v2JY0ve8gWzes3bKcH5aKrlFwCMcn5y86nHJbmxuJKM/SAV4ID7L9pFPsEwg5ieASpKM7Ayhey1+yZB1oT2WJnIa5endKPfCIVSXkGUNqcgc50QxaaD/vmlJ+jyoY+UAAEB1lP9p2VCgcyVtDD279FXS4bUjgKhwjrOYcjzBE/m48ZPjTlso2C5iuFblp5ULuFhPfg6iQabnIahgtIT9v0PhnMtMBXRYqYhnR63NhXiYC4l3IDRFPriwaAVJtg20I1LBpaGTtFP1P2fPmssbSp1aQMcKFZzL9w+icRBZ+V/JtsA7e8qGRB+KyKtWqMYx953wHn4=",
+    "erklarung_lang": "enc:3:r0twBlWgzrsHRyiwsVkj+/59bsWTO9c9XT88FK3BQGNxhCbdjQtfKMBRDiKnHicsbWzOdqQ0GcxV/skYwlQvXjsyZjGlQznkvRidfgAIRGEMKWWj9kO69BQn/up1GucInodmyrVOHOlsCCQ9uD5nGY18VT1rcxI+wbI0BYE71YYfEWpb8ZWLcD4Dw/P+f/MNuahW3xqHXm7+J2LQNH3SIljdeibLoDmPARwyk2B+32+wC6n+Bieh48ozeP22G9g8O+fuS9r5wW6/pfb4gdtJe+DMb+ESOrmmcOMp5fE5+LwOolWqM2jt5cf+H130P9VfGQOHcE/Xhb+BRDfTayVj020Vkyor3OjA6cl8/fwKh9IvHpTIY9Pk5zMPyaJbB/IYy1r1P3bh0YZiKBmieHhSFRdu8gmZTZQX28FS7pkFl+yJJOnpQ12y1LCSZaVobR0skLFW/mTgwZrvft4veUfjDY5mGmACrY4hf+EFGagavsT7UGxNufKkQFZt9Puf8frEANKlUAqV3fgDKpaJrn3jZBBxYNZm8LujCbxGWSuw+/T7XWi+VI/7i+CrV+w8PS4H8ePCpqvdFF5kjYv3b6QNZcirZmcS0S40G+ORWQ+RZ6xAMFeY+xTpvW7eXuvOoAxBML3V3BYctK6mQywkCJ969AhtUqTJr+2kGve7nXPXvviJpf207KQppfOhKh+GZCoZjAiF8O147d0=",
     "quelle": "Wege der Helden",
     "hausregel": false,
     "nurEpisch": false
@@ -1083,7 +1083,7 @@
     ],
     "verbreitung": "7, aus der Praxis heraus",
     "kosten": "150 AP (3 GP) pro bekannter Örtlichkeit / Strecke für die erste Ortskenntnis, 100 AP (2 GP) für alle folgenden",
-    "erklarung_lang": "enc:3:ZS5p/2ZFAZ3NA7dfziClgvIXKBlm7oPwF2oNj/IYdcro5H1XEcfWD0RI9p/7PJy/2bA7PrRT8WXP3leqiHrPCB6LLK0pntSJtiECfjmoqOmxoYYnm6zXmFxbbCPvXB/Zgko7qU3m7TWJqQnlN0gQEdv331LXbcDJDcktKNGBqCPRpDzXvX0q4lwY1SRId6gR2AkSCa+OLI3vLUxbFKKIDV/DCrUPaqszMXfP5kqXx9MP1ZzVjtdEn5L7ABqPZL4TqsqONh2+zoYK3g7OH20Hl9OXowb2WtB4Q8dl5DiaR6UK12h+eRNVeom89ZDvTFbSgRTNedeDU+bpoNmizre0k+ir+eHPdp1/FN2geqWMYSzlqUR6SNohvYaBlLTVSfMDgbLyhA7VVmxCh+oLcLR98/xQkB2W8hTuXKk0HTTUX6Zp1U55pQH0KwUKm7T2nahQl16Ysyw/c1sD8Kys6z9xMcaJ2n3505TseGE0Fd8JhWn6yCp30QL1qSw+nj+iiFHwii1cycOtbEIK83TkD58Iw77jGTEe75xRGvlC9eDC4/3wMB2rH/2H21Kgf1D13z/e5cBYuFY+VXlZ/fXnUdvRSwLB7sbTqF5bAquk/jGtc/WBki6owV6cNdIxQVHMHj4bSvyPuRS9RgWdNWYeitXHhGdgwtMYF/tKf2ijGUhL1eW6teCtF1c2U/HyMad26nwrZvL1CYLLj8PJsT9eGYjCd0LbD3Y/P1ep48G7G5olNx4w+bu0Fh5HEOF1pYTIA+im+vLAum/PVHVSZ8DZqNirIuKYeVRTLOo0C4rX67dr6juC/FjyAWqT7Fcrep610NcztD/qDvyFHnE/JnNHkvvxH1xOFg2ZVlU38riqbVl3r7qr1LJI9peLmxWQH66ZY2y83icpnEaWva3NBG8U1OvCRXR9ZQkGQP0XBXyQnV1W7lgEuLa8w6vOvqn26CjK7sXx74PJrMHd9Vqt9CSsmKuIzS5AnwJbzuySgTfwZS4Y1471RtCq5+e9UAaRCkZRjY+aXG/JKMDgStXzzS82vNWJwDsn60DDEqClVRxuFNO3ihAHy+kzq/9leWFd5tmZb7C6x8mgn7MI/oHlAKdalDI0jhgTDBTsAXNlsEC7s0EmnFvh90z5cYf8VxzKKTV6BgeAaHpZwGi9",
+    "erklarung_lang": "enc:3:1MLzhC+7pI5W8t0byvdED5Yg2lmH94k3N7nDQTqm3QiXswf4iV7RIcjrh4qQ0MiZhj6rGTZz0qAbaFdav391jV5/k581HYtbNfS6j3Gqm5oiJ/lkIR+LUFcmzl3E4RI26k5ozOUGmyhcpkHGSNPCXCWzMMOvDXssOOY6/uQUij3awZOXR/XLKiRHzv3ylqH73OVswso0d3Fe0PagMw9S3k8eS7DaM0b/JoDyyUMSTmgRY2tDmatcaAhfdKLaZT1Wb1LKCc3Mr7zno9IGtd+oGWTgsoP+ULkBGfjYu3XBkv9U90Oj4yBp3sFDra4PpmMiavJfK4ge0xg9xiC7Egg9fC3hzpVR3iatFMtMPl+2AW/OJOMMCCaGKMXUj+0QpmLcv+dKHNLKjeyt+ou61bF+t9lFgq/N0+rqHM6QlCxnI4CDc3NQpw2KRHpLsQP7WFCeWBqZ9uHRH4CMNt1RhGwdzMRFS5YixntGgEmklyGNGpI5EbkKAZxIfEav2FKI1r5jFArb94BD22xGLeiYUX5eVvrNbqYB3PVn+3XHQW3WR5M7FL7OkN65Z7wIhdCNiPlVwYhy1+9/ZWyOszSQVMIZiuuDq52BcNz1mwvnJjK8xWRoj6Yj09wcpjJGdK276U/iD25hdiy4NYJFZjY8oe+/66fYTC62WbUjkuCrACMNENNlzRBc10zpIZfZ6nKlo+jzkoi50rkvO93WQWq/MQVY07BrncE8Vh1vRDxpQmZEIUmjT6jKI+J6rwemgufJNKsQI1IYfgJwADH6ajXk3p770pdXsi2ti5LorC0WWqSxPTS/AxShO+ZDxni0lMkPmnbsQlcMo8vwADClshP6vNIl/XQCFeNkBretZA6WAdz+IQ==",
     "quelle": "Wege der Helden",
     "hausregel": false,
     "nurEpisch": false
@@ -1106,7 +1106,7 @@
     ],
     "verbreitung": "4, bei Kulturen und Professionen, die viel mit schwankendem oder unsicherem Untergrund (Schiffe, Gebirge) zu tun haben",
     "kosten": "200 AP (4 GP); ist in den Vorteilen Balance / Herausragende Balance enthalten",
-    "erklarung_lang": "enc:3:FhrnpUtNZYO2KKlVIqQ5dd64QIZpaw8RS+vwG/GjPVAnq06LaJxUHUSmyL61VkIXTFZFxqiaGVT5OCs9iDHwkovduyhkLA1VsgjIwD/4G1h4r1SyTWNMLc7P/wm9uTJnaCQiZJsCtYA8uXYTLJCAlyKpJ+UOvWq9F/yucjBDwx/AyNS4Jbo5gtVYjM2V8u5c1UAeA2JTOvS6tbbWsvwKz+YIh/0qG24h29KV/xc2aNjCw9GXduApX2hQKmYOsYE7V4o9RqarRbSSQEsySh2fir2t1V0wu0d4F1anS4MC4lvoS3cT+s0J662wBTeD/wATstdQW1B8QUyWuufoWu9Mt+gJVRXx0PWaYcRvu5RafezGudGaELLy9jnkSQ8d0Yk4LzwjxNZnnSgoMEplxQnsFNU4S8DEMa2sRVsgqNXw0cRGKc0i+WuKJCF26ty8Qd9iOYVb8uBEwnY3qAW4+ZR6YYZJbuPIvRtKEVv1mA+jAszmQ7V47HxRuLR0oxvg3mkR7pZQmEsuqK8bICrPd/N8jOQkW8kxWYWD2DizWchk/hE9JkIh6/P89+hioW3LXmw=",
+    "erklarung_lang": "enc:3:xeU4l6tjeDTxJD0ZW6oXFbPBQxWW7OlO5N3xNC4I5o2OQB05vGSA5VgW7Pa7/2korW8e0pGOyR4xygmPKENOF9wKtTiEEZRvNnm00/roEWWLKbPV+BIbn9WKpbzHM4UbCNUV8C1kRRp8p9aF+LF9cn0bnm1abapRA7kAEVJtVgHESe5Jyf9ICVc7szV04bshU5rIY4Vmn2yoB7fhdwwi4KE+zOUxYENrqmRrqaqebWsG8p+AJ8bMBJZiwdl4mqJadvRdIy0VwC/Wv0SmK1K6ldPaHMwtKjPaXGwzc47LGPExiYc7SNp+kN8pe2sowS325eC7ZiVRi+NAFA0jUHSIfZarD2Up6uzd8q+8iMjApxSGuNhsrNlFeow9qhJC8HQBMkB5rPDqsG6VZ8UuEur4P8VTHOQVrwIlQC1W0lZlsd91B1Kp0/TnGayQL6w84qxo4il0xDULL/PXmuM4CwmEBhuWJ0j1QhLHehqEUOpgWJLT372aU9fakSpFOQ==",
     "quelle": "Wege der Helden",
     "hausregel": false,
     "nurEpisch": false
@@ -1118,7 +1118,7 @@
     "typ": "sonderfertigkeit",
     "kategorie": "Handel",
     "seite": "Wege der Helden S. 278",
-    "beschreibung": "Ein Tier (meist ein Pferd) kann optisch aufgewertet werden, um einen höheren Preis beim Verkauf zu erzielen.",
+    "beschreibung": "Ein Tier, meist ein Pferd, für den Verkauf besser aussehen lassen, als es ist.",
     "voraussetzungen": "Reiten, Sich Verkleiden, Abrichten und Überreden jeweils TaW 7",
     "voraussetzungen_struktur": [
       {
@@ -1144,7 +1144,7 @@
     ],
     "verbreitung": "4",
     "kosten": "100 AP (2 GP)",
-    "erklarung_lang": "enc:3:5DzxpLvVWQAKGP8PyvsnFWsJTyjad2K2o45eLCJIeVQgrazIVyeKafc5feEnHN4Gigh99zZbZfFEPNGPy7b9fmuuCHBFwJOEpufBBojdxTwB1+a4AJjGk6oqWiC6wrxAfpLvo8eWM1Q+FiEntRAidDSWRO9TlUo/qBNg3L8KVfX1OuSaSlhj7bCc6NZRlyCrzwxDmgIclNS0AFYRkG4HEb+dJT/BoxzXExBZ7uqDzZpaexGvjmtRyX6eJPvi8561V/Fz/d6pDgBRhCgKrbnxYwAqKf1dYp2Or5HjY5uvnQHaSwEL+ObHS19PhXL5FYF3QA/XUsGjBSis6lnWBwETB+tS2BqZA+1sdB6O0MEqvAVx+Nzm+8jZe84NQyyA1PyZesuNFKQFn+kVx189JjSBndhwRIX49+nTgiBTQm7Nc9HaYtdFdg4m5cocfxp5+ejvXGOAXUKn8tmUNb1iVerHd5MzEP1vpHaqvhA41YamWk/1rIdifm/QPbvUvNukQaygKCunyO0WlWTNH1iKKNRqJFXjQTxNJnLXHV5OQ39QoWq/gzxX6MQ2G2LpMV4UdKMgQvM5G7kZQaepZgKC9J/lUBUehBgblT0xbL+EzY7ohk2OAQwyYoC+IKuCTxY44abBCcXo0YkGuCl0vwCZ+fdZJ65ATZ9LhPLwz1GzlOLPQQ9B+f27PcVFTA0t02eFDOhnjqcIzSug8ahUdhSLPBPY4tEakokAHItIocsa4P78GsYHz9mMCVOG826F",
+    "erklarung_lang": "enc:3:tvdMxlK6Zppv+x+RJ/jEzVdLmLrDkT5ynVSuyWen4fzt7t9pkT0k4jeFjhVcxqo3iR/pjoVXu7RBo9nYrKC+kINIjfYKS30bxHWRf4BY9iEVhC5xneeMREqUSR0POdxP5JNINWQPKzo1siOhmJaIIa+R/QHTENxLCG0LUH9UkQfV4uxMqBz1x4EbcbZcWPOo8U+oj8JDT/QrHX8V4BIyiDEPoALLEDyZh4M7M6sBztKaK219YiGLuvfr0JcsXYIvU94gmWRsnGT4Q8gGgkvzCIifaeWriTSdHUZ/ILjmce3NlcBm5VDgpqgKqC6W33wr2WtXf171HhZLDD4eoQZVDCbfCTaFdYAdom9tJHbwKQixarqds6RDPfSjrzCUvl/itioeXR2akg0SO/3+R1HdNplFds3qxxLVaE3OHr6wk2ha83EupVmTjcFcVOGNA+Lv7aPlAUTieGKCBW/ip5o5hxBwz1llxCY3WTZloukkHFvza6dLysAsXwtYMdfsq9QfiuwLBCKixVF57w04/8npJOGfO+JxB9xhNsF3DpUM9cYPQCpFKUdaackQAUzmDAjMFcyZEHwdOPEOV5uR2zs=",
     "quelle": "Wege der Helden",
     "hausregel": false,
     "nurEpisch": false

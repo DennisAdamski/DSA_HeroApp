@@ -147,4 +147,24 @@ void main() {
     await tester.pumpAndSettle();
     expect(int.parse(ini()), vorher - 4);
   });
+
+  testWidgets('Breit sitzt die Leiste einzeilig in der Kopfzeile', (
+    tester,
+  ) async {
+    await _starte(tester, groesse: const Size(1600, 900));
+    final kopf = tester.getRect(find.byType(AppBar));
+    final leiste = tester.getRect(
+      find.byKey(const ValueKey('gefecht-kampfwerte')),
+    );
+    expect(kopf.height, lessThan(70));
+    expect(kopf.contains(leiste.center), isTrue);
+  });
+
+  testWidgets('Mittelbreit hängt die Leiste unter die Kopfzeile', (
+    tester,
+  ) async {
+    await _starte(tester, groesse: const Size(1200, 900));
+    final kopf = tester.getRect(find.byType(AppBar));
+    expect(kopf.height, greaterThan(90));
+  });
 }

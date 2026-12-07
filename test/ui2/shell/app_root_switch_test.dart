@@ -31,11 +31,12 @@ void main() {
   /// Der mitgelieferte Zaehler sagt, wie oft der Katalog aufgebaut wurde. Er
   /// ist der Beleg dafuer, dass ein Oberflaechenwechsel den Unterbau nicht
   /// anfasst.
-  ({ProviderContainer container, int Function() catalogBuilds})
-  buildContainer() {
+  ({ProviderContainer container, int Function() catalogBuilds}) buildContainer({
+    AppSettings initialSettings = const AppSettings(),
+  }) {
     var builds = 0;
     final settingsRepository = _FakeSettingsRepository(
-      initialSettings: const AppSettings(),
+      initialSettings: initialSettings,
     );
     final container = ProviderContainer(
       overrides: [
@@ -75,21 +76,23 @@ void main() {
     );
   }
 
-  testWidgets('startet ohne Einstellung in der bestehenden Oberflaeche', (
+  testWidgets('startet ohne Einstellung in der neuen Oberflaeche', (
     tester,
   ) async {
     final setup = buildContainer();
     await pumpSwitch(tester, setup.container);
     await settle(tester);
 
-    expect(find.byType(HeroesHomeScreen), findsOneWidget);
-    expect(find.byType(KartoShell), findsNothing);
+    expect(find.byType(KartoShell), findsOneWidget);
+    expect(find.byType(HeroesHomeScreen), findsNothing);
   });
 
   testWidgets(
     'Umschalten tauscht den Bildschirm, ohne den Unterbau neu zu bauen',
     (tester) async {
-      final setup = buildContainer();
+      final setup = buildContainer(
+        initialSettings: const AppSettings(oberflaeche: Oberflaeche.codex),
+      );
       final container = setup.container;
 
       // Den Katalog ueber einen Listener am Leben halten. Bewusst nicht ueber
@@ -176,11 +179,15 @@ void main() {
     final wieder = AppSettings.fromJson(settings.toJson());
     expect(wieder.oberflaeche, Oberflaeche.kartograph);
 
-    // Bestandsboxen kennen den Schluessel nicht und muessen bei der
-    // bestehenden Oberflaeche bleiben.
-    final ohneSchluessel = Map<String, dynamic>.of(settings.toJson())
-      ..remove('oberflaeche');
-    expect(AppSettings.fromJson(ohneSchluessel).oberflaeche, Oberflaeche.codex);
+    const codex = AppSettings(oberflaeche: Oberflaeche.codex);
+    expect(AppSettings.fromJson(codex.toJson()).oberflaeche, Oberflaeche.codex);
+
+    // Bestandsboxen tragen nur den alten Schluessel, meist mit 'codex', und
+    // wechseln einmalig in die neue Oberflaeche.
+    final altbox = Map<String, dynamic>.of(codex.toJson())
+      ..remove('oberflaecheV2')
+      ..['oberflaeche'] = 'codex';
+    expect(AppSettings.fromJson(altbox).oberflaeche, Oberflaeche.kartograph);
   });
 }
 

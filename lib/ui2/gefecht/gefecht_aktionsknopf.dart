@@ -15,10 +15,14 @@ class GefechtAktionsknopf extends StatelessWidget {
     required this.titel,
     required this.pruefung,
     required this.onPressed,
+    this.regeltext,
   });
 
   /// Sichtbarer Aktionsname.
   final String titel;
+
+  /// Regeltext oder Erklärung, steht direkt unter dem Namen.
+  final String? regeltext;
 
   /// Gemeinsame Freigabe der Aktion.
   final Gefechtspruefung? pruefung;
@@ -54,6 +58,15 @@ class GefechtAktionsknopf extends StatelessWidget {
                   ),
                 ],
               ),
+              if (regeltext != null && regeltext!.trim().isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Text(
+                    regeltext!,
+                    key: const ValueKey('gefecht-aktion-regeltext'),
+                    style: texte.bodySmall,
+                  ),
+                ),
               if (grund != null)
                 Text(
                   grund,

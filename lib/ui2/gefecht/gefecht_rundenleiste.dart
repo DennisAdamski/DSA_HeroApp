@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:dsa_heldenverwaltung/domain/gefecht.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/gefecht_rules.dart';
-import 'package:dsa_heldenverwaltung/rules/derived/gefecht_ablauf_rules.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/gefecht_orientieren_rules.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/gefecht_kontext_rules.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/gefecht_vorgaben_rules.dart';
+import 'package:dsa_heldenverwaltung/ui2/foundation/karto_spacing.dart';
+import 'package:dsa_heldenverwaltung/ui2/widgets/karto_flaeche.dart';
 
-/// Platzsparende Rundensteuerung mit direkter, verbindlicher Umwandlungsansage.
+/// Kompakte Begegnungsleiste: Gegnerzahl, Distanzklasse, Kontakt und Korrektur.
+///
+/// Nächste Runde steht in der Kampfwerteleiste, die Ansage im Angriff und die
+/// Haltung bei den Vitalwerten. Die Elemente umbrechen nur bei Platzmangel.
 class GefechtRundenleiste extends StatelessWidget {
   /// Bekommt nur bereits berechnete Werte und geprüfte Änderungswege.
   const GefechtRundenleiste({
@@ -14,232 +18,104 @@ class GefechtRundenleiste extends StatelessWidget {
     required this.zustand,
     required this.werte,
     required this.onAendern,
-    required this.onRunde,
     required this.gesperrt,
     required this.onAktion,
   });
   final Gefechtszustand zustand;
   final Gefechtswerte werte;
   final ValueChanged<Gefechtszustand> onAendern;
-  final VoidCallback onRunde;
   final bool gesperrt;
   final Future<void> Function(Future<void> Function()) onAktion;
   @override
   Widget build(BuildContext context) {
     final s = zustand;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Wrap(
-              spacing: 12,
-              runSpacing: 8,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                Text(
-                  'Runde ${s.runde}',
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                Chip(label: Text('INI ${gefechtsInitiative(s, werte)}')),
-                Chip(
-                  label: Text(
-                    'AT ${gefechtsAngriffe(s)} · PA ${gefechtsParaden(s, werte)}',
-                  ),
-                ),
-                Chip(label: Text('Frei ${gefechtFreieMarken(s, werte)}')),
-                Chip(label: Text('Zusatz ${gefechtZusatzMarken(s, werte)}')),
-                FilledButton.tonal(
-                  onPressed: gesperrt ? null : onRunde,
-                  child: const Text('Nächste Runde'),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            if (werte.klingentaenzerAktiv)
-              const Text(
-                'Klingentänzer-Fähigkeiten aktiv (BE höchstens 2). Spontane Umwandlung benötigt Kampfgespür.',
-              ),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                const Text('Ansage'),
-                for (final u in Gefechtsumwandlung.values)
-                  OutlinedButton(
-                    onPressed:
-                        gesperrt ||
-                            !gefechtUmwandlungMoeglich(s, u, werte: werte)
-                        ? null
-                        : () => onAktion(() => _umwandeln(context, u)),
-                    child: Text(
-                      '${s.umwandlung == u ? '✓ ' : ''}${switch (u) {
-                        Gefechtsumwandlung.normal => 'AT + PA',
-                        Gefechtsumwandlung.zweiteAttacke => '2 AT',
-                        Gefechtsumwandlung.zweiteParade => '2 PA',
-                      }}',
-                    ),
-                  ),
-                SizedBox(
-                  width: 125,
-                  child: DropdownButtonFormField<Gefechtshaltung>(
-                    isExpanded: true,
-                    key: ValueKey(s.haltung),
-                    initialValue: s.haltung,
-                    decoration: const InputDecoration(labelText: 'Haltung'),
-                    items: [
-                      for (final h in Gefechtshaltung.values)
-                        DropdownMenuItem(
-                          value: h,
-                          child: Text(switch (h) {
-                            Gefechtshaltung.stehend => 'Stehend',
-                            Gefechtshaltung.kniend => 'Kniend',
-                            Gefechtshaltung.liegend => 'Liegend',
-                          }),
-                        ),
-                    ],
-                    onChanged: gesperrt
-                        ? null
-                        : (h) => onAendern(s.copyWith(haltung: h)),
-                  ),
-                ),
-                SizedBox(
-                  width: 95,
-                  // Bindungen der Gegnerliste ersetzen die manuelle Zahl.
-                  child: DropdownButtonFormField<int>(
-                    isExpanded: true,
-                    key: ValueKey('${s.gegner}:${s.gebundeneGegner}'),
-                    initialValue: (s.gebundeneGegner ?? s.gegner).clamp(1, 6),
-                    decoration: InputDecoration(
-                      labelText: s.gebundeneGegner == null
-                          ? 'Gegner'
-                          : 'Gegner (Liste)',
-                    ),
-                    items: [
-                      for (final n in [1, 2, 3, 4, 5, 6])
-                        DropdownMenuItem(
-                          value: n,
-                          child: Text(n == 6 ? '6+' : '$n'),
-                        ),
-                    ],
-                    onChanged: gesperrt || s.gebundeneGegner != null
-                        ? null
-                        : (n) => onAendern(s.copyWith(gegner: n)),
-                  ),
-                ),
-                SizedBox(
-                  width: 205,
-                  child: DropdownButtonFormField<String>(
-                    isExpanded: true,
-                    key: ValueKey(s.dk),
-                    initialValue: s.dk,
-                    decoration: const InputDecoration(
-                      labelText: 'Distanzklasse',
-                    ),
-                    hint: const Text('?'),
-                    items: [
-                      for (final dk in ['H', 'N', 'S', 'P'])
-                        DropdownMenuItem(
-                          value: dk,
-                          child: Text(gefechtsDistanzname(dk)),
-                        ),
-                    ],
-                    onChanged: gesperrt
-                        ? null
-                        : (dk) => onAendern(s.copyWith(dk: dk)),
-                  ),
-                ),
-                TextButton(
-                  onPressed: gesperrt
-                      ? null
-                      : () => onAktion(() => _kontakt(context)),
-                  child: Text(
-                    zustand.kontext.kontakt.isEmpty
-                        ? 'Gegnerkontakt'
-                        : zustand.kontext.kontakt,
-                  ),
-                ),
-                TextButton(
-                  onPressed: gesperrt
-                      ? null
-                      : () => onAktion(() => _korrigieren(context)),
-                  child: const Text('Manuelle Korrektur'),
-                ),
-              ],
-            ),
-            if (s.fixierterIniBonus != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 8),
-                child: Text(
-                  'INI-Bonus dieser Runde fixiert: +${s.fixierterIniBonus}',
-                ),
-              ),
-          ],
-        ),
+    return KartoFlaeche(
+      innen: const EdgeInsets.symmetric(
+        horizontal: Abstand.weit,
+        vertical: Abstand.normal,
       ),
-    );
-  }
-
-  // Kampfgespür benötigt keinen pauschalen Zeitpunktdialog; andere Wege benennen ihn.
-  Future<void> _umwandeln(BuildContext context, Gefechtsumwandlung u) async {
-    final s = zustand;
-    final unbenutzt =
-        s.angriffeVerbraucht == 0 &&
-        s.paradenVerbraucht == 0 &&
-        s.freieVerbraucht == 0 &&
-        s.zusatzVerbraucht == 0;
-    final stil =
-        werte.defensiverKampfstil &&
-        u == Gefechtsumwandlung.zweiteParade &&
-        unbenutzt;
-    if (werte.kampfgespuer && !stil) {
-      onAendern(wandleGefechtUm(s, u, werte: werte, rundenbeginn: false));
-      return;
-    }
-    final rundenbeginn = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Umwandlung ansagen'),
-        content: Text(
-          stil
-              ? 'Defensiver Kampfstil gilt nur bei Ansage zu Rundenbeginn. Eine spätere Umwandlung erhält keine Stil-Erleichterung.'
-              : werte.aufmerksamkeit
-              ? 'Aufmerksamkeit erlaubt die Ansage bis zur eigenen ersten INI-Phase. Der konkrete Zeitpunkt wird am Spieltisch geführt.'
-              : 'Ohne Aufmerksamkeit oder Kampfgespür ist die Ansage nur zu Rundenbeginn zulässig.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Abbrechen'),
-          ),
-          if (unbenutzt)
-            FilledButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: Text(
-                stil
-                    ? 'Rundenbeginn · Defensiver Kampfstil'
-                    : 'Zu Rundenbeginn',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              SizedBox(
+                width: 95,
+                // Bindungen der Gegnerliste ersetzen die manuelle Zahl.
+                child: DropdownButtonFormField<int>(
+                  isExpanded: true,
+                  isDense: true,
+                  key: ValueKey('${s.gegner}:${s.gebundeneGegner}'),
+                  initialValue: (s.gebundeneGegner ?? s.gegner).clamp(1, 6),
+                  decoration: InputDecoration(
+                    labelText: s.gebundeneGegner == null
+                        ? 'Gegner'
+                        : 'Gegner (Liste)',
+                  ),
+                  items: [
+                    for (final n in [1, 2, 3, 4, 5, 6])
+                      DropdownMenuItem(
+                        value: n,
+                        child: Text(n == 6 ? '6+' : '$n'),
+                      ),
+                  ],
+                  onChanged: gesperrt || s.gebundeneGegner != null
+                      ? null
+                      : (n) => onAendern(s.copyWith(gegner: n)),
+                ),
               ),
-            ),
-          if (werte.kampfgespuer || werte.aufmerksamkeit)
-            TextButton(
-              onPressed: () => Navigator.pop(context, false),
+              SizedBox(
+                width: 150,
+                child: DropdownButtonFormField<String>(
+                  isExpanded: true,
+                  isDense: true,
+                  key: ValueKey(s.dk),
+                  initialValue: s.dk,
+                  decoration: const InputDecoration(labelText: 'Distanzklasse'),
+                  hint: const Text('?'),
+                  items: [
+                    for (final dk in ['H', 'N', 'S', 'P'])
+                      DropdownMenuItem(
+                        value: dk,
+                        child: Text(gefechtsDistanzname(dk)),
+                      ),
+                  ],
+                  onChanged: gesperrt
+                      ? null
+                      : (dk) => onAendern(s.copyWith(dk: dk)),
+                ),
+              ),
+              TextButton(
+                onPressed: gesperrt
+                    ? null
+                    : () => onAktion(() => _kontakt(context)),
+                child: Text(
+                  zustand.kontext.kontakt.isEmpty
+                      ? 'Gegnerkontakt'
+                      : zustand.kontext.kontakt,
+                ),
+              ),
+              TextButton(
+                onPressed: gesperrt
+                    ? null
+                    : () => onAktion(() => _korrigieren(context)),
+                child: const Text('Manuelle Korrektur'),
+              ),
+            ],
+          ),
+          if (s.fixierterIniBonus != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
               child: Text(
-                werte.kampfgespuer
-                    ? 'Spontan umwandeln'
-                    : 'Vor eigener erster INI-Phase',
+                'INI-Bonus dieser Runde fixiert: +${s.fixierterIniBonus}',
               ),
             ),
         ],
       ),
     );
-    if (rundenbeginn != null) {
-      onAendern(
-        wandleGefechtUm(s, u, werte: werte, rundenbeginn: rundenbeginn),
-      );
-    }
   }
 
   // Die Korrektur ist bewusst getrennt von der verbindlichen Ansage.

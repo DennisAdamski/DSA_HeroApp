@@ -206,8 +206,13 @@ Teilumfang festlegen. Nach Wichtigkeit sortiert.
   mit 67 eigenen Kurzfassungen aus Basisregelwerk, Wege des Schwerts, Wege der
   Zauberei und Errata, je mit Buch- und Seitenbeleg, offizielle Regel und
   Hausregel getrennt, v3-verschlüsselt (`kurzregeln.json`); läuft offline auch
-  auf Mobil. Aufbau, Redaktionsablauf und bewusste Lücken (Furcht, Paralyse,
-  seltene Manöver) in [kurzregeln_redaktion.md](kurzregeln_redaktion.md).
+  auf Mobil. Aufbau, Redaktionsablauf und bewusste Lücken (Furcht, Sucht) in [kurzregeln_redaktion.md](kurzregeln_redaktion.md).
+  **Ausbau 06.12.2026:** acht weitere Einträge (75 gesamt): Waffenloser Kampf,
+  Kälte, Hitze und Feuer, Ersticken, Durst und Hunger, Gifte, Krankheiten,
+  Wundfieber (WdS, mit DSA-MCP belegt). Zweiter Ausbau am selben Tag:
+  25 weitere Einträge (100 gesamt) mit den bisher ausgelassenen Manövern,
+  Beidhändigem Kampf, Halbschwert, Trefferzonen, Gezieltem Schlag und Schuss,
+  waffenlosen Stilen und Manövern sowie Listen zu Giften und Krankheiten.
   **Offen:** inhaltliche Durchsicht der Einträge am Spieltisch und Ausbau um
   weitere Themen; optional ein Aktualisierungsweg über Firestore. Beobachtung
   (zum Stand davor): „Regeln“ verlangt
