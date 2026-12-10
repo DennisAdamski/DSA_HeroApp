@@ -40,7 +40,11 @@ Die Umsetzung und ihre Prüfungen werden je Teilpaket hier nachgeführt.
 - Einstieg und responsive Ansicht implementiert. „Nächste Runde“ sitzt fest in
   der Kampfwerteleiste, die Ansage (`GefechtAnsage`) im Kopf des Angriffs mit
   Zielwahl (`GefechtZielwahl`, setzt `kontext.gegnerId` wie „Als Ziel“), die
-  Haltung (`GefechtHaltungswahl`) in der Vitalwerte-Kachel. Die Rundenleiste
+  Haltung (`GefechtHaltungswahl`) in der Vitalwerte-Kachel. Die Haltung wirkt
+  als benannte Erschwernis `Haltung` (WdS S. 58): kniend AT/PA +1 und
+  Ausweichen +4, liegend AT/PA +3 und kein Ausweichen; Fernkampf-Schüsse
+  bleiben ein Prüfhinweis. Die Gefechtsroute trägt den Kartograph-Feinschliff
+  selbst, damit ihre Dialoge wie die der Shell aussehen. Die Rundenleiste
   behält nur Gegnerzahl, DK, Gegnerkontakt und Manuelle Korrektur und umbricht
   erst bei Platzmangel.
   Manöver sind suchbar und ihre Liste bleibt in der Höhe begrenzt. Auf dem

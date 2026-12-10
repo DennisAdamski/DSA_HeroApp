@@ -211,6 +211,21 @@ void main() {
     expect(nach.iniVerlust, 4);
     expect(nach.desorientiert, true);
   });
+  test('Haltung erschwert AT/PA und Ausweichen (WdS S. 58)', () {
+    final s = beginneGefecht(6);
+    int? haltung(Gefechtshaltung h, Gefechtsaktion a) => pruefeGefechtsaktion(
+      s.copyWith(haltung: h),
+      kontext,
+      a,
+    ).modifikatoren.where((m) => m.name == kGefechtsHaltung).firstOrNull?.wert;
+    expect(haltung(Gefechtshaltung.stehend, Gefechtsaktion.angriff), isNull);
+    expect(haltung(Gefechtshaltung.kniend, Gefechtsaktion.angriff), 1);
+    expect(haltung(Gefechtshaltung.kniend, Gefechtsaktion.parade), 1);
+    expect(haltung(Gefechtshaltung.kniend, Gefechtsaktion.freiesAusweichen), 4);
+    expect(haltung(Gefechtshaltung.liegend, Gefechtsaktion.angriff), 3);
+    expect(haltung(Gefechtshaltung.liegend, Gefechtsaktion.parade), 3);
+    expect(haltung(Gefechtshaltung.kniend, Gefechtsaktion.position), isNull);
+  });
   test('Rundenwechsel erhält laufende Handlung, setzt Marken zurück', () {
     final s = beginneGefecht(6).copyWith(
       angriffeVerbraucht: 1,

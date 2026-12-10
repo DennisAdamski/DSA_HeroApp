@@ -28,7 +28,10 @@ class GefechtInitiativkarte extends ConsumerWidget {
     final dabei = gruppe.helden.contains(heroId);
 
     return KartoAbschnitt(
-      titel: 'Gemeinsame Initiative · Runde ${gruppe.runde}',
+      // Die Gruppe zählt eigene Runden; ohne Beitritt wäre die Zahl irreführend.
+      titel: dabei
+          ? 'Gemeinsame Initiative · Runde ${gruppe.runde}'
+          : 'Gemeinsame Initiative',
       symbol: Icons.groups_outlined,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

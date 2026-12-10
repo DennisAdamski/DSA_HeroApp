@@ -48,7 +48,10 @@ class GefechtAnsage extends StatelessWidget {
               ButtonSegment(
                 value: u,
                 label: Text(_titel(u)),
-                enabled: gefechtUmwandlungMoeglich(s, u, werte: werte),
+                // Die getroffene Ansage bleibt markiert, auch wenn kein Wechsel mehr möglich ist.
+                enabled:
+                    u == s.umwandlung ||
+                    gefechtUmwandlungMoeglich(s, u, werte: werte),
               ),
           ],
           selected: {s.umwandlung},
