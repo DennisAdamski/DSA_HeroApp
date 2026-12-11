@@ -20,6 +20,7 @@ const String kGefechtsZweiteParade = 'Zweite Parade (Umwandlung)';
 const String kGefechtsGezieltesAusweichen = 'Gezieltes Ausweichen (DK)';
 const String kGefechtsWeitereGegner = 'Weitere Gegner';
 const String kGefechtsUeberzahl = 'Überzahl';
+const String kGefechtsHaltung = 'Haltung';
 
 // Rechenweg der bekannten Erschwernisse; unbekannte Namen zeigen keinen.
 const Map<String, String> _formeln = {
@@ -37,6 +38,9 @@ const Map<String, String> _formeln = {
   kGefechtsUeberzahl:
       '1 leichter, wenn mindestens zwei von euch dasselbe Ziel angreifen '
       '(WdS S. 81)',
+  kGefechtsHaltung:
+      'Kniend AT/PA +1, Ausweichen +4; liegend AT/PA +3, kein Ausweichen '
+      '(WdS S. 58)',
   'Ausweich-DK': 'H +4, N +2, S +1',
   'Distanzklasse': 'Waffe in der falschen DK +6',
   'Schild-WM entfällt': 'Schild-WM gegen Kettenwaffe oder Peitsche entfällt',

@@ -9,6 +9,7 @@ import 'package:dsa_heldenverwaltung/state/hero_providers.dart';
 import 'package:dsa_heldenverwaltung/ui2/shell/karto_bestands_adapter.dart';
 import 'package:dsa_heldenverwaltung/ui2/shell/karto_gefechts_adapter.dart';
 import 'package:dsa_heldenverwaltung/ui2/spielen/karto_spielansicht.dart';
+import 'package:dsa_heldenverwaltung/ui2/theme/karto_feinschliff.dart';
 
 import 'gefecht_ansicht.dart';
 
@@ -95,7 +96,12 @@ class GefechtEinstieg extends ConsumerWidget {
       if (!context.mounted) return;
       await Navigator.of(context).push(
         MaterialPageRoute<void>(
-          builder: (_) => GefechtAnsicht(heroId: heroId, bestand: bestand),
+          // Die Route liegt über der Shell; ohne eigenen Feinschliff fielen
+          // Dialoge der Gefechtsansicht auf die schlichte Optik zurück.
+          builder: (routeContext) => Theme(
+            data: buildKartoFeinschliff(Theme.of(routeContext)),
+            child: GefechtAnsicht(heroId: heroId, bestand: bestand),
+          ),
         ),
       );
     });

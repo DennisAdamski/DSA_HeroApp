@@ -68,7 +68,7 @@ class GefechtRundenleiste extends StatelessWidget {
                 ),
               ),
               SizedBox(
-                width: 150,
+                width: 200,
                 child: DropdownButtonFormField<String>(
                   isExpanded: true,
                   isDense: true,

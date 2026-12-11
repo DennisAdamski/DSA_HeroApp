@@ -85,7 +85,7 @@ extension _GefechtAnsichtTeile on _GefechtAnsichtState {
           onPressed: _busy ? null : _probe,
         ),
         GefechtSchnellaktion(
-          titel: 'Neue Runde',
+          titel: 'Nächste Runde',
           symbol: Icons.update,
           schluessel: 'gefecht-leiste-runde',
           onPressed: _busy ? null : () => _run(() async => _naechsteRunde(s)),
