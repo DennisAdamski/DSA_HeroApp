@@ -78,6 +78,52 @@ void main() {
     );
   });
 
+  test('importTransferEntries behält vorhandene eigene Einträge', () async {
+    final tempDir = await createTempDir();
+    final repository = CustomCatalogRepository(heroStoragePath: tempDir.path);
+    Map<String, dynamic> talent(String id, String name) => <String, dynamic>{
+      'id': id,
+      'name': name,
+      'group': 'Wissen',
+      'steigerung': 'B',
+      'attributes': <String>['KL', 'KL', 'IN'],
+      'active': true,
+    };
+    await repository.saveEntry(
+      catalogVersion: 'house_rules_v1',
+      section: CatalogSectionId.talents,
+      entry: talent('tal_eigen', 'Meine Fassung'),
+    );
+
+    final uebernommen = await repository.importTransferEntries(
+      catalogVersion: 'house_rules_v1',
+      entries: <CustomCatalogEntryRecord>[
+        CustomCatalogEntryRecord(
+          section: CatalogSectionId.talents,
+          id: 'tal_eigen',
+          filePath: '',
+          data: talent('tal_eigen', 'Fremde Fassung'),
+        ),
+        CustomCatalogEntryRecord(
+          section: CatalogSectionId.talents,
+          id: 'tal_neu',
+          filePath: '',
+          data: talent('tal_neu', 'Neu'),
+        ),
+      ],
+    );
+
+    final snapshot = await repository.load(catalogVersion: 'house_rules_v1');
+    final namen = <String, Object?>{
+      for (final entry in snapshot.entries) entry.id: entry.data['name'],
+    };
+    expect(uebernommen, 1);
+    expect(namen, <String, Object?>{
+      'tal_eigen': 'Meine Fassung',
+      'tal_neu': 'Neu',
+    });
+  });
+
   test('runtime resolve ignores custom ids that collide with base ids', () {
     final baseData = CatalogSourceData(
       version: 'house_rules_v1',
