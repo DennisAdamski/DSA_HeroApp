@@ -162,6 +162,21 @@ void main() {
     },
   );
 
+  test('nur eine bestätigte Abmeldung gibt das Kontoprofil frei', () {
+    // Abmelden durch Firebase selbst: nichts vorgemerkt, nichts bereinigen.
+    expect(BestaetigteAbmeldung.loese(_uid), isFalse);
+
+    BestaetigteAbmeldung.merke(_uid);
+    expect(BestaetigteAbmeldung.loese('anderes-konto'), isFalse);
+    expect(BestaetigteAbmeldung.loese(_uid), isTrue);
+    // Verbraucht: ein späteres, unbestätigtes Abmelden räumt nicht.
+    expect(BestaetigteAbmeldung.loese(_uid), isFalse);
+
+    BestaetigteAbmeldung.merke(_uid);
+    BestaetigteAbmeldung.vergiss();
+    expect(BestaetigteAbmeldung.loese(_uid), isFalse);
+  });
+
   test('ohne Kontoprofil passiert nichts', () async {
     await KontoProfilBereinigung(
       storagePaths: paths,

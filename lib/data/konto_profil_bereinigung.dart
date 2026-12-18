@@ -7,6 +7,29 @@ import 'package:dsa_heldenverwaltung/data/hive_hero_repository.dart';
 import 'package:dsa_heldenverwaltung/data/hive_sync_metadata_store.dart';
 import 'package:dsa_heldenverwaltung/domain/hero_sheet.dart';
 
+/// Merkt die vom Nutzer bestätigte Abmeldung, bis der Start sie bereinigt.
+///
+/// Nur nach dieser Bestätigung (der Dialog prüft vorher auf Ungesichertes)
+/// dürfen die lokalen Kontodaten weg. Meldet Firebase das Konto von selbst ab
+/// (Token widerrufen, Konto gesperrt), bleiben sie samt nicht übertragener
+/// Änderungen für die nächste Anmeldung liegen, wie nach einem Neustart.
+abstract final class BestaetigteAbmeldung {
+  static String? _uid;
+
+  /// Merkt [uid] vor dem Abmelden.
+  static void merke(String uid) => _uid = uid;
+
+  /// Vergisst die Vormerkung, etwa wenn das Abmelden scheitert.
+  static void vergiss() => _uid = null;
+
+  /// `true` genau einmal, wenn [uid] bestätigt abgemeldet wurde.
+  static bool loese(String uid) {
+    if (_uid != uid) return false;
+    _uid = null;
+    return true;
+  }
+}
+
 /// Entfernt nach dem Abmelden die lokal vorliegenden Online-Helden.
 ///
 /// Die Helden bleiben in der Cloud und kommen beim naechsten Anmelden zurueck.

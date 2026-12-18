@@ -256,9 +256,12 @@ class _AppStartupGateState extends State<AppStartupGate> {
         await previousHive.close();
       }
 
-      // Abmelden (oder Kontowechsel): Die Online-Helden des alten Kontos
-      // liegen nicht laenger lokal. Die Boxen sind oben bereits geschlossen.
-      if (previousUid != null && previousUid != authUid) {
+      // Bestätigtes Abmelden: Die Online-Helden des alten Kontos liegen nicht
+      // laenger lokal. Die Boxen sind oben bereits geschlossen. Ein Abmelden
+      // durch Firebase selbst raeumt nichts weg (BestaetigteAbmeldung).
+      if (previousUid != null &&
+          previousUid != authUid &&
+          BestaetigteAbmeldung.loese(previousUid)) {
         await _bereinigeKontoProfil(configuredPath, previousUid);
       }
 
