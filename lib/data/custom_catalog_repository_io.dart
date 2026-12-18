@@ -148,6 +148,9 @@ class CustomCatalogRepository {
 
   /// Importiert eingebettete Transfer-Eintraege in den Heldenspeicher und
   /// liefert die Anzahl der uebernommenen Eintraege.
+  ///
+  /// Ein vorhandener eigener Eintrag mit derselben ID bleibt unverändert:
+  /// Ein fremder Export darf die eigene Fassung nie still ersetzen.
   Future<int> importTransferEntries({
     required String catalogVersion,
     required Iterable<CustomCatalogEntryRecord> entries,
@@ -155,6 +158,19 @@ class CustomCatalogRepository {
     _ensureHeroStoragePath();
     var anzahl = 0;
     for (final entry in entries) {
+      final id = (entry.data['id'] as String? ?? '').trim();
+      final vorhanden = File(
+        path.join(
+          resolveSectionDirectory(
+            catalogVersion: catalogVersion,
+            section: entry.section,
+          ),
+          _fileNameForId(id),
+        ),
+      );
+      if (id.isNotEmpty && await vorhanden.exists()) {
+        continue;
+      }
       await saveEntry(
         catalogVersion: catalogVersion,
         section: entry.section,

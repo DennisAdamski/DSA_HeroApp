@@ -45,17 +45,41 @@ class GruppeMitgliederListe extends ConsumerWidget {
                 ?.istBesitzer ??
             false);
 
+    // Auch Mitglieder ohne (eindeutige) Heldenkarte: nur über die UID zu
+    // finden und zu entfernen.
+    final zugaenge = istBesitzer
+        ? _ZugaengeVerwalten(
+            gruppenCode: gruppenCode,
+            onEntfernen: (zugang) => _entferneMitglied(
+              context,
+              ref,
+              name: zugang.heldName ?? 'Mitglied ohne Heldenkarte',
+              entferne: (actions) => actions.entferneGruppenMitgliedNachUid(
+                heroId: heroId,
+                gruppenCode: gruppenCode,
+                mitgliedUid: zugang.uid,
+              ),
+            ),
+          )
+        : null;
+
     if (mitglieder.isEmpty) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 16),
-        child: Center(
-          child: Text(
-            'Noch keine Mitglieder',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            child: Center(
+              child: Text(
+                'Noch keine Mitglieder',
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
             ),
           ),
-        ),
+          ?zugaenge,
+        ],
       );
     }
 
@@ -78,9 +102,19 @@ class GruppeMitgliederListe extends ConsumerWidget {
                 ? () => _entferneHeld(context, ref, held.id)
                 : null,
             onAusGruppeEntfernen: istBesitzer && held.istVerknuepft
-                ? () => _entferneMitglied(context, ref, held)
+                ? () => _entferneMitglied(
+                    context,
+                    ref,
+                    name: held.name,
+                    entferne: (actions) => actions.entferneGruppenMitglied(
+                      heroId: heroId,
+                      gruppenCode: gruppenCode,
+                      quelleHeroId: held.quelleHeroId!,
+                    ),
+                  )
                 : null,
           ),
+        ?zugaenge,
       ],
     );
   }
@@ -108,9 +142,10 @@ class GruppeMitgliederListe extends ConsumerWidget {
 
   Future<void> _entferneMitglied(
     BuildContext context,
-    WidgetRef ref,
-    ExternerHeld held,
-  ) async {
+    WidgetRef ref, {
+    required String name,
+    required Future<String> Function(HeroActions actions) entferne,
+  }) async {
     final messenger = ScaffoldMessenger.of(context);
     final darfBearbeiten = await bestaetigeBearbeitungBeiPlanung(
       context: context,
@@ -122,7 +157,7 @@ class GruppeMitgliederListe extends ConsumerWidget {
     final bestaetigt = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('${held.name} aus der Gruppe entfernen?'),
+        title: Text('$name aus der Gruppe entfernen?'),
         content: const Text(
           'Das Mitglied verliert den Zugriff auf die Gruppe, seine Heldenkarte '
           'verschwindet daraus. Der Beitrittscode wird erneuert, damit es '
@@ -147,26 +182,71 @@ class GruppeMitgliederListe extends ConsumerWidget {
       return;
     }
     try {
-      final code = await ref
-          .read(heroActionsProvider)
-          .entferneGruppenMitglied(
-            heroId: heroId,
-            gruppenCode: gruppenCode,
-            quelleHeroId: held.quelleHeroId!,
-          );
+      final code = await entferne(ref.read(heroActionsProvider));
       await Clipboard.setData(ClipboardData(text: code));
       ref.invalidate(gruppenAnsichtProvider(gruppenCode));
+      ref.invalidate(gruppenZugaengeProvider(gruppenCode));
       messenger.showSnackBar(
         SnackBar(
-          content: Text(
-            '${held.name} wurde entfernt. Neuer Beitrittscode kopiert.',
-          ),
+          content: Text('$name wurde entfernt. Neuer Beitrittscode kopiert.'),
         ),
       );
     } on Exception catch (error) {
       messenger.showSnackBar(SnackBar(content: Text('Fehler: $error')));
     }
   }
+}
+
+/// Klappbare Liste aller Mitgliedschaften für den Besitzer, nach UID.
+class _ZugaengeVerwalten extends ConsumerWidget {
+  const _ZugaengeVerwalten({
+    required this.gruppenCode,
+    required this.onEntfernen,
+  });
+
+  final String gruppenCode;
+  final void Function(GruppenZugang zugang) onEntfernen;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final zugaenge = ref.watch(gruppenZugaengeProvider(gruppenCode));
+    final liste = zugaenge.valueOrNull ?? const <GruppenZugang>[];
+    final ohneKarte = liste.where((z) => z.heldName == null).length;
+    return ExpansionTile(
+      key: const ValueKey<String>('gruppe-zugaenge'),
+      tilePadding: const EdgeInsets.symmetric(horizontal: 4),
+      title: Text('Zugänge verwalten (${liste.length})'),
+      subtitle: ohneKarte == 0
+          ? null
+          : Text(
+              ohneKarte == 1
+                  ? '1 Mitglied ohne Heldenkarte'
+                  : '$ohneKarte Mitglieder ohne Heldenkarte',
+            ),
+      children: [
+        if (zugaenge.hasError)
+          const ListTile(
+            title: Text('Mitglieder konnten nicht geladen werden.'),
+          )
+        else
+          for (final zugang in liste)
+            ListTile(
+              key: ValueKey<String>('gruppe-zugang-${zugang.uid}'),
+              dense: true,
+              title: Text(zugang.heldName ?? 'Ohne Heldenkarte'),
+              subtitle: Text('Konto ${_kurzUid(zugang.uid)}'),
+              trailing: IconButton(
+                tooltip: 'Aus der Gruppe entfernen',
+                icon: const Icon(Icons.person_off_outlined),
+                onPressed: () => onEntfernen(zugang),
+              ),
+            ),
+      ],
+    );
+  }
+
+  static String _kurzUid(String uid) =>
+      uid.length <= 8 ? uid : '…${uid.substring(uid.length - 8)}';
 }
 
 class _ExternerHeldKarte extends StatelessWidget {

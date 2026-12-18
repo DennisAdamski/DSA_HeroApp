@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:dsa_heldenverwaltung/ablaeufe/abmeldung_pruefen.dart';
 import 'package:dsa_heldenverwaltung/data/auth_service.dart';
+import 'package:dsa_heldenverwaltung/data/konto_profil_bereinigung.dart';
 import 'package:dsa_heldenverwaltung/domain/sync_controller.dart';
 import 'package:dsa_heldenverwaltung/ui/config/adaptive_dialog.dart';
 
@@ -30,7 +31,14 @@ Future<void> bestaetigeUndMeldeAb({
   if (result != AdaptiveConfirmResult.confirm) {
     return;
   }
-  await authService.signOut();
+  final uid = authService.currentUser?.uid;
+  if (uid != null) BestaetigteAbmeldung.merke(uid);
+  try {
+    await authService.signOut();
+  } on Object {
+    BestaetigteAbmeldung.vergiss();
+    rethrow;
+  }
 }
 
 /// Dialogtext für den [befund].

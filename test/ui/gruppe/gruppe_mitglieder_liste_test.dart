@@ -157,6 +157,44 @@ void main() {
     expect(menueFreund, findsNothing);
   });
 
+  testWidgets('Besitzer entfernt ein Mitglied ohne Heldenkarte per Zugang', (
+    tester,
+  ) async {
+    // 'freund' und 'ich' sind Mitglieder, haben aber keine Karte in der Gruppe.
+    final firestore = await zeige(tester, uid: 'besitzer');
+    final zugaenge = find.byKey(const ValueKey<String>('gruppe-zugaenge'));
+    expect(zugaenge, findsOneWidget);
+    expect(find.text('2 Mitglieder ohne Heldenkarte'), findsOneWidget);
+
+    await tester.tap(zugaenge);
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.descendant(
+        of: find.byKey(const ValueKey<String>('gruppe-zugang-freund')),
+        matching: find.byIcon(Icons.person_off_outlined),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Mitglied ohne Heldenkarte aus der Gruppe entfernen?'),
+      findsOneWidget,
+    );
+    await tester.tap(
+      find.byKey(const ValueKey<String>('gruppe-mitglied-entfernen-ok')),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      (await firestore.doc('groups_v2/g/members/freund').get()).exists,
+      isFalse,
+    );
+  });
+
+  testWidgets('Mitglieder sehen die Zugänge nicht', (tester) async {
+    await zeige(tester, uid: 'ich');
+    expect(find.byKey(const ValueKey<String>('gruppe-zugaenge')), findsNothing);
+  });
+
   testWidgets('Abbrechen im Dialog lässt Gruppe und Code unverändert', (
     tester,
   ) async {

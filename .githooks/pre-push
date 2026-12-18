@@ -5,7 +5,15 @@
 
 # Neue Testdateien unter test/rules und test/catalog brauchen einen Eintrag in
 # tool/rule_test_evidence.json; die CI bricht sonst erst nach dem Push ab.
-py=$(command -v python3 || command -v python)
+# Nur ein Interpreter, der wirklich startet: Windows legt Store-Platzhalter
+# unter python3/python in den PATH, die nur auf den Store verweisen.
+py=
+for kandidat in python3 python py; do
+  if "$kandidat" -c "import sys" >/dev/null 2>&1; then
+    py=$kandidat
+    break
+  fi
+done
 if [ -n "$py" ]; then
   echo "pre-push: Regeltest-Inventur"
   "$py" tool/check_rule_test_evidence.py || {
