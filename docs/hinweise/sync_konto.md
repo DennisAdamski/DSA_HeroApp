@@ -229,7 +229,11 @@ harten Regeln und den Themenindex.
   nichts (eine Karte kann fremde Held-IDs behaupten), der Besitzer ist nie
   Ziel. Dann `entferneMitglied` (Karte, Mitgliedseintrag, neuer Code) und ein
   Abgleich der Gruppe; ein Abgleichfehler kippt das Ergebnis nicht. Die Regeln
-  bleiben die Grenze (Besitzer löscht fremde Einträge). Offen: Live-Listener
+  bleiben die Grenze (Besitzer löscht fremde Einträge). Mitglieder ohne oder
+  mit mehrdeutiger Karte (Beitritt ohne Karte liest trotzdem alles mit) zeigt
+  der Besitzer-Bereich „Zugänge verwalten“ (`gruppenZugaengeProvider` aus
+  `members`, `ladeMitgliedUids`); dort entfernt `entferneGruppenMitgliedNachUid`
+  direkt per UID. Offen: Live-Listener
   statt manuellem „Synchronisieren“, Gruppen unter Windows (REST-Transport ohne
   Firestore-SDK).
 - Unlesbare Online-Dokumente werden einzeln übersprungen (`dekodiereEinzeln`

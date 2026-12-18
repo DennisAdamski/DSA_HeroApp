@@ -524,6 +524,46 @@ void main() {
       );
     });
 
+    test('entfernt per UID auch Mitglieder ohne Heldenkarte', () async {
+      dienst = await besitzerDienst();
+      // Beigetreten, aber nie eine Karte veröffentlicht: liest trotzdem mit.
+      await GruppenSyncService(
+        firestore: firestore,
+        uidProvider: () => 'still',
+      ).tritteBei(
+        const GruppenBeitrittscode(groupId: 'g', joinCode: 'GEHEIM123456'),
+      );
+      await aufbau(const [
+        HeroGruppenMitgliedschaft(gruppenCode: 'g', kontoGruppe: true),
+      ]);
+      expect(await dienst.ladeMitgliedUids('g'), contains('still'));
+
+      final actions = container.read(heroActionsProvider);
+      final neuerCode = await actions.entferneGruppenMitgliedNachUid(
+        heroId: 'hero',
+        gruppenCode: 'g',
+        mitgliedUid: 'still',
+      );
+
+      expect(neuerCode, 'g.NEUERCODE001');
+      expect(
+        (await firestore.doc('groups_v2/g/members/still').get()).exists,
+        isFalse,
+      );
+      await expectLater(
+        actions.entferneGruppenMitgliedNachUid(
+          heroId: 'hero',
+          gruppenCode: 'g',
+          mitgliedUid: 'ich',
+        ),
+        throwsA(isA<GruppenException>()),
+      );
+      expect(
+        (await firestore.doc('groups_v2/g/members/ich').get()).exists,
+        isTrue,
+      );
+    });
+
     test('der Besitzer selbst ist kein Ziel', () async {
       dienst = await besitzerDienst();
       await dienst.pushVisitenkarte('g', _karte('hero', 'Alrik'));
