@@ -224,6 +224,7 @@ void main() {
     expect(haltung(Gefechtshaltung.kniend, Gefechtsaktion.freiesAusweichen), 4);
     expect(haltung(Gefechtshaltung.liegend, Gefechtsaktion.angriff), 3);
     expect(haltung(Gefechtshaltung.liegend, Gefechtsaktion.parade), 3);
+    expect(haltung(Gefechtshaltung.kniend, Gefechtsaktion.zusatzaktion), 1);
     expect(haltung(Gefechtshaltung.kniend, Gefechtsaktion.position), isNull);
   });
   test('Rundenwechsel erhält laufende Handlung, setzt Marken zurück', () {

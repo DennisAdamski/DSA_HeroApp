@@ -602,7 +602,8 @@ Gefechtspruefung pruefeGefechtsaktion(
       pruefen.add('Haltungsmodifikatoren für den Schuss manuell festlegen.');
     } else if (aktion == Gefechtsaktion.angriff ||
         aktion == Gefechtsaktion.parade ||
-        aktion == Gefechtsaktion.schildparade) {
+        aktion == Gefechtsaktion.schildparade ||
+        aktion == Gefechtsaktion.zusatzaktion) {
       // WdS S. 58: kniend AT/PA +1, liegend AT/PA +3.
       erschwere(kGefechtsHaltung, s.haltung == Gefechtshaltung.liegend ? 3 : 1);
     }
