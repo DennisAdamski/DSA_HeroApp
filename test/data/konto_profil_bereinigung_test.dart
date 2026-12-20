@@ -166,8 +166,13 @@ void main() {
     // Abmelden durch Firebase selbst: nichts vorgemerkt, nichts bereinigen.
     expect(BestaetigteAbmeldung.loese(_uid), isFalse);
 
+    // Ein Start mit anderem (oder ohne) Konto verwirft die Vormerkung, damit
+    // sie kein späteres, erzwungenes Abmelden freigibt.
     BestaetigteAbmeldung.merke(_uid);
-    expect(BestaetigteAbmeldung.loese('anderes-konto'), isFalse);
+    expect(BestaetigteAbmeldung.loese(''), isFalse);
+    expect(BestaetigteAbmeldung.loese(_uid), isFalse);
+
+    BestaetigteAbmeldung.merke(_uid);
     expect(BestaetigteAbmeldung.loese(_uid), isTrue);
     // Verbraucht: ein späteres, unbestätigtes Abmelden räumt nicht.
     expect(BestaetigteAbmeldung.loese(_uid), isFalse);
