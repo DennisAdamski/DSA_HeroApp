@@ -126,10 +126,7 @@ class _AppStartupGateState extends State<AppStartupGate> {
       settings,
     ) {
       if (!mounted) return;
-      // Nur der Heldenspeicherpfad beeinflusst diesen Gate. Ein `setState`
-      // bei jeder anderen Einstellung (etwa einer gespeicherten
-      // Spaltenbreite) baut den ProviderScope neu auf und stoesst darueber
-      // einen sichtbaren Neuaufbau der gesamten App an.
+      // Nur der Heldenspeicherpfad soll den ProviderScope der App neu aufbauen.
       final pathChanged = settings.heroStoragePath != _settings.heroStoragePath;
       _settings = settings;
       if (!pathChanged) return;
