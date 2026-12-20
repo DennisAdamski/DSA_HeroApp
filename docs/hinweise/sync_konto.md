@@ -36,6 +36,8 @@ harten Regeln und den Themenindex.
   „Trotzdem abmelden“ aus. Die lokale Bereinigung läuft im `AppStartupGate`
   beim Wechsel der Konto-UID (`KontoProfilBereinigung`, nach dem Schließen aller
   Boxen), aber nur nach der bestätigten Abmeldung (`BestaetigteAbmeldung`):
+  Die Vormerkung wird einmal ausgewertet und danach auch bei abweichender
+  oder fehlender vorheriger Konto-UID verworfen.
   Meldet Firebase das Konto selbst ab (Token widerrufen, Konto gesperrt),
   bleibt das Kontoprofil samt nicht übertragener Änderungen liegen und dient
   der nächsten Anmeldung desselben Kontos. Sie löscht nie über

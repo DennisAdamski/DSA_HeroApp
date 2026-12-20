@@ -870,7 +870,8 @@ Ausgelagert aus der früheren `CLAUDE.md` (Stand 16.10.2026), Wortlaut unveränd
   eigenes Feld. Die Karten zeigen eine leise Zeile „Ort · Datum“.
   **Reisebericht nach dem Abschluss:** Der Abschluss läuft im Notizen-Tab der
   Verwaltung (beide Oberflächen). Danach bietet eine Snackbar-Aktion „Reisebericht
-  ergänzen“ (Key `notes-adventure-reisebericht-snackbar`, 10 s) und bei jedem
+  ergänzen“ (Key `notes-adventure-reisebericht-snackbar`, blendet sich nach
+  zehn Sekunden automatisch aus) und bei jedem
   abgeschlossenen Abenteuer ein Knopf (Key `notes-adventure-reisebericht-<id>`)
   den Weg in den Reisebericht-Tab. Weg: `HeroNotesTab.onOeffneReisebericht` ←
   `WorkspaceTabCallbacks.onOeffneAbschnitt` ← `WorkspaceManagementCoordinator.waehleAbschnitt`,

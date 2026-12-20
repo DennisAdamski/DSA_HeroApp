@@ -23,10 +23,14 @@ abstract final class BestaetigteAbmeldung {
   static void vergiss() => _uid = null;
 
   /// `true` genau einmal, wenn [uid] bestätigt abgemeldet wurde.
+  ///
+  /// Vergisst die Vormerkung in jedem Fall: Blieb sie liegen (etwa nach dem
+  /// Abmelden ohne Kontoprofil), gäbe sie sonst ein späteres, von Firebase
+  /// erzwungenes Abmelden zum Bereinigen frei.
   static bool loese(String uid) {
-    if (_uid != uid) return false;
+    final bestaetigt = _uid == uid;
     _uid = null;
-    return true;
+    return bestaetigt;
   }
 }
 

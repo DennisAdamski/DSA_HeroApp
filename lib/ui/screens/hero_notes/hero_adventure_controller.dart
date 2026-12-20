@@ -465,6 +465,8 @@ extension _HeroNotesAdventureController on _HeroNotesTabState {
         duration: oeffneReisebericht == null
             ? const Duration(seconds: 4)
             : const Duration(seconds: 10),
+        // Mit Aktion bliebe die Snackbar sonst stehen, bis man sie antippt.
+        persist: false,
         action: oeffneReisebericht == null
             ? null
             : SnackBarAction(
