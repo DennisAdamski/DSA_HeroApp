@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:dsa_heldenverwaltung/domain/gefecht.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/gefecht_freigabe_rules.dart';
+import 'package:dsa_heldenverwaltung/ui2/theme/karto_tokens.dart';
 
 /// Ein Eintrag der Schnellleiste mit derselben Prüfung wie der Aktionsknopf.
 class GefechtSchnellaktion {
@@ -25,17 +26,23 @@ class GefechtSchnellaktion {
   final String? schluessel;
 }
 
-/// Feste untere Leiste der schmalen Gefechtsansicht.
+/// Schnellaktionen im Rundenfokus oder am unteren Rand der schmalen Ansicht.
 ///
-/// Die häufigsten Handlungen bleiben unabhängig von der Scrollposition mit
-/// einem Tipp erreichbar. Gesperrte Einträge sind deaktiviert; ihre Gründe
-/// nennt der gleichnamige Knopf im jeweiligen Abschnitt.
+/// Am Handy bleibt die Leiste beim Scrollen sichtbar. Breit nehmen die
+/// Textknöpfe im Rundenstand nur so viel Platz ein, wie ihre Labels brauchen.
 class GefechtSchnellleiste extends StatelessWidget {
-  /// Zeigt die [aktionen] gleich breit nebeneinander.
-  const GefechtSchnellleiste({super.key, required this.aktionen});
+  /// Zeigt [aktionen] als feste Leiste oder kompakte Gruppe im Rundenstand.
+  const GefechtSchnellleiste({
+    super.key,
+    required this.aktionen,
+    this.fixiert = true,
+  });
 
   /// Einträge von links nach rechts.
   final List<GefechtSchnellaktion> aktionen;
+
+  /// Eine angeheftete Leiste schützt die Aktionen vor dem Systemrand.
+  final bool fixiert;
 
   // Zielwert nur bei bereiter Aktion; sonst derselbe Status wie am Knopf.
   static String? _unterzeile(Gefechtspruefung? p) => switch (p?.status) {
@@ -44,11 +51,47 @@ class GefechtSchnellleiste extends StatelessWidget {
     _ => null,
   };
 
+  // Beide Anordnungen verwenden dieselben Freigaben und Rechenwege.
+  Widget _knopf(GefechtSchnellaktion aktion, Widget inhalt) => TextButton(
+    key: aktion.schluessel == null
+        ? null
+        : ValueKey<String>(aktion.schluessel!),
+    onPressed: aktion.pruefung?.status == Gefechtsfreigabe.gesperrt
+        ? null
+        : aktion.onPressed,
+    onLongPress: aktion.onLangDruck,
+    style: TextButton.styleFrom(
+      padding: fixiert
+          ? const EdgeInsets.symmetric(vertical: 6)
+          : const EdgeInsets.symmetric(horizontal: 8),
+    ),
+    child: inhalt,
+  );
+
   @override
   Widget build(BuildContext context) {
     final texte = Theme.of(context).textTheme;
+    if (!fixiert) {
+      return Wrap(
+        children: [
+          for (final aktion in aktionen)
+            if (aktion.pruefung case final pruefung?
+                when pruefung.status == Gefechtsfreigabe.pruefen)
+              Tooltip(
+                message: gefechtsKnopfstatus(pruefung),
+                child: _knopf(aktion, Text(aktion.titel)),
+              )
+            else
+              _knopf(
+                aktion,
+                Text([aktion.titel, ?_unterzeile(aktion.pruefung)].join(' ')),
+              ),
+        ],
+      );
+    }
     return Material(
       elevation: 3,
+      color: context.karto.feld,
       child: SafeArea(
         top: false,
         child: Padding(
@@ -57,18 +100,9 @@ class GefechtSchnellleiste extends StatelessWidget {
             children: [
               for (final a in aktionen)
                 Expanded(
-                  child: TextButton(
-                    key: a.schluessel == null
-                        ? null
-                        : ValueKey<String>(a.schluessel!),
-                    onPressed: a.pruefung?.status == Gefechtsfreigabe.gesperrt
-                        ? null
-                        : a.onPressed,
-                    onLongPress: a.onLangDruck,
-                    style: TextButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 6),
-                    ),
-                    child: Column(
+                  child: _knopf(
+                    a,
+                    Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(a.symbol),

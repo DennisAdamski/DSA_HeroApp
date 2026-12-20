@@ -126,10 +126,7 @@ class _AppStartupGateState extends State<AppStartupGate> {
       settings,
     ) {
       if (!mounted) return;
-      // Nur der Heldenspeicherpfad beeinflusst diesen Gate. Ein `setState`
-      // bei jeder anderen Einstellung (etwa einer gespeicherten
-      // Spaltenbreite) baut den ProviderScope neu auf und stoesst darueber
-      // einen sichtbaren Neuaufbau der gesamten App an.
+      // Nur der Heldenspeicherpfad soll den ProviderScope der App neu aufbauen.
       final pathChanged = settings.heroStoragePath != _settings.heroStoragePath;
       _settings = settings;
       if (!pathChanged) return;
@@ -256,9 +253,12 @@ class _AppStartupGateState extends State<AppStartupGate> {
         await previousHive.close();
       }
 
-      // Abmelden (oder Kontowechsel): Die Online-Helden des alten Kontos
-      // liegen nicht laenger lokal. Die Boxen sind oben bereits geschlossen.
-      if (previousUid != null && previousUid != authUid) {
+      // Bestätigtes Abmelden: Die Online-Helden des alten Kontos liegen nicht
+      // laenger lokal. Die Boxen sind oben bereits geschlossen. Ein Abmelden
+      // durch Firebase selbst raeumt nichts weg (BestaetigteAbmeldung).
+      if (previousUid != null &&
+          previousUid != authUid &&
+          BestaetigteAbmeldung.loese(previousUid)) {
         await _bereinigeKontoProfil(configuredPath, previousUid);
       }
 

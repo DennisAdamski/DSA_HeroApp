@@ -68,7 +68,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.text('Vitalwerte'), findsOneWidget);
-        expect(find.textContaining('LeP 30 /'), findsOneWidget);
+        expect(find.textContaining('LeP 30 /'), findsNWidgets(2));
         expect(find.textContaining('AsP 12 /'), findsOneWidget);
         expect(find.text('Brust: 2 Wunden'), findsOneWidget);
         // Die Schnellzugriffe sitzen in der Überschrift und bleiben erreichbar.
@@ -82,7 +82,7 @@ void main() {
         state = state.copyWith(currentLep: 5, currentAsp: 8);
         container.invalidate(heroComputedProvider('rondra'));
         await tester.pumpAndSettle();
-        expect(find.textContaining('LeP 5 /'), findsOneWidget);
+        expect(find.textContaining('LeP 5 /'), findsNWidgets(2));
         expect(find.textContaining('AsP 8 /'), findsOneWidget);
         expect(find.text('Ausdauer'), findsNothing);
 

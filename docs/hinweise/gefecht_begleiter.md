@@ -130,7 +130,9 @@ Ausgelagert aus der früheren `CLAUDE.md` (Stand 16.10.2026), Wortlaut unveränd
   Bedienung: `gefecht_aktionsknopf.dart` zeigt Status und Hauptgrund
   (`gefechtsHauptgrund`), `gefecht_anordnung.dart` ordnet die Abschnitte,
   `gefecht_schnellleiste.dart` hält schmal Attacke/Parade/Ausweichen/Runde
-  erreichbar. Dialoge nutzen `gefecht_zahlfeld.dart` (−/+), `gefecht_dkwahl.dart`
+  erreichbar. Im Rundenfokus stehen offene Angriffs- und Handlungsschritte
+  sowie der Zugang zur fehlenden Distanzklasse. Dialoge nutzen
+  `gefecht_zahlfeld.dart` (−/+), `gefecht_dkwahl.dart`
   und eingeklappte Herleitung (`gefecht_dialogabschnitte.dart`). Gefechtsproben
   mit eigenem Erschwernisfeld sperren den zweiten Modifikator im Probendialog
   (`kGefechtsprobenMitFestemModifikator`). Talent- und Eigenschaftsproben im

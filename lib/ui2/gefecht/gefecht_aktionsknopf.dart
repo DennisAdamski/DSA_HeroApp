@@ -16,13 +16,17 @@ class GefechtAktionsknopf extends StatelessWidget {
     required this.pruefung,
     required this.onPressed,
     this.regeltext,
+    this.kompakt = false,
   });
 
   /// Sichtbarer Aktionsname.
   final String titel;
 
-  /// Regeltext oder Erklärung, steht direkt unter dem Namen.
+  /// Regeltext oder Erklärung für die ausführliche Karte.
   final String? regeltext;
+
+  /// Im Gefechtsraster genügt der Hauptgrund. Der Dialog zeigt die Regeln.
+  final bool kompakt;
 
   /// Gemeinsame Freigabe der Aktion.
   final Gefechtspruefung? pruefung;
@@ -58,7 +62,7 @@ class GefechtAktionsknopf extends StatelessWidget {
                   ),
                 ],
               ),
-              if (regeltext != null && regeltext!.trim().isNotEmpty)
+              if (!kompakt && regeltext != null && regeltext!.trim().isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(top: 2),
                   child: Text(

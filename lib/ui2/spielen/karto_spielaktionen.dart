@@ -32,7 +32,7 @@ class KartoSpielaktionen extends StatelessWidget {
   /// Regelindex).
   final VoidCallback? onRegeln;
 
-  /// Einstieg ins Gefecht; steht vor allen übrigen Schnellaktionen.
+  /// Sekundärer Einstieg in eine neue Begegnung während des freien Spiels.
   final Widget? gefecht;
 
   /// Öffnet die vorhandene Probensuche.
@@ -57,7 +57,6 @@ class KartoSpielaktionen extends StatelessWidget {
       runSpacing: Abstand.normal,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        ?gefecht,
         // Das Kürzel steht nur im Tooltip: als Chip neben „Schaden erhalten“
         // las es sich wie dessen Tastenkürzel.
         Tooltip(
@@ -66,12 +65,17 @@ class KartoSpielaktionen extends StatelessWidget {
               : 'Probe suchen ($kuerzelHinweis)',
           child: FilledButton.tonalIcon(
             key: const ValueKey<String>('karto-spiel-probe'),
-            style: kartoSchnellaktionStil(context, karto.meer),
+            style: kartoSchnellaktionStil(
+              context,
+              karto.meer,
+              betont: gefecht != null,
+            ),
             onPressed: onProbeSuchen,
             icon: const Icon(Icons.search),
             label: const Text('Probe suchen'),
           ),
         ),
+        ?gefecht,
         if (onRegeln != null)
           FilledButton.tonalIcon(
             key: const ValueKey<String>('karto-spiel-regeln'),
@@ -106,15 +110,19 @@ class KartoSpielaktionen extends StatelessWidget {
 /// das Symbol in beiden Paletten mindestens 3:1 zur Tönung und die
 /// Beschriftung mehr als 10:1. Flach wie jeder Knopf: angehoben wird nur, was
 /// schwebt.
-ButtonStyle kartoSchnellaktionStil(BuildContext context, Color farbe) {
+ButtonStyle kartoSchnellaktionStil(
+  BuildContext context,
+  Color farbe, {
+  bool betont = false,
+}) {
   final karto = context.karto;
+  final schrift = betont ? karto.schriftAufSignal : karto.schrift;
   return FilledButton.styleFrom(
-    backgroundColor: Color.alphaBlend(
-      farbe.withValues(alpha: 0.14),
-      karto.feld,
-    ),
-    foregroundColor: karto.schrift,
-    iconColor: farbe,
+    backgroundColor: betont
+        ? farbe
+        : Color.alphaBlend(farbe.withValues(alpha: 0.14), karto.feld),
+    foregroundColor: schrift,
+    iconColor: betont ? schrift : farbe,
     side: BorderSide(color: farbe, width: Strich.grat),
     elevation: 0,
     shape: RoundedRectangleBorder(
@@ -127,7 +135,7 @@ ButtonStyle kartoSchnellaktionStil(BuildContext context, Color farbe) {
           zustand.contains(WidgetState.pressed) ||
               zustand.contains(WidgetState.hovered) ||
               zustand.contains(WidgetState.focused)
-          ? farbe.withValues(alpha: 0.10)
+          ? (betont ? schrift : farbe).withValues(alpha: 0.10)
           : null,
     ),
   );

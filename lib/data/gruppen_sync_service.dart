@@ -498,6 +498,19 @@ class GruppenSyncService {
     );
   }
 
+  /// UIDs aller Mitgliedseinträge (`members`), auch ohne Heldenkarte.
+  ///
+  /// Wer beitritt, ohne je eine Karte zu veröffentlichen, erscheint in
+  /// [ladeInhalt] nicht, liest aber alles mit; nur über diese Liste kann der
+  /// Besitzer ihn finden und entfernen.
+  Future<List<String>> ladeMitgliedUids(String groupId) async {
+    final mitglieder = await _geschuetzt(
+      () => _gruppe(groupId).collection('members').get(),
+      'Die Mitglieder konnten nicht abgerufen werden.',
+    );
+    return <String>[for (final doc in mitglieder.docs) doc.id];
+  }
+
   // Der Dokument-Schluessel ist massgeblich: `heroId` im Datensatz koennte
   // von einem anderen Mitglied beliebig gesetzt sein.
   HeldVisitenkarte _karteAus(

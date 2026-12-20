@@ -55,6 +55,8 @@ void main() {
           expect(find.text('Vitalwerte'), findsOneWidget);
           expect(tester.takeException(), isNull);
           final leiste = find.byKey(const ValueKey('gefecht-leiste-attacke'));
+          final fokus = find.byKey(const ValueKey('gefecht-rundenfokus'));
+          final imFokus = find.descendant(of: fokus, matching: leiste);
           if (breite == 390) {
             // Schmal: Vitalwerte vor den Aktionen, Verteidigung direkt nach
             // dem Angriff und eine feste Schnellleiste.
@@ -72,8 +74,9 @@ void main() {
               lessThan(oben(find.text('Manöver').first)),
             );
             expect(leiste, findsOneWidget);
+            expect(imFokus, findsNothing);
           } else {
-            expect(leiste, findsNothing);
+            expect(imFokus, findsOneWidget);
           }
         },
       );

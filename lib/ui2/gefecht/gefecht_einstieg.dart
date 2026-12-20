@@ -9,6 +9,7 @@ import 'package:dsa_heldenverwaltung/state/hero_providers.dart';
 import 'package:dsa_heldenverwaltung/ui2/shell/karto_bestands_adapter.dart';
 import 'package:dsa_heldenverwaltung/ui2/shell/karto_gefechts_adapter.dart';
 import 'package:dsa_heldenverwaltung/ui2/spielen/karto_spielansicht.dart';
+import 'package:dsa_heldenverwaltung/ui2/theme/karto_feinschliff.dart';
 
 import 'gefecht_ansicht.dart';
 
@@ -44,7 +45,7 @@ class GefechtEinstieg extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final laeuft = ref.watch(gefechtMitInitiativeProvider(heroId)) != null;
-    final text = Text(laeuft ? 'Gefecht läuft' : 'Gefecht beginnen');
+    final text = Text(laeuft ? 'Gefecht fortsetzen' : 'Gefecht beginnen');
     void oeffnen() => aktion(() async {
       if (!await vorBearbeitung() || !context.mounted) return;
       final controller = ref.read(gefechtProvider(heroId).notifier);
@@ -95,16 +96,29 @@ class GefechtEinstieg extends ConsumerWidget {
       if (!context.mounted) return;
       await Navigator.of(context).push(
         MaterialPageRoute<void>(
-          builder: (_) => GefechtAnsicht(heroId: heroId, bestand: bestand),
+          // Die Route liegt über der Shell; ohne eigenen Feinschliff fielen
+          // Dialoge der Gefechtsansicht auf die schlichte Optik zurück.
+          builder: (routeContext) => Theme(
+            data: buildKartoFeinschliff(Theme.of(routeContext)),
+            child: GefechtAnsicht(heroId: heroId, bestand: bestand),
+          ),
         ),
       );
     });
     if (hervorgehoben) {
+      if (laeuft) {
+        return FilledButton.icon(
+          key: knopfKey,
+          onPressed: oeffnen,
+          icon: const Icon(Icons.play_arrow),
+          label: text,
+        );
+      }
       return FilledButton.tonalIcon(
         key: knopfKey,
         style: stil,
         onPressed: oeffnen,
-        icon: Icon(laeuft ? Icons.play_arrow : Icons.shield_outlined),
+        icon: const Icon(Icons.shield_outlined),
         label: text,
       );
     }

@@ -50,6 +50,7 @@ Future<void> fuehreGefechtsaktionAus({
   GefechtsKampfmittelwahl? kampfmittel,
   bool zusatzParade = false,
   GefechtsDialogzweck zweck = GefechtsDialogzweck.aktion,
+  String? regeltext,
 }) async {
   if (k == null) return;
   if (m != null && {'man_klingenwand', 'man_klingensturm'}.contains(m.id)) {
@@ -105,6 +106,7 @@ Future<void> fuehreGefechtsaktionAus({
       kampfmittel: kampfmittel,
       zusatzParade: zusatzParade,
       zweck: zweck,
+      regeltext: regeltext,
     ),
   );
   if (auftrag == null || !context.mounted) return;

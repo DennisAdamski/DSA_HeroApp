@@ -40,7 +40,11 @@ Die Umsetzung und ihre Prüfungen werden je Teilpaket hier nachgeführt.
 - Einstieg und responsive Ansicht implementiert. „Nächste Runde“ sitzt fest in
   der Kampfwerteleiste, die Ansage (`GefechtAnsage`) im Kopf des Angriffs mit
   Zielwahl (`GefechtZielwahl`, setzt `kontext.gegnerId` wie „Als Ziel“), die
-  Haltung (`GefechtHaltungswahl`) in der Vitalwerte-Kachel. Die Rundenleiste
+  Haltung (`GefechtHaltungswahl`) in der Vitalwerte-Kachel. Die Haltung wirkt
+  als benannte Erschwernis `Haltung` (WdS S. 58): kniend AT/PA +1 und
+  Ausweichen +4, liegend AT/PA +3 und kein Ausweichen; Fernkampf-Schüsse
+  bleiben ein Prüfhinweis. Die Gefechtsroute trägt den Kartograph-Feinschliff
+  selbst, damit ihre Dialoge wie die der Shell aussehen. Die Rundenleiste
   behält nur Gegnerzahl, DK, Gegnerkontakt und Manuelle Korrektur und umbricht
   erst bei Platzmangel.
   Manöver sind suchbar und ihre Liste bleibt in der Höhe begrenzt. Auf dem
@@ -584,6 +588,30 @@ wird die Aktion ohne Probe gebucht. Prüfung:
 `test/ui2/spielen/gefecht_dialog_bedienung_test.dart`.
 
 ## Ansicht und Handy (Vervollständigung G3, 5. Oktober 2026)
+
+### Rundenfokus und Rückkehr zum Spieltisch (20. Dezember 2026)
+
+Der Rundenfokus zeigt gewählten Kontakt, Distanz und verfügbare Aktionen
+aus der bestehenden Gefechtssitzung. Auf breiten Fenstern stehen Runde und LeP
+hinter den Kampfwerten im App-Kopf, sonst im Rundenfokus. Fehlt im Nahkampf die Distanzklasse,
+öffnet „Distanzklasse wählen“ die reguläre Auswahl direkt. Offene Handlungen
+und erfolgreiche Angriffe stehen im Rundenfokus, bis ihre Folgen abgewickelt
+sind. Bei einem abgewehrten Angriff kann der Ergebnis-Eintrag bereits vor
+dem Schadenswurf abgeschlossen werden. Nach einem Schadenswurf bleibt die
+Trefferbestätigung am Tisch erhalten.
+
+Im breiten Layout steht die gemeinsame Initiative nach Beitritt neben dem
+Rundenfokus. Schmal klappt sie unter ihm auf. Attacke, Parade und Ausweichen
+laufen am Handy über die feste Schnellleiste. Breit stehen sie als kompakte
+Textknöpfe direkt bei Ziel und Aktionsvorrat. Sobald kein Schritt offen ist,
+folgen in der breiten Kopfansicht Gegnerzahl, Distanzklasse, Kontakt und
+manuelle Korrektur in derselben Fläche. Bei Platzmangel brechen sie um.
+Die kurzen Aktionskarten zeigen den wichtigsten Freigabegrund und führen im
+Dialog zu „Berechnung und Regeltext“. Der Spieltisch bietet bei laufender
+Sitzung „Gefecht fortsetzen“ mit der Runde und gegebenenfalls dem offenen
+Schritt an.
+
+### Ursprünglicher Umfang
 
 Jeder Aktionsknopf (`gefecht_aktionsknopf.dart`) zeigt rechts „Würfeln ·
 Zielwert“, „Angabe fehlt“, „Klären“ oder „Gesperrt“ und darunter den

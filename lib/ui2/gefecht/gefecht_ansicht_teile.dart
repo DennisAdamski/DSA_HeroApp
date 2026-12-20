@@ -31,8 +31,9 @@ extension _GefechtAnsichtTeile on _GefechtAnsichtState {
   Widget _schnellleiste(
     Gefechtszustand s,
     HeroComputedSnapshot snapshot,
-    RulesCatalog? k,
-  ) {
+    RulesCatalog? k, {
+    bool fixiert = true,
+  }) {
     VoidCallback? oeffnen(Gefechtsaktion aktion, String titel) =>
         _busy || k == null
         ? null
@@ -45,6 +46,7 @@ extension _GefechtAnsichtTeile on _GefechtAnsichtState {
     }
 
     return GefechtSchnellleiste(
+      fixiert: fixiert,
       aktionen: [
         GefechtSchnellaktion(
           titel: 'Attacke',
@@ -78,18 +80,20 @@ extension _GefechtAnsichtTeile on _GefechtAnsichtState {
             'Freies Ausweichen',
           ),
         ),
-        GefechtSchnellaktion(
-          titel: 'Probe',
-          symbol: Icons.search,
-          schluessel: 'gefecht-leiste-probe',
-          onPressed: _busy ? null : _probe,
-        ),
-        GefechtSchnellaktion(
-          titel: 'Neue Runde',
-          symbol: Icons.update,
-          schluessel: 'gefecht-leiste-runde',
-          onPressed: _busy ? null : () => _run(() async => _naechsteRunde(s)),
-        ),
+        if (fixiert) ...[
+          GefechtSchnellaktion(
+            titel: 'Probe',
+            symbol: Icons.search,
+            schluessel: 'gefecht-leiste-probe',
+            onPressed: _busy ? null : _probe,
+          ),
+          GefechtSchnellaktion(
+            titel: 'Runde +1',
+            symbol: Icons.update,
+            schluessel: 'gefecht-leiste-runde',
+            onPressed: _busy ? null : () => _run(() async => _naechsteRunde(s)),
+          ),
+        ],
       ],
     );
   }

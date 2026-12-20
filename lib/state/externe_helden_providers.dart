@@ -68,6 +68,34 @@ final gruppenAnsichtProvider = FutureProvider.autoDispose
       return (info: info, istBesitzer: info.ownerUid == service.eigeneUid);
     });
 
+/// Mitgliedschaft eines anderen Kontos; [heldName] fehlt ohne Heldenkarte.
+typedef GruppenZugang = ({String uid, String? heldName});
+
+/// Alle Mitglieder einer Konto-Gruppe außer dem eigenen Konto, nach UID.
+///
+/// Anders als die Heldenkarten enthält die Liste auch Mitglieder, die nie
+/// eine Karte veröffentlicht haben oder deren Karte eine fremde `heroId`
+/// trägt; der Besitzer entfernt sie über die UID.
+final gruppenZugaengeProvider = FutureProvider.autoDispose
+    .family<List<GruppenZugang>, String>((ref, groupId) async {
+      final firebase = ref.watch(firebaseBootstrapProvider);
+      if (!firebase.isFirestoreAvailable) {
+        return const <GruppenZugang>[];
+      }
+      final service = ref.watch(gruppenSyncServiceProvider);
+      final uids = await service.ladeMitgliedUids(groupId);
+      final inhalt = await service.ladeInhalt(groupId);
+      final namen = <String, String>{
+        for (final mitglied in inhalt.mitglieder)
+          mitglied.uid: mitglied.karte.name,
+      };
+      final eigeneUid = service.eigeneUid;
+      return <GruppenZugang>[
+        for (final uid in uids)
+          if (uid != eigeneUid) (uid: uid, heldName: namen[uid]),
+      ];
+    });
+
 /// Gemeinsame Gruppennotizen einer Konto-Gruppe (`shared_info/notizen`).
 final gruppenNotizenProvider = FutureProvider.autoDispose
     .family<String, String>((ref, groupId) {

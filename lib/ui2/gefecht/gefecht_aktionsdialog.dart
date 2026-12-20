@@ -4,6 +4,7 @@ import 'package:dsa_heldenverwaltung/domain/gefecht.dart';
 import 'package:dsa_heldenverwaltung/domain/probe_engine.dart';
 import 'package:dsa_heldenverwaltung/domain/gefecht_auftrag.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/gefecht_auftrag_rules.dart';
+import 'package:dsa_heldenverwaltung/rules/derived/gefecht_aktionskatalog_rules.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/gefecht_grossmeister_rules.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/gefecht_held_rules.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/gefecht_zielwert_herleitung_rules.dart';
@@ -43,6 +44,7 @@ class GefechtAktionsdialog extends StatefulWidget {
     this.kampfmittel,
     this.zusatzParade = false,
     this.zweck = GefechtsDialogzweck.aktion,
+    this.regeltext,
   });
   final Gefechtszustand zustand;
   final HeroComputedSnapshot werte;
@@ -55,6 +57,9 @@ class GefechtAktionsdialog extends StatefulWidget {
   final GefechtsKampfmittelwahl? kampfmittel;
   final bool zusatzParade;
   final GefechtsDialogzweck zweck;
+
+  /// Abweichender Kurztext etwa für Finte oder Wuchtschlag ohne eigenen Auftrag.
+  final String? regeltext;
   @override
   State<GefechtAktionsdialog> createState() => _GefechtAktionsdialogState();
 }
@@ -553,6 +558,13 @@ class _GefechtAktionsdialogState extends State<GefechtAktionsdialog> {
                   if (erschwernis == null)
                     for (final m in p.modifikatoren)
                       '${m.name}: ${mitVorzeichen(m.wert, nullText: '+0')}',
+                  if (widget.manoever == null)
+                    widget.regeltext ??
+                        gefechtsKampfaktionRegel(
+                          widget.aktion,
+                          distanzwechsel: _distanzwechsel,
+                          zusatzParade: _zusatzParade,
+                        ),
                   if (widget.manoever != null) ...[
                     widget.manoever!.erklarung,
                     'Katalog: ${widget.manoever!.erschwernis}',

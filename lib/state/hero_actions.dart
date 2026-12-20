@@ -967,14 +967,35 @@ class HeroActions {
         .toList(growable: false);
     if (treffer.length != 1) {
       throw const GruppenException(
-        'Das Mitglied konnte nicht eindeutig bestimmt werden. Gleiche die '
-        'Gruppe ab und versuche es erneut.',
+        'Das Mitglied konnte nicht eindeutig bestimmt werden. Entferne es '
+        'unter „Zugänge verwalten“.',
       );
     }
-    final code = await syncService.entferneMitglied(
-      gruppenCode,
-      treffer.single.uid,
+    return entferneGruppenMitgliedNachUid(
+      heroId: heroId,
+      gruppenCode: gruppenCode,
+      mitgliedUid: treffer.single.uid,
     );
+  }
+
+  /// Entfernt das Mitglied [mitgliedUid] aus der Gruppe (nur Besitzer) und
+  /// gibt den neuen Beitrittscode zurück.
+  ///
+  /// Erreicht auch Mitglieder ohne oder mit mehrdeutiger Heldenkarte
+  /// ([gruppenZugaengeProvider]). Der Besitzer selbst ist nie ein Ziel.
+  Future<String> entferneGruppenMitgliedNachUid({
+    required String heroId,
+    required String gruppenCode,
+    required String mitgliedUid,
+  }) async {
+    _requireGruppenSyncAvailable();
+    final syncService = _ref.read(gruppenSyncServiceProvider);
+    if (mitgliedUid == syncService.eigeneUid) {
+      throw const GruppenException(
+        'Der Gruppenersteller kann nur die ganze Gruppe löschen.',
+      );
+    }
+    final code = await syncService.entferneMitglied(gruppenCode, mitgliedUid);
     try {
       await _syncGruppe(heroId, gruppenCode);
     } on GruppenException {

@@ -147,6 +147,7 @@ void main() {
         .hinzufuegen('rondra', zeitpunktVorbei: false);
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
+    await _tippe(tester, find.text('Initiative anzeigen'));
     await tester.ensureVisible(find.text('Gemeinsame nächste Runde'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);

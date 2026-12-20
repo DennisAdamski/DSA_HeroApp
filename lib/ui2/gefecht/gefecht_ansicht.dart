@@ -52,6 +52,7 @@ import 'package:dsa_heldenverwaltung/ui2/widgets/karto_heldensiegel.dart';
 import 'package:dsa_heldenverwaltung/ui2/widgets/karto_papier.dart';
 import 'package:dsa_heldenverwaltung/ui2/theme/karto_heldensiegel_profil.dart';
 import 'package:dsa_heldenverwaltung/ui2/theme/karto_tokens.dart';
+import 'package:dsa_heldenverwaltung/ui2/theme/karto_typography.dart';
 import 'package:dsa_heldenverwaltung/ui2/foundation/karto_spacing.dart';
 
 import 'gefecht_aktionsdialog.dart';
@@ -60,6 +61,8 @@ import 'package:dsa_heldenverwaltung/rules/derived/gefecht_filter_rules.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/gefecht_aktionskatalog_rules.dart';
 
 import 'gefecht_rundenleiste.dart';
+import 'gefecht_rundenfokus.dart';
+import 'gefecht_dkwahl.dart';
 import 'gefecht_ansage.dart';
 import 'gefecht_haltung.dart';
 import 'gefecht_zielwahl.dart';
@@ -80,10 +83,12 @@ import 'package:dsa_heldenverwaltung/rules/derived/gefecht_kampfwerte_rules.dart
 
 import 'package:dsa_heldenverwaltung/rules/derived/gefecht_laden_rules.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/gefecht_kampfmittel_rules.dart';
+import 'package:dsa_heldenverwaltung/rules/derived/gefecht_kontext_rules.dart';
 
 import 'gefecht_fehlertext.dart';
 
 part 'gefecht_ansicht_teile.dart';
+part 'gefecht_ansicht_fokus.dart';
 
 /// Ab dieser Fensterbreite passen Kopfzeile und Kampfwerte in eine Zeile.
 const double _kLeisteImKopfAb = 1280;
@@ -142,8 +147,7 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
     final leiste = s != null && snapshot != null
         ? GefechtKampfwerteLeiste(
             werte: gefechtsKampfwerte(s, snapshot, katalog),
-            runde: s.runde,
-            rundenwerte: _rundenwerte(s, snapshot, katalog),
+            rundenstand: leisteImKopf ? _rundenstand(s, snapshot) : null,
             onNaechsteRunde: _busy
                 ? null
                 : () => _run(() async => _naechsteRunde(s)),
@@ -284,16 +288,8 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              GefechtRundenleiste(
-                                onAktion: _run,
-                                zustand: s,
-                                werte: w,
-                                gesperrt: _busy,
-                                onAendern: _controller.setzen,
-                              ),
                               if (_fehler != null) _fehlerhinweis(_fehler!),
                               ..._lagebanner(snapshot),
-                              const SizedBox(height: 12),
                               GefechtPatzer(
                                 heroId: widget.heroId,
                                 bestand: () => _bruecke,
@@ -301,7 +297,14 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
                                 onAktion: _run,
                                 teil: GefechtPatzerTeil.folgen,
                               ),
-                              if (s.handlung != null) _handlung(s, snapshot),
+                              _rundenfokus(
+                                s,
+                                snapshot,
+                                katalog,
+                                w,
+                                leisteImKopf,
+                              ),
+                              const SizedBox(height: Abstand.weit),
                               GefechtKlingenkarte(
                                 heroId: widget.heroId,
                                 bestand: () => _bruecke,
@@ -342,11 +345,7 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
                                     gesperrt: _busy,
                                     onAktion: _run,
                                   ),
-                                  GefechtInitiativkarte(
-                                    heroId: widget.heroId,
-                                    gesperrt: _busy,
-                                    onAktion: _run,
-                                  ),
+                                  if (!s.gemeinsameInitiative) _initiative(),
                                   GefechtBegleiter(
                                     begleiter: snapshot.hero.companions,
                                     zustaende:
@@ -417,21 +416,6 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
     );
   }
 
-  // Verbleibende Aktionen und Marken der Runde für die Kampfwerteleiste.
-  List<(String, String)> _rundenwerte(
-    Gefechtszustand s,
-    HeroComputedSnapshot snapshot,
-    RulesCatalog? katalog,
-  ) {
-    final w = gefechtswerteFuer(snapshot, katalog: katalog);
-    return [
-      ('AT', '${gefechtsAngriffe(s)}'),
-      ('PA', '${gefechtsParaden(s, w)}'),
-      ('Frei', '${gefechtFreieMarken(s, w)}'),
-      ('Zusatz', '${gefechtZusatzMarken(s, w)}'),
-    ];
-  }
-
   // Epische Kampfbox und Tischhinweise; leere Gruppen erscheinen nicht.
   List<Widget> _tischhinweise(
     HeroComputedSnapshot snapshot,
@@ -500,6 +484,10 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
         : pruefeGefechtAuftrag(s, snapshot, katalog, auftrag);
     return GefechtAktionsknopf(
       titel: titel,
+      kompakt:
+          aktion != Gefechtsaktion.orientieren &&
+          !(aktion == Gefechtsaktion.position && s.desorientiert) &&
+          !{'man_klingenwand', 'man_klingensturm'}.contains(m?.id),
       regeltext:
           regeltext ??
           m?.erklarung ??
@@ -523,6 +511,7 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
                 kampfmittel: kampfmittel,
                 zusatzParade: zusatzParade,
                 zweck: zweck,
+                regeltext: regeltext,
               ),
             ),
     );
@@ -612,14 +601,6 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
           gesperrt: _busy || s.handlung != null,
           onAktion: _run,
         ),
-        for (final ergebnis in s.angriffsergebnisse)
-          GefechtAngriffsergebnisAnzeige(
-            ergebnis: ergebnis,
-            heroId: widget.heroId,
-            bestand: _bruecke,
-            gesperrt: _busy || s.handlung != null,
-            onAktion: _run,
-          ),
         TextButton(
           onPressed: _busy ? null : () => _run(() => _schaden(snapshot)),
           child: const Text('Schaden würfeln'),
@@ -773,6 +754,7 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
     GefechtsKampfmittelwahl? kampfmittel,
     bool zusatzParade = false,
     GefechtsDialogzweck zweck = GefechtsDialogzweck.aktion,
+    String? regeltext,
   }) async {
     await fuehreGefechtsaktionAus(
       context: context,
@@ -791,6 +773,7 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
       kampfmittel: kampfmittel,
       zusatzParade: zusatzParade,
       zweck: zweck,
+      regeltext: regeltext,
     );
   }
 

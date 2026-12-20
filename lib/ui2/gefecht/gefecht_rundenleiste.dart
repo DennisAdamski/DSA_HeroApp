@@ -20,101 +20,108 @@ class GefechtRundenleiste extends StatelessWidget {
     required this.onAendern,
     required this.gesperrt,
     required this.onAktion,
+    this.eingebettet = false,
   });
   final Gefechtszustand zustand;
   final Gefechtswerte werte;
   final ValueChanged<Gefechtszustand> onAendern;
   final bool gesperrt;
   final Future<void> Function(Future<void> Function()) onAktion;
+
+  /// Im Rundenfokus teilen sich die Eingaben dessen Fläche und Innenabstand.
+  final bool eingebettet;
+
   @override
   Widget build(BuildContext context) {
     final s = zustand;
+    final eingaben = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            SizedBox(
+              width: 95,
+              // Bindungen der Gegnerliste ersetzen die manuelle Zahl.
+              child: DropdownButtonFormField<int>(
+                isExpanded: true,
+                isDense: true,
+                key: ValueKey('${s.gegner}:${s.gebundeneGegner}'),
+                initialValue: (s.gebundeneGegner ?? s.gegner).clamp(1, 6),
+                decoration: InputDecoration(
+                  labelText: s.gebundeneGegner == null
+                      ? 'Gegner'
+                      : 'Gegner (Liste)',
+                ),
+                items: [
+                  for (final n in [1, 2, 3, 4, 5, 6])
+                    DropdownMenuItem(
+                      value: n,
+                      child: Text(n == 6 ? '6+' : '$n'),
+                    ),
+                ],
+                onChanged: gesperrt || s.gebundeneGegner != null
+                    ? null
+                    : (n) => onAendern(s.copyWith(gegner: n)),
+              ),
+            ),
+            SizedBox(
+              width: 200,
+              child: DropdownButtonFormField<String>(
+                isExpanded: true,
+                isDense: true,
+                key: ValueKey(s.dk),
+                initialValue: s.dk,
+                decoration: const InputDecoration(labelText: 'Distanzklasse'),
+                hint: const Text('?'),
+                items: [
+                  for (final dk in ['H', 'N', 'S', 'P'])
+                    DropdownMenuItem(
+                      value: dk,
+                      child: Text(gefechtsDistanzname(dk)),
+                    ),
+                ],
+                onChanged: gesperrt
+                    ? null
+                    : (dk) => onAendern(s.copyWith(dk: dk)),
+              ),
+            ),
+            TextButton(
+              onPressed: gesperrt
+                  ? null
+                  : () => onAktion(() => _kontakt(context)),
+              child: Text(
+                zustand.kontext.kontakt.isEmpty
+                    ? 'Gegnerkontakt'
+                    : zustand.kontext.kontakt,
+              ),
+            ),
+            TextButton(
+              onPressed: gesperrt
+                  ? null
+                  : () => onAktion(() => _korrigieren(context)),
+              child: const Text('Manuelle Korrektur'),
+            ),
+          ],
+        ),
+        if (s.fixierterIniBonus != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+              'INI-Bonus dieser Runde fixiert: +${s.fixierterIniBonus}',
+            ),
+          ),
+      ],
+    );
+    if (eingebettet) return eingaben;
     return KartoFlaeche(
       innen: const EdgeInsets.symmetric(
         horizontal: Abstand.weit,
         vertical: Abstand.normal,
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Wrap(
-            spacing: 8,
-            runSpacing: 4,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              SizedBox(
-                width: 95,
-                // Bindungen der Gegnerliste ersetzen die manuelle Zahl.
-                child: DropdownButtonFormField<int>(
-                  isExpanded: true,
-                  isDense: true,
-                  key: ValueKey('${s.gegner}:${s.gebundeneGegner}'),
-                  initialValue: (s.gebundeneGegner ?? s.gegner).clamp(1, 6),
-                  decoration: InputDecoration(
-                    labelText: s.gebundeneGegner == null
-                        ? 'Gegner'
-                        : 'Gegner (Liste)',
-                  ),
-                  items: [
-                    for (final n in [1, 2, 3, 4, 5, 6])
-                      DropdownMenuItem(
-                        value: n,
-                        child: Text(n == 6 ? '6+' : '$n'),
-                      ),
-                  ],
-                  onChanged: gesperrt || s.gebundeneGegner != null
-                      ? null
-                      : (n) => onAendern(s.copyWith(gegner: n)),
-                ),
-              ),
-              SizedBox(
-                width: 150,
-                child: DropdownButtonFormField<String>(
-                  isExpanded: true,
-                  isDense: true,
-                  key: ValueKey(s.dk),
-                  initialValue: s.dk,
-                  decoration: const InputDecoration(labelText: 'Distanzklasse'),
-                  hint: const Text('?'),
-                  items: [
-                    for (final dk in ['H', 'N', 'S', 'P'])
-                      DropdownMenuItem(
-                        value: dk,
-                        child: Text(gefechtsDistanzname(dk)),
-                      ),
-                  ],
-                  onChanged: gesperrt
-                      ? null
-                      : (dk) => onAendern(s.copyWith(dk: dk)),
-                ),
-              ),
-              TextButton(
-                onPressed: gesperrt
-                    ? null
-                    : () => onAktion(() => _kontakt(context)),
-                child: Text(
-                  zustand.kontext.kontakt.isEmpty
-                      ? 'Gegnerkontakt'
-                      : zustand.kontext.kontakt,
-                ),
-              ),
-              TextButton(
-                onPressed: gesperrt
-                    ? null
-                    : () => onAktion(() => _korrigieren(context)),
-                child: const Text('Manuelle Korrektur'),
-              ),
-            ],
-          ),
-          if (s.fixierterIniBonus != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Text(
-                'INI-Bonus dieser Runde fixiert: +${s.fixierterIniBonus}',
-              ),
-            ),
-        ],
-      ),
+      child: eingaben,
     );
   }
 

@@ -35,7 +35,10 @@ harten Regeln und den Themenindex.
   abgeschlossene Entscheidungen oder ein Sync-Fehler lösen eine Warnung mit
   „Trotzdem abmelden“ aus. Die lokale Bereinigung läuft im `AppStartupGate`
   beim Wechsel der Konto-UID (`KontoProfilBereinigung`, nach dem Schließen aller
-  Boxen) und deckt damit jeden Abmeldeweg ab. Sie löscht nie über
+  Boxen), aber nur nach der bestätigten Abmeldung (`BestaetigteAbmeldung`):
+  Meldet Firebase das Konto selbst ab (Token widerrufen, Konto gesperrt),
+  bleibt das Kontoprofil samt nicht übertragener Änderungen liegen und dient
+  der nächsten Anmeldung desselben Kontos. Sie löscht nie über
   `SyncingHeroRepository` (das schriebe Tombstones in die Cloud). Desktop/Mobil:
   Die Boxen des Kontoprofils (`KontoProfilBereinigung.kontoBoxen`) werden
   entfernt, Avatar-Dateien der Konto-Helden ebenfalls, außer ihre ID existiert
@@ -226,7 +229,11 @@ harten Regeln und den Themenindex.
   nichts (eine Karte kann fremde Held-IDs behaupten), der Besitzer ist nie
   Ziel. Dann `entferneMitglied` (Karte, Mitgliedseintrag, neuer Code) und ein
   Abgleich der Gruppe; ein Abgleichfehler kippt das Ergebnis nicht. Die Regeln
-  bleiben die Grenze (Besitzer löscht fremde Einträge). Offen: Live-Listener
+  bleiben die Grenze (Besitzer löscht fremde Einträge). Mitglieder ohne oder
+  mit mehrdeutiger Karte (Beitritt ohne Karte liest trotzdem alles mit) zeigt
+  der Besitzer-Bereich „Zugänge verwalten“ (`gruppenZugaengeProvider` aus
+  `members`, `ladeMitgliedUids`); dort entfernt `entferneGruppenMitgliedNachUid`
+  direkt per UID. Offen: Live-Listener
   statt manuellem „Synchronisieren“, Gruppen unter Windows (REST-Transport ohne
   Firestore-SDK).
 - Unlesbare Online-Dokumente werden einzeln übersprungen (`dekodiereEinzeln`

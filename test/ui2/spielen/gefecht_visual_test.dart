@@ -8,9 +8,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dsa_heldenverwaltung/domain/hero_state.dart';
 import 'package:dsa_heldenverwaltung/domain/combat_config.dart';
+import 'package:dsa_heldenverwaltung/domain/gefecht_gegner.dart';
 import 'package:dsa_heldenverwaltung/domain/hero_talent_entry.dart';
 import 'package:dsa_heldenverwaltung/catalog/rules_catalog.dart';
 import 'package:dsa_heldenverwaltung/state/catalog_providers.dart';
+import 'package:dsa_heldenverwaltung/state/gefecht_begegnung_provider.dart';
+import 'package:dsa_heldenverwaltung/state/gefecht_initiative_provider.dart';
 import 'package:dsa_heldenverwaltung/state/gefecht_provider.dart';
 import 'package:dsa_heldenverwaltung/state/hero_computed_snapshot.dart';
 import 'package:dsa_heldenverwaltung/state/hero_providers.dart';
@@ -33,7 +36,7 @@ void main() {
       testWidgets('Gefecht mit INI 40+ und Popups: $breite $helligkeit', (
         tester,
       ) async {
-        tester.view.physicalSize = Size(breite, 1200);
+        tester.view.physicalSize = Size(breite, breite == 390 ? 844 : 1000);
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.resetPhysicalSize);
         addTearDown(tester.view.resetDevicePixelRatio);
@@ -89,7 +92,7 @@ void main() {
             ),
           ),
           state: const HeroState(
-            currentLep: 30,
+            currentLep: 20,
             currentAsp: 0,
             currentKap: 0,
             currentAu: 30,
@@ -113,13 +116,14 @@ void main() {
             child: UncontrolledProviderScope(
               container: container,
               child: MaterialApp(
+                debugShowCheckedModeBanner: false,
                 theme: buildKartoTheme(
                   brightness: helligkeit,
                   centerAppBarTitle: false,
                 ),
                 home: GefechtAnsicht(
                   heroId: 'rondra',
-                  bestand: GefechtsTestBestand(),
+                  bestand: GefechtsTestBestand()..w20Wert = 5,
                 ),
               ),
             ),
@@ -132,6 +136,113 @@ void main() {
           boundary,
           '${breite.toInt()}-${helligkeit.name}',
         );
+        final distanzwahl = find.byKey(const ValueKey('gefecht-fokus-distanz'));
+        expect(distanzwahl.hitTestable(), findsOneWidget);
+        await tester.tap(distanzwahl);
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('gefecht-dk-N')));
+        await tester.pumpAndSettle();
+        expect(container.read(gefechtProvider('rondra'))!.dk, 'N');
+        expect(distanzwahl, findsNothing);
+        container
+            .read(gefechtBegegnungProvider.notifier)
+            .speichern(
+              const Gefechtsgegner(
+                id: 'wache',
+                name: 'Stadtgardist',
+                ini: 14,
+                rs: 3,
+                lep: 22,
+              ),
+            );
+        await tester.pumpAndSettle();
+        final ziel = find.byKey(const ValueKey('gefecht-ziel-null-1'));
+        await tester.ensureVisible(ziel);
+        await tester.tap(ziel);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Stadtgardist').last);
+        await tester.pumpAndSettle();
+        final fokus = find.byKey(const ValueKey('gefecht-rundenfokus'));
+        await tester.ensureVisible(fokus);
+        await tester.pumpAndSettle();
+        final attacke = find.byKey(const ValueKey('gefecht-leiste-attacke'));
+        expect(attacke.hitTestable(), findsOneWidget);
+        if (breite >= 1200) {
+          final parade = find.byKey(const ValueKey('gefecht-leiste-parade'));
+          final ausweichen = find.byKey(
+            const ValueKey('gefecht-leiste-ausweichen'),
+          );
+          final attackeRect = tester.getRect(attacke);
+          final paradeRect = tester.getRect(parade);
+          final ausweichenRect = tester.getRect(ausweichen);
+          expect(paradeRect.center.dy, closeTo(attackeRect.center.dy, 1));
+          expect(ausweichenRect.center.dy, closeTo(attackeRect.center.dy, 1));
+          expect(paradeRect.left, closeTo(attackeRect.right, 1));
+          expect(ausweichenRect.left, closeTo(paradeRect.right, 1));
+          if (breite == 1440) {
+            final kampfwerte = find.byKey(const ValueKey('gefecht-kampfwerte'));
+            final runde = find.descendant(
+              of: kampfwerte,
+              matching: find.text('Runde 1'),
+            );
+            final be = find.byKey(const ValueKey('gefecht-kampfwert-be'));
+            expect(
+              tester.getRect(runde).left,
+              greaterThan(tester.getRect(be).right),
+            );
+            final gegnerzahl = find.descendant(
+              of: find.byKey(const ValueKey('gefecht-begegnung')),
+              matching: find.byType(DropdownButtonFormField<int>),
+            );
+            final gegnerRect = tester.getRect(gegnerzahl);
+            expect(gegnerRect.left, greaterThan(ausweichenRect.right));
+            expect(gegnerRect.center.dy, closeTo(ausweichenRect.center.dy, 2));
+          }
+        }
+        await captureGefechtsTestbild(
+          tester,
+          boundary,
+          '${breite.toInt()}-${helligkeit.name}-bereit',
+        );
+        await tester.tap(attacke);
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('gefecht-auftrag-starten')));
+        await tester.pumpAndSettle();
+        final abgewehrt = find.text('Abgewehrt · kein Schaden');
+        expect(abgewehrt.hitTestable(), findsOneWidget);
+        await captureGefechtsTestbild(
+          tester,
+          boundary,
+          '${breite.toInt()}-${helligkeit.name}-abwehr',
+        );
+        await tester.tap(abgewehrt);
+        await tester.pumpAndSettle();
+        expect(
+          container.read(gefechtProvider('rondra'))!.angriffsergebnisse,
+          isEmpty,
+        );
+        expect(
+          container.read(gefechtProvider('rondra'))!.angriffeVerbraucht,
+          1,
+        );
+        final initiative = container.read(gefechtInitiativeProvider.notifier);
+        initiative.hinzufuegen('rondra', zeitpunktVorbei: true);
+        await tester.pumpAndSettle();
+        if (breite < 1100) {
+          await tester.tap(find.text('Initiative anzeigen'));
+          await tester.pumpAndSettle();
+        }
+        expect(
+          find.text('Gemeinsame Initiative · Runde 1').hitTestable(),
+          findsOneWidget,
+        );
+        await captureGefechtsTestbild(
+          tester,
+          boundary,
+          '${breite.toInt()}-${helligkeit.name}-initiative',
+        );
+        initiative.entfernen('rondra');
+        await tester.pumpAndSettle();
         await tester.ensureVisible(find.text('Wechseln'));
         await tester.tap(find.text('Wechseln'));
         await tester.pumpAndSettle();

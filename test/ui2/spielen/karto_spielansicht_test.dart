@@ -250,7 +250,8 @@ void main() {
       held: weltlich(),
       zustaende: {'praiodan': const HeroState.empty().copyWith(currentLep: -3)},
     );
-    expect(find.textContaining('-3 /'), findsOneWidget);
+    expect(find.textContaining('LeP -3 /'), findsOneWidget);
+    expect(find.textContaining('-3 /'), findsNWidgets(2));
   });
 
   testWidgets('Ressourcenänderung im Repository schlägt in der Anzeige durch', (
@@ -264,7 +265,8 @@ void main() {
       (vorher ?? const HeroState.empty()).copyWith(currentLep: 7),
     );
     await tester.pumpAndSettle();
-    expect(find.textContaining('7 /'), findsOneWidget);
+    expect(find.textContaining('LeP 7 /'), findsOneWidget);
+    expect(find.textContaining('7 /'), findsNWidgets(2));
   });
 
   group('laufendes Abenteuer im Abenteuerabschnitt', () {
