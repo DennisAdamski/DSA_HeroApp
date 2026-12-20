@@ -167,6 +167,24 @@ void main() {
         await tester.pumpAndSettle();
         final attacke = find.byKey(const ValueKey('gefecht-leiste-attacke'));
         expect(attacke.hitTestable(), findsOneWidget);
+        if (breite >= 1200) {
+          final parade = find.byKey(const ValueKey('gefecht-leiste-parade'));
+          final ausweichen = find.byKey(
+            const ValueKey('gefecht-leiste-ausweichen'),
+          );
+          final attackeRect = tester.getRect(attacke);
+          final paradeRect = tester.getRect(parade);
+          final ausweichenRect = tester.getRect(ausweichen);
+          expect(paradeRect.center.dy, closeTo(attackeRect.center.dy, 1));
+          expect(ausweichenRect.center.dy, closeTo(attackeRect.center.dy, 1));
+          expect(paradeRect.left, closeTo(attackeRect.right, 1));
+          expect(ausweichenRect.left, closeTo(paradeRect.right, 1));
+        }
+        await captureGefechtsTestbild(
+          tester,
+          boundary,
+          '${breite.toInt()}-${helligkeit.name}-bereit',
+        );
         await tester.tap(attacke);
         await tester.pumpAndSettle();
         await tester.tap(find.byKey(const ValueKey('gefecht-auftrag-starten')));

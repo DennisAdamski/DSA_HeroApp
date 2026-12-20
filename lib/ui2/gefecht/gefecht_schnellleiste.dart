@@ -28,11 +28,10 @@ class GefechtSchnellaktion {
 
 /// Schnellaktionen im Rundenfokus oder am unteren Rand der schmalen Ansicht.
 ///
-/// Die häufigsten Handlungen bleiben unabhängig von der Scrollposition mit
-/// einem Tipp erreichbar. Gesperrte Einträge sind deaktiviert; ihre Gründe
-/// nennt der gleichnamige Knopf im jeweiligen Abschnitt.
+/// Am Handy bleibt die Leiste beim Scrollen sichtbar. Breit nehmen die
+/// Textknöpfe im Rundenstand nur so viel Platz ein, wie ihre Labels brauchen.
 class GefechtSchnellleiste extends StatelessWidget {
-  /// Zeigt die [aktionen] gleich breit nebeneinander.
+  /// Zeigt [aktionen] als feste Leiste oder kompakte Gruppe im Rundenstand.
   const GefechtSchnellleiste({
     super.key,
     required this.aktionen,
@@ -52,41 +51,58 @@ class GefechtSchnellleiste extends StatelessWidget {
     _ => null,
   };
 
+  // Beide Anordnungen verwenden dieselben Freigaben und Rechenwege.
+  Widget _knopf(GefechtSchnellaktion aktion, Widget inhalt) => TextButton(
+    key: aktion.schluessel == null
+        ? null
+        : ValueKey<String>(aktion.schluessel!),
+    onPressed: aktion.pruefung?.status == Gefechtsfreigabe.gesperrt
+        ? null
+        : aktion.onPressed,
+    onLongPress: aktion.onLangDruck,
+    style: TextButton.styleFrom(
+      padding: fixiert
+          ? const EdgeInsets.symmetric(vertical: 6)
+          : const EdgeInsets.symmetric(horizontal: 8),
+    ),
+    child: inhalt,
+  );
+
   @override
   Widget build(BuildContext context) {
     final texte = Theme.of(context).textTheme;
-    final leiste = Material(
-      elevation: fixiert ? 3 : 0,
-      color: fixiert ? context.karto.feld : Colors.transparent,
+    if (!fixiert) {
+      return Wrap(
+        children: [
+          for (final aktion in aktionen)
+            if (aktion.pruefung case final pruefung?
+                when pruefung.status == Gefechtsfreigabe.pruefen)
+              Tooltip(
+                message: gefechtsKnopfstatus(pruefung),
+                child: _knopf(aktion, Text(aktion.titel)),
+              )
+            else
+              _knopf(
+                aktion,
+                Text([aktion.titel, ?_unterzeile(aktion.pruefung)].join(' ')),
+              ),
+        ],
+      );
+    }
+    return Material(
+      elevation: 3,
+      color: context.karto.feld,
       child: SafeArea(
         top: false,
-        bottom: fixiert,
-        left: fixiert,
-        right: fixiert,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
           child: Row(
             children: [
-              for (final (index, a) in aktionen.indexed)
+              for (final a in aktionen)
                 Expanded(
-                  child: TextButton(
-                    key: a.schluessel == null
-                        ? null
-                        : ValueKey<String>(a.schluessel!),
-                    onPressed: a.pruefung?.status == Gefechtsfreigabe.gesperrt
-                        ? null
-                        : a.onPressed,
-                    onLongPress: a.onLangDruck,
-                    style: TextButton.styleFrom(
-                      backgroundColor:
-                          !fixiert &&
-                              index == 0 &&
-                              a.pruefung?.status == Gefechtsfreigabe.bereit
-                          ? context.karto.meer.withValues(alpha: 0.12)
-                          : null,
-                      padding: const EdgeInsets.symmetric(vertical: 6),
-                    ),
-                    child: Column(
+                  child: _knopf(
+                    a,
+                    Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(a.symbol),
@@ -110,14 +126,6 @@ class GefechtSchnellleiste extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
-    if (fixiert) return leiste;
-    return Align(
-      alignment: AlignmentDirectional.centerStart,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 520),
-        child: leiste,
       ),
     );
   }

@@ -43,50 +43,55 @@ class GefechtRundenfokus extends StatelessWidget {
   Widget build(BuildContext context) {
     final karto = context.karto;
     final texte = Theme.of(context).textTheme;
-    final stand = Column(
+    final kopf = Wrap(
+      spacing: Abstand.normal,
+      runSpacing: Abstand.eng,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Icon(Icons.timelapse_outlined, color: karto.messing, size: 22),
+        Semantics(
+          header: true,
+          child: Text('Runde $runde', style: texte.titel),
+        ),
+        Text(vitalstand, style: texte.labelMedium),
+      ],
+    );
+    final lage = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Wrap(
-          spacing: Abstand.normal,
-          runSpacing: Abstand.eng,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            Icon(Icons.timelapse_outlined, color: karto.messing, size: 22),
-            Semantics(
-              header: true,
-              child: Text('Runde $runde', style: texte.titel),
-            ),
-            Text(vitalstand, style: texte.labelMedium),
-          ],
-        ),
-        const SizedBox(height: Abstand.normal),
         Text(kontext, style: texte.bodyMedium),
         Text(aktionen, style: texte.labelMedium),
       ],
     );
+    final stand = schnellaktionen == null
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              kopf,
+              const SizedBox(height: Abstand.normal),
+              lage,
+            ],
+          )
+        : Wrap(
+            spacing: Abstand.weit,
+            runSpacing: Abstand.eng,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [kopf, lage, schnellaktionen!],
+          );
     return KartoFlaeche(
       key: const ValueKey('gefecht-rundenfokus'),
       toenung: karto.messing.withValues(alpha: 0.08),
       innen: const EdgeInsets.all(Abstand.weit),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final bedienung = Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              ?schritt,
-              if (schritt != null && schnellaktionen != null)
-                const Divider(height: Abstand.block),
-              ?schnellaktionen,
-            ],
-          );
-          if (constraints.maxWidth >= Breite.gross &&
-              (schritt != null || schnellaktionen != null)) {
+          if (schritt == null) return stand;
+          if (constraints.maxWidth >= Breite.gross) {
             return Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(child: stand),
                 const SizedBox(width: Abstand.bahn),
-                Expanded(flex: 2, child: bedienung),
+                Expanded(child: schritt!),
               ],
             );
           }
@@ -94,9 +99,8 @@ class GefechtRundenfokus extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               stand,
-              if (schritt != null || schnellaktionen != null)
-                const SizedBox(height: Abstand.normal),
-              bedienung,
+              const SizedBox(height: Abstand.normal),
+              schritt!,
             ],
           );
         },

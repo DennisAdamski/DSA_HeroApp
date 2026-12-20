@@ -601,7 +601,9 @@ Trefferbestätigung am Tisch erhalten.
 
 Im breiten Layout steht die gemeinsame Initiative nach Beitritt neben dem
 Rundenfokus. Schmal klappt sie unter ihm auf. Attacke, Parade und Ausweichen
-laufen am Handy über die feste Schnellleiste, breit stehen sie im Fokus.
+laufen am Handy über die feste Schnellleiste. Breit stehen sie als kompakte
+Textknöpfe direkt bei Runde, Ziel und Aktionsvorrat. Ein Zeilenumbruch hält
+die Knöpfe auch bei größerer Schrift erreichbar.
 Die kurzen Aktionskarten zeigen den wichtigsten Freigabegrund und führen im
 Dialog zu „Berechnung und Regeltext“. Der Spieltisch bietet bei laufender
 Sitzung „Gefecht fortsetzen“ mit der Runde und gegebenenfalls dem offenen
