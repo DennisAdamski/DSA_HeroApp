@@ -591,8 +591,9 @@ wird die Aktion ohne Probe gebucht. Prüfung:
 
 ### Rundenfokus und Rückkehr zum Spieltisch (20. Dezember 2026)
 
-Der Rundenfokus zeigt LeP, gewählten Kontakt, Distanz und verfügbare Aktionen
-aus der bestehenden Gefechtssitzung. Fehlt im Nahkampf die Distanzklasse,
+Der Rundenfokus zeigt gewählten Kontakt, Distanz und verfügbare Aktionen
+aus der bestehenden Gefechtssitzung. Auf breiten Fenstern stehen Runde und LeP
+hinter den Kampfwerten im App-Kopf, sonst im Rundenfokus. Fehlt im Nahkampf die Distanzklasse,
 öffnet „Distanzklasse wählen“ die reguläre Auswahl direkt. Offene Handlungen
 und erfolgreiche Angriffe stehen im Rundenfokus, bis ihre Folgen abgewickelt
 sind. Bei einem abgewehrten Angriff kann der Ergebnis-Eintrag bereits vor
@@ -602,8 +603,9 @@ Trefferbestätigung am Tisch erhalten.
 Im breiten Layout steht die gemeinsame Initiative nach Beitritt neben dem
 Rundenfokus. Schmal klappt sie unter ihm auf. Attacke, Parade und Ausweichen
 laufen am Handy über die feste Schnellleiste. Breit stehen sie als kompakte
-Textknöpfe direkt bei Runde, Ziel und Aktionsvorrat. Ein Zeilenumbruch hält
-die Knöpfe auch bei größerer Schrift erreichbar.
+Textknöpfe direkt bei Ziel und Aktionsvorrat. Sobald kein Schritt offen ist,
+folgen in der breiten Kopfansicht Gegnerzahl, Distanzklasse, Kontakt und
+manuelle Korrektur in derselben Fläche. Bei Platzmangel brechen sie um.
 Die kurzen Aktionskarten zeigen den wichtigsten Freigabegrund und führen im
 Dialog zu „Berechnung und Regeltext“. Der Spieltisch bietet bei laufender
 Sitzung „Gefecht fortsetzen“ mit der Runde und gegebenenfalls dem offenen

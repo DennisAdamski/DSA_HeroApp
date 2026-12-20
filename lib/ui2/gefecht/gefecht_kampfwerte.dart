@@ -8,7 +8,7 @@ import 'package:dsa_heldenverwaltung/ui2/foundation/karto_breakpoints.dart';
 
 /// Schmale, fixierte Leiste der Kampfwerte (INI, AT, PA, Ausweichen …).
 ///
-/// Sie sitzt unter der Kopfzeile der Gefechtsansicht und scrollt nicht mit.
+/// Sie ist im Kopf der Gefechtsansicht verankert.
 /// Jeder Eintrag zeigt Kürzel und Grundwert, bei veränderter Probe dahinter
 /// den Zielwert. Antippen öffnet den Rechenweg. Das Widget rechnet nichts:
 /// alle Werte kommen fertig aus `gefechtsKampfwerte`.
@@ -18,11 +18,15 @@ class GefechtKampfwerteLeiste extends StatelessWidget
   const GefechtKampfwerteLeiste({
     super.key,
     required this.werte,
+    this.rundenstand,
     this.onNaechsteRunde,
   });
 
   /// Kampfwerte im aktuellen Gefechtsstand.
   final List<GefechtsKampfwert> werte;
+
+  /// Breite Fenster zeigen Runde und Lebenspunkte hinter den Kampfwerten.
+  final Widget? rundenstand;
 
   /// Rundenwechsel; `null` (etwa während einer Aktion) sperrt den Knopf.
   final VoidCallback? onNaechsteRunde;
@@ -51,6 +55,14 @@ class GefechtKampfwerteLeiste extends StatelessWidget
                     _Eintrag(
                       wert: w,
                       onTap: () => zeigeGefechtKampfwert(context, w),
+                    ),
+                  if (rundenstand != null)
+                    Padding(
+                      padding: const EdgeInsets.only(left: 12, right: 8),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: rundenstand!,
+                      ),
                     ),
                 ],
               ),

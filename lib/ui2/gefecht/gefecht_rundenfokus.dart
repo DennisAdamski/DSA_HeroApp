@@ -4,7 +4,6 @@ import 'package:dsa_heldenverwaltung/domain/gefecht.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/gefecht_angriff_rules.dart';
 import 'package:dsa_heldenverwaltung/ui2/foundation/karto_spacing.dart';
 import 'package:dsa_heldenverwaltung/ui2/theme/karto_tokens.dart';
-import 'package:dsa_heldenverwaltung/ui2/theme/karto_typography.dart';
 import 'package:dsa_heldenverwaltung/ui2/widgets/karto_flaeche.dart';
 
 /// Beschriftet den tatsächlich ausstehenden Schritt einer laufenden Sitzung.
@@ -24,18 +23,18 @@ class GefechtRundenfokus extends StatelessWidget {
   /// Nimmt fertige Werte und dieselben Aktionen wie die Gefechtsabschnitte auf.
   const GefechtRundenfokus({
     super.key,
-    required this.runde,
     required this.kontext,
-    required this.vitalstand,
     required this.aktionen,
+    this.rundenstand,
+    this.begegnung,
     this.schritt,
     this.schnellaktionen,
   });
 
-  final int runde;
   final String kontext;
-  final String vitalstand;
   final String aktionen;
+  final Widget? rundenstand;
+  final Widget? begegnung;
   final Widget? schritt;
   final Widget? schnellaktionen;
 
@@ -43,19 +42,6 @@ class GefechtRundenfokus extends StatelessWidget {
   Widget build(BuildContext context) {
     final karto = context.karto;
     final texte = Theme.of(context).textTheme;
-    final kopf = Wrap(
-      spacing: Abstand.normal,
-      runSpacing: Abstand.eng,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        Icon(Icons.timelapse_outlined, color: karto.messing, size: 22),
-        Semantics(
-          header: true,
-          child: Text('Runde $runde', style: texte.titel),
-        ),
-        Text(vitalstand, style: texte.labelMedium),
-      ],
-    );
     final lage = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -67,8 +53,10 @@ class GefechtRundenfokus extends StatelessWidget {
         ? Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              kopf,
-              const SizedBox(height: Abstand.normal),
+              if (rundenstand != null) ...[
+                rundenstand!,
+                const SizedBox(height: Abstand.normal),
+              ],
               lage,
             ],
           )
@@ -76,7 +64,7 @@ class GefechtRundenfokus extends StatelessWidget {
             spacing: Abstand.weit,
             runSpacing: Abstand.eng,
             crossAxisAlignment: WrapCrossAlignment.center,
-            children: [kopf, lage, schnellaktionen!],
+            children: [?rundenstand, lage, schnellaktionen!, ?begegnung],
           );
     return KartoFlaeche(
       key: const ValueKey('gefecht-rundenfokus'),

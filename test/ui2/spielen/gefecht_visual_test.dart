@@ -179,6 +179,25 @@ void main() {
           expect(ausweichenRect.center.dy, closeTo(attackeRect.center.dy, 1));
           expect(paradeRect.left, closeTo(attackeRect.right, 1));
           expect(ausweichenRect.left, closeTo(paradeRect.right, 1));
+          if (breite == 1440) {
+            final kampfwerte = find.byKey(const ValueKey('gefecht-kampfwerte'));
+            final runde = find.descendant(
+              of: kampfwerte,
+              matching: find.text('Runde 1'),
+            );
+            final be = find.byKey(const ValueKey('gefecht-kampfwert-be'));
+            expect(
+              tester.getRect(runde).left,
+              greaterThan(tester.getRect(be).right),
+            );
+            final gegnerzahl = find.descendant(
+              of: find.byKey(const ValueKey('gefecht-begegnung')),
+              matching: find.byType(DropdownButtonFormField<int>),
+            );
+            final gegnerRect = tester.getRect(gegnerzahl);
+            expect(gegnerRect.left, greaterThan(ausweichenRect.right));
+            expect(gegnerRect.center.dy, closeTo(ausweichenRect.center.dy, 2));
+          }
         }
         await captureGefechtsTestbild(
           tester,

@@ -52,6 +52,7 @@ import 'package:dsa_heldenverwaltung/ui2/widgets/karto_heldensiegel.dart';
 import 'package:dsa_heldenverwaltung/ui2/widgets/karto_papier.dart';
 import 'package:dsa_heldenverwaltung/ui2/theme/karto_heldensiegel_profil.dart';
 import 'package:dsa_heldenverwaltung/ui2/theme/karto_tokens.dart';
+import 'package:dsa_heldenverwaltung/ui2/theme/karto_typography.dart';
 import 'package:dsa_heldenverwaltung/ui2/foundation/karto_spacing.dart';
 
 import 'gefecht_aktionsdialog.dart';
@@ -146,6 +147,7 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
     final leiste = s != null && snapshot != null
         ? GefechtKampfwerteLeiste(
             werte: gefechtsKampfwerte(s, snapshot, katalog),
+            rundenstand: leisteImKopf ? _rundenstand(s, snapshot) : null,
             onNaechsteRunde: _busy
                 ? null
                 : () => _run(() async => _naechsteRunde(s)),
@@ -295,7 +297,13 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
                                 onAktion: _run,
                                 teil: GefechtPatzerTeil.folgen,
                               ),
-                              _rundenfokus(s, snapshot, katalog, w),
+                              _rundenfokus(
+                                s,
+                                snapshot,
+                                katalog,
+                                w,
+                                leisteImKopf,
+                              ),
                               const SizedBox(height: Abstand.weit),
                               GefechtKlingenkarte(
                                 heroId: widget.heroId,

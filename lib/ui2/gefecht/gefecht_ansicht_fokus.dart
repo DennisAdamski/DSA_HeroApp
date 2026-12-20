@@ -1,12 +1,34 @@
 part of 'gefecht_ansicht.dart';
 
 extension _GefechtAnsichtFokus on _GefechtAnsichtState {
+  // Dieselbe Anzeige sitzt je nach Breite im App-Kopf oder bei der Begegnung.
+  Widget _rundenstand(Gefechtszustand s, HeroComputedSnapshot snapshot) {
+    final texte = Theme.of(context).textTheme;
+    return Wrap(
+      spacing: Abstand.normal,
+      runSpacing: Abstand.eng,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Icon(Icons.timelapse_outlined, color: context.karto.messing, size: 22),
+        Semantics(
+          header: true,
+          child: Text('Runde ${s.runde}', style: texte.titel),
+        ),
+        Text(
+          'LeP ${snapshot.state.currentLep} / ${snapshot.derivedStats.maxLep}',
+          style: texte.labelMedium,
+        ),
+      ],
+    );
+  }
+
   // Im Rundenfokus stehen nur Angaben und Handlungen der aktuellen Lage.
   Widget _rundenfokus(
     Gefechtszustand s,
     HeroComputedSnapshot snapshot,
     RulesCatalog? katalog,
     Gefechtswerte werte,
+    bool leisteImKopf,
   ) {
     final distanz = s.dk;
     final gegner = s.kontext.kontakt;
@@ -19,25 +41,28 @@ extension _GefechtAnsichtFokus on _GefechtAnsichtState {
     ];
     final zusatz = gefechtZusatzMarken(s, werte);
     final schmal = kartoBreiteVon(context) == KartoBreite.schmal;
+    final schritt = _offeneHandlung(s, snapshot, werte);
+    final lageImFokus = leisteImKopf && schritt == null;
     final lage = GefechtRundenleiste(
+      key: const ValueKey('gefecht-begegnung'),
       onAktion: _run,
       zustand: s,
       werte: werte,
       gesperrt: _busy,
       onAendern: _controller.setzen,
+      eingebettet: lageImFokus,
     );
     return LayoutBuilder(
       builder: (context, constraints) {
         final fokus = GefechtRundenfokus(
-          runde: s.runde,
+          rundenstand: leisteImKopf ? null : _rundenstand(s, snapshot),
           kontext: kontext.join(' · '),
-          vitalstand:
-              'LeP ${snapshot.state.currentLep} / ${snapshot.derivedStats.maxLep}',
           aktionen:
               'Attacke ${gefechtsAngriffe(s)} · Parade ${gefechtsParaden(s, werte)} '
               '· Frei ${gefechtFreieMarken(s, werte)}'
               '${zusatz > 0 ? ' · Zusatz $zusatz' : ''}',
-          schritt: _offeneHandlung(s, snapshot, werte),
+          schritt: schritt,
+          begegnung: lageImFokus ? lage : null,
           schnellaktionen: schmal
               ? null
               : _schnellleiste(s, snapshot, katalog, fixiert: false),
@@ -46,8 +71,7 @@ extension _GefechtAnsichtFokus on _GefechtAnsichtState {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             fokus,
-            const SizedBox(height: Abstand.weit),
-            lage,
+            if (!lageImFokus) ...[const SizedBox(height: Abstand.weit), lage],
           ],
         );
         if (!s.gemeinsameInitiative) return spalte;
@@ -74,8 +98,7 @@ extension _GefechtAnsichtFokus on _GefechtAnsichtState {
                 children: [_initiative()],
               ),
             ),
-            const SizedBox(height: Abstand.weit),
-            lage,
+            if (!lageImFokus) ...[const SizedBox(height: Abstand.weit), lage],
           ],
         );
       },
