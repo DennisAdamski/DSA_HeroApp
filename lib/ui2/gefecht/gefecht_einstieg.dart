@@ -45,7 +45,7 @@ class GefechtEinstieg extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final laeuft = ref.watch(gefechtMitInitiativeProvider(heroId)) != null;
-    final text = Text(laeuft ? 'Gefecht läuft' : 'Gefecht beginnen');
+    final text = Text(laeuft ? 'Gefecht fortsetzen' : 'Gefecht beginnen');
     void oeffnen() => aktion(() async {
       if (!await vorBearbeitung() || !context.mounted) return;
       final controller = ref.read(gefechtProvider(heroId).notifier);
@@ -106,11 +106,19 @@ class GefechtEinstieg extends ConsumerWidget {
       );
     });
     if (hervorgehoben) {
+      if (laeuft) {
+        return FilledButton.icon(
+          key: knopfKey,
+          onPressed: oeffnen,
+          icon: const Icon(Icons.play_arrow),
+          label: text,
+        );
+      }
       return FilledButton.tonalIcon(
         key: knopfKey,
         style: stil,
         onPressed: oeffnen,
-        icon: Icon(laeuft ? Icons.play_arrow : Icons.shield_outlined),
+        icon: const Icon(Icons.shield_outlined),
         label: text,
       );
     }

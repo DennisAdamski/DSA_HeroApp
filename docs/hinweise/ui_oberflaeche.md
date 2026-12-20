@@ -81,11 +81,18 @@ Ausgelagert aus der früheren `CLAUDE.md` (Stand 16.10.2026), Wortlaut unveränd
   zwischen „Am Spieltisch“ und „Anordnen“ (`KartoSeitenkopf.mitte`; ab
   `kMitteNebenTitelAb` (1200 dp, bricht dort nie um; **die Schwelle wächst mit der Schriftskalierung**, weil Titel und Aktion nicht flexibel sind und sonst die Zeile überläuft) in einer Zeile, schmaler unter der Titelzeile),
   auch im Anordnen-Modus; das Kürzel Strg+K steht nur im Tooltip von „Probe suchen“, nicht als Chip. **Vergrößern:** Jede Kachel hat in ihrer Kopfzeile den Namen als Klickfläche (Key `karto-kachel-<id>-vergroessern`, `KartoKachelSteuerung.onVergroessern`, leises `open_in_full`-Symbol); sie öffnet die Kachel in einem Dialog (`_vergroessern` in `karto_spielansicht.dart`, Key `karto-kachel-<id>-popup`, Schließen `karto-kachel-popup-zu`). Der Dialog liest `heroComputedProvider` selbst (nie den beim Öffnen erfassten Snapshot), baut denselben Inhalt mit Größenstufe nach echter Breite ohne Einklappknopf und schreibt nur über die Aktionen der Kachel. Im Anordnen-Modus gibt es den Knopf nicht. Standardbreiten (per Simulation auf wenig Leerfläche bei 2–4 Spalten gewählt): Ressourcen ganze Breite, Vor- und Nachteile sowie Protokoll schmal, Abenteuer Gewicht 450. Ein früher gespeicherter Eintrag `schnellaktionen`
-  wird beim Auflösen übergangen und bleibt erhalten. Jede Schnellaktion trägt eine
+  wird beim Auflösen übergangen und bleibt erhalten. Im freien Spiel ist
+  „Probe suchen“ hervorgehoben. Im laufenden Gefecht steht „Gefecht fortsetzen“
+  mit Rundenstand und einer ausstehenden Angriffs- oder Vorbereitungsfolge
+  im Vordergrund. Oberhalb des Kachelrasters stehen die aktuellen Ressourcen.
+  Hinterlegte Lieblingsproben sind dort über das bestehende Probenblatt
+  erreichbar, sofern die Kachel sichtbar ist. Aktive Zaubereffekte öffnen
+  die Effektverwaltung. Jede Schnellaktion trägt eine
   eigene Signalfarbe (`kartoSchnellaktionStil` in `karto_spielaktionen.dart`:
   Gefecht `messing`, Probe `meer`, Regeln `kueste`, Rast `moos`, Schaden
   `siegel`; Tönung 14 % auf `feld`, Symbol und Kante in der Farbe, Beschriftung
-  `schrift`). Die Schnellaktionen enthalten „Regeln“ (Key
+  `schrift`; die hervorgehobene Probensuche nutzt vollen Kontrast auf `meer`).
+  Die Schnellaktionen enthalten „Regeln“ (Key
   `karto-spiel-regeln`): der vorhandene Regelnachschlag über die Brücke
   (`regelnNachschlagen`, `regelnNachschlagenVerfuegbar`); wo es keinen
   Regelindex gibt (Mobile), entfällt der Knopf. Die Eigenschaften stehen als

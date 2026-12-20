@@ -45,7 +45,8 @@ Die ausführliche Beschreibung steht in
   [Zaubereffekte](docs/zaubereffekte_integrationsplan.md).
 - **Spieltisch:** Vitalwerte, Rast und Regeneration, „Schaden erhalten“ mit
   Trefferzonen und Wunden, Proben-Schnellsuche, Würfelprotokoll und
-  Regel-Nachschlag mit Kurzregeln.
+  Regel-Nachschlag mit Kurzregeln. Ein laufendes Gefecht lässt sich mit
+  sichtbarer Runde und offenem Schritt direkt fortsetzen.
 - **Inventar und Abenteuer:** Ausrüstung, Dukaten, Chroniken, Kontakte und
   Abenteuer mit geführtem Abschluss (AP, Sondererfahrungen, Beute).
 - **Begleiter:** Reittiere und Vertraute

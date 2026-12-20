@@ -151,8 +151,8 @@ void main() {
           );
           tester.state<NavigatorState>(find.byType(Navigator).first).pop();
           await tester.pumpAndSettle();
-          expect(find.text('Gefecht läuft'), findsOneWidget);
-          await tester.tap(find.text('Gefecht läuft'));
+          expect(find.text('Gefecht fortsetzen'), findsOneWidget);
+          await tester.tap(find.text('Gefecht fortsetzen'));
           await tester.pumpAndSettle();
           expect(bestand.anfragen.length, aufmerksamkeit ? 0 : 1);
           await tester.tap(find.text('Beenden').first);

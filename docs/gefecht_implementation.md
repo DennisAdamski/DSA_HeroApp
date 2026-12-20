@@ -589,6 +589,26 @@ wird die Aktion ohne Probe gebucht. Prüfung:
 
 ## Ansicht und Handy (Vervollständigung G3, 5. Oktober 2026)
 
+### Rundenfokus und Rückkehr zum Spieltisch (20. Dezember 2026)
+
+Der Rundenfokus zeigt LeP, gewählten Kontakt, Distanz und verfügbare Aktionen
+aus der bestehenden Gefechtssitzung. Fehlt im Nahkampf die Distanzklasse,
+öffnet „Distanzklasse wählen“ die reguläre Auswahl direkt. Offene Handlungen
+und erfolgreiche Angriffe stehen im Rundenfokus, bis ihre Folgen abgewickelt
+sind. Bei einem abgewehrten Angriff kann der Ergebnis-Eintrag bereits vor
+dem Schadenswurf abgeschlossen werden. Nach einem Schadenswurf bleibt die
+Trefferbestätigung am Tisch erhalten.
+
+Im breiten Layout steht die gemeinsame Initiative nach Beitritt neben dem
+Rundenfokus. Schmal klappt sie unter ihm auf. Attacke, Parade und Ausweichen
+laufen am Handy über die feste Schnellleiste, breit stehen sie im Fokus.
+Die kurzen Aktionskarten zeigen den wichtigsten Freigabegrund und führen im
+Dialog zu „Berechnung und Regeltext“. Der Spieltisch bietet bei laufender
+Sitzung „Gefecht fortsetzen“ mit der Runde und gegebenenfalls dem offenen
+Schritt an.
+
+### Ursprünglicher Umfang
+
 Jeder Aktionsknopf (`gefecht_aktionsknopf.dart`) zeigt rechts „Würfeln ·
 Zielwert“, „Angabe fehlt“, „Klären“ oder „Gesperrt“ und darunter den
 wichtigsten Grund aus `gefechtsHauptgrund` (Sperre vor fehlender Angabe vor

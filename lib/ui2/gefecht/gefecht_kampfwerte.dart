@@ -5,10 +5,6 @@ import 'package:dsa_heldenverwaltung/rules/derived/gefecht_kampfwerte_rules.dart
 import 'gefecht_herleitung_schritte.dart';
 
 import 'package:dsa_heldenverwaltung/ui2/foundation/karto_breakpoints.dart';
-import 'package:dsa_heldenverwaltung/ui2/foundation/karto_spacing.dart';
-import 'package:dsa_heldenverwaltung/ui2/foundation/karto_stroke.dart';
-import 'package:dsa_heldenverwaltung/ui2/theme/karto_tokens.dart';
-import 'package:dsa_heldenverwaltung/ui2/widgets/karto_ornamente.dart';
 
 /// Schmale, fixierte Leiste der Kampfwerte (INI, AT, PA, Ausweichen …).
 ///
@@ -22,20 +18,11 @@ class GefechtKampfwerteLeiste extends StatelessWidget
   const GefechtKampfwerteLeiste({
     super.key,
     required this.werte,
-    this.runde,
-    this.rundenwerte = const [],
     this.onNaechsteRunde,
   });
 
   /// Kampfwerte im aktuellen Gefechtsstand.
   final List<GefechtsKampfwert> werte;
-
-  /// Laufende Kampfrunde; `null` blendet die Rundenmarke aus.
-  final int? runde;
-
-  /// Verbleibende Aktionen und Marken dieser Runde als (Kürzel, Wert),
-  /// fertig gezählt von den Gefechtsregeln.
-  final List<(String, String)> rundenwerte;
 
   /// Rundenwechsel; `null` (etwa während einer Aktion) sperrt den Knopf.
   final VoidCallback? onNaechsteRunde;
@@ -53,20 +40,6 @@ class GefechtKampfwerteLeiste extends StatelessWidget
       height: hoehe,
       child: Row(
         children: [
-          // Fest links: der Rundenwechsel bleibt auch beim Wischen erreichbar.
-          Padding(
-            padding: const EdgeInsets.only(left: 8),
-            child: FilledButton.tonal(
-              key: const ValueKey('gefecht-naechste-runde'),
-              onPressed: onNaechsteRunde,
-              style: FilledButton.styleFrom(
-                visualDensity: VisualDensity.compact,
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-              ),
-              child: const Text('Nächste Runde'),
-            ),
-          ),
           Expanded(
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
@@ -74,8 +47,6 @@ class GefechtKampfwerteLeiste extends StatelessWidget
               // Wenige Einträge: alle gebaut, damit jeder erreichbar bleibt.
               child: Row(
                 children: [
-                  if (runde != null)
-                    _Rundenmarke(runde: runde!, werte: rundenwerte),
                   for (final w in werte)
                     _Eintrag(
                       wert: w,
@@ -85,61 +56,14 @@ class GefechtKampfwerteLeiste extends StatelessWidget
               ),
             ),
           ),
+          // Fest am Rand erreichbar, mit weniger Gewicht als die Tischaktion.
+          TextButton(
+            key: const ValueKey('gefecht-naechste-runde'),
+            onPressed: onNaechsteRunde,
+            style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
+            child: const Text('Nächste Runde'),
+          ),
         ],
-      ),
-    );
-  }
-}
-
-// Rundenstand in Messingfassung, damit „AT 1“ (übrig) nicht mit dem
-// AT-Wert daneben verwechselt wird.
-class _Rundenmarke extends StatelessWidget {
-  const _Rundenmarke({required this.runde, required this.werte});
-
-  final int runde;
-  final List<(String, String)> werte;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final karto = context.karto;
-    final klein = theme.textTheme.labelSmall?.copyWith(
-      color: theme.colorScheme.onSurfaceVariant,
-    );
-    final fett = theme.textTheme.titleSmall?.copyWith(
-      fontWeight: FontWeight.bold,
-    );
-    return Padding(
-      key: const ValueKey('gefecht-rundenmarke'),
-      padding: const EdgeInsets.only(right: Abstand.normal),
-      child: Center(
-        child: Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: Abstand.normal,
-            vertical: Abstand.haar,
-          ),
-          decoration: BoxDecoration(
-            border: Border.all(
-              color: karto.messing.withValues(alpha: 0.7),
-              width: Strich.kueste,
-            ),
-            borderRadius: BorderRadius.circular(kKartoRadiusKlein),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              KartoKompassrose(groesse: 16, farbe: karto.messing),
-              const SizedBox(width: Abstand.knapp),
-              Text('Runde $runde', style: fett),
-              for (final (kuerzel, wert) in werte) ...[
-                const SizedBox(width: Abstand.normal),
-                Text(kuerzel, style: klein),
-                const SizedBox(width: 3),
-                Text(wert, style: fett),
-              ],
-            ],
-          ),
-        ),
       ),
     );
   }

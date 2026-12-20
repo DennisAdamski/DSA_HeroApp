@@ -7,10 +7,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:dsa_heldenverwaltung/domain/hero_background.dart';
+import 'package:dsa_heldenverwaltung/domain/gefecht.dart';
 import 'package:dsa_heldenverwaltung/domain/hero_inventory_entry.dart';
 import 'package:dsa_heldenverwaltung/domain/hero_note_entry.dart';
 import 'package:dsa_heldenverwaltung/domain/hero_resource_activation_config.dart';
 import 'package:dsa_heldenverwaltung/domain/hero_state.dart';
+import 'package:dsa_heldenverwaltung/state/gefecht_provider.dart';
 import 'package:dsa_heldenverwaltung/ui/screens/advancement/advancement_catalog.dart';
 import 'package:dsa_heldenverwaltung/ui2/widgets/karto_papier.dart';
 
@@ -104,7 +106,7 @@ void main() {
           ),
         },
       );
-      await pumpAcceptanceWorkspace(
+      final container = await pumpAcceptanceWorkspace(
         tester,
         repository: repository,
         selectedHeroId: hero.id,
@@ -122,6 +124,28 @@ void main() {
       expect(tester.takeException(), isNull);
       if (capture) {
         await _capture(tester, screenshotKey, 'spielen-$suffix');
+      }
+
+      final gefechtsController = container.read(
+        gefechtProvider(hero.id).notifier,
+      );
+      gefechtsController.beginnen(4, dk: 'N');
+      final gefecht = container.read(gefechtProvider(hero.id))!;
+      gefechtsController.setzen(
+        gefecht.copyWith(
+          handlung: const Gefechtshandlung(
+            titel: 'Armbrust laden',
+            verbleibend: 2,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Gefecht fortsetzen'), findsOneWidget);
+      expect(find.text('Runde 1'), findsOneWidget);
+      expect(find.text('Armbrust laden'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      if (capture) {
+        await _capture(tester, screenshotKey, 'spielen-gefecht-$suffix');
       }
 
       await selectAcceptanceMode(tester, 'Held verwalten');

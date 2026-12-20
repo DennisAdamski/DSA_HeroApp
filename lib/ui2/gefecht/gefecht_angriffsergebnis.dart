@@ -55,52 +55,76 @@ class GefechtAngriffsergebnisAnzeige extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('$titel · ${ergebnis.waffenname}'),
+        if (request != null && tp == null)
+          Text(
+            'Gegnerische Abwehr klären',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+        Text(
+          '$titel · ${ergebnis.waffenname}',
+          style: request == null
+              ? Theme.of(context).textTheme.titleMedium
+              : null,
+        ),
         if (ergebnis.gegnerId != null)
           Text(
             'Ziel: ${gegner?.name ?? "Ursprünglicher Gegner nicht vorhanden"}',
           ),
-        Text('Gegnerische Abwehr: +${ergebnis.abwehrmalus}'),
-        if (request != null)
+        if (ergebnis.abwehrmalus != 0)
+          Text('Gegnerische Abwehr: +${ergebnis.abwehrmalus}'),
+        if (request != null && ergebnis.tpBonus != 0)
           Text('TP-Bonus: +${ergebnis.tpBonus}')
         else if (ergebnis.tpBonus != 0)
           Text('TP-Ansage: +${ergebnis.tpBonus} · Folgen manuell festlegen'),
-        Text(ergebnis.hinweis),
-        if (request != null && tp == null)
-          TextButton(
-            key: const ValueKey('gefecht-angriffsschaden'),
-            onPressed: gesperrt
-                ? null
-                : () => onAktion(() async {
-                    await bestand.gefechtsProbe(
-                      context: context,
-                      ref: ref,
-                      heroId: heroId,
-                      request: request,
-                      onResolved: (result) {
-                        if (ergebnis.gegnerId == null) {
-                          abschliessen();
-                          return;
-                        }
-                        final s = ref.read(
-                          gefechtMitInitiativeProvider(heroId),
-                        );
-                        if (s == null) return;
-                        ref
-                            .read(gefechtProvider(heroId).notifier)
-                            .setzen(
-                              friereGefechtsAngriffsschadenEin(
-                                s,
-                                ergebnis.auftragId,
-                                result.total,
-                              ),
+        if (request == null) Text(ergebnis.hinweis),
+        if (request != null && tp == null) ...[
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              FilledButton(
+                key: const ValueKey('gefecht-angriffsschaden'),
+                onPressed: gesperrt
+                    ? null
+                    : () => onAktion(() async {
+                        await bestand.gefechtsProbe(
+                          context: context,
+                          ref: ref,
+                          heroId: heroId,
+                          request: request,
+                          onResolved: (result) {
+                            if (ergebnis.gegnerId == null) {
+                              abschliessen();
+                              return;
+                            }
+                            final s = ref.read(
+                              gefechtMitInitiativeProvider(heroId),
                             );
-                      },
-                    );
-                  }),
-            child: Text('Schaden dieses Angriffs · ${request.diceSpec.label}'),
-          )
-        else if (request != null)
+                            if (s == null) return;
+                            ref
+                                .read(gefechtProvider(heroId).notifier)
+                                .setzen(
+                                  friereGefechtsAngriffsschadenEin(
+                                    s,
+                                    ergebnis.auftragId,
+                                    result.total,
+                                  ),
+                                );
+                          },
+                        );
+                      }),
+                child: Text(
+                  'Nicht abgewehrt · ${request.diceSpec.label} würfeln',
+                ),
+              ),
+              TextButton(
+                onPressed: gesperrt ? null : abschliessen,
+                child: const Text('Abgewehrt · kein Schaden'),
+              ),
+            ],
+          ),
+        ] else if (request != null)
           Wrap(
             spacing: 8,
             children: [
@@ -220,6 +244,12 @@ class GefechtAngriffsergebnisAnzeige extends ConsumerWidget {
                   ? 'Folgen am Tisch abgewickelt'
                   : 'Manuelle Folgen erledigt',
             ),
+          ),
+        if (request != null)
+          ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            title: const Text('Hinweise zur Trefferfolge'),
+            children: [Text(ergebnis.hinweis)],
           ),
       ],
     );

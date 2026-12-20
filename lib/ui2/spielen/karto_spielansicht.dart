@@ -13,6 +13,7 @@ import 'package:dsa_heldenverwaltung/rules/derived/hero_merkmal_anzeige_rules.da
 import 'package:dsa_heldenverwaltung/domain/hero_merkmal.dart';
 import 'package:dsa_heldenverwaltung/domain/hero_sheet.dart';
 import 'package:dsa_heldenverwaltung/domain/hero_spielansicht.dart';
+import 'package:dsa_heldenverwaltung/state/gefecht_initiative_provider.dart';
 import 'package:dsa_heldenverwaltung/state/hero_computed_snapshot.dart';
 import 'package:dsa_heldenverwaltung/state/hero_providers.dart';
 import 'package:dsa_heldenverwaltung/state/settings_providers.dart';
@@ -47,8 +48,12 @@ import 'package:dsa_heldenverwaltung/ui2/theme/karto_tokens.dart';
 import 'package:dsa_heldenverwaltung/ui2/theme/karto_heldensiegel_profil.dart';
 import 'package:dsa_heldenverwaltung/ui2/theme/karto_typography.dart';
 import 'package:dsa_heldenverwaltung/ui2/widgets/karto_ornamente.dart';
+import 'package:dsa_heldenverwaltung/ui2/widgets/karto_flaeche.dart';
 import 'package:dsa_heldenverwaltung/ui2/widgets/karto_seitenkopf.dart';
 import 'package:dsa_heldenverwaltung/ui2/gefecht/gefecht_einstieg.dart';
+import 'package:dsa_heldenverwaltung/ui2/gefecht/gefecht_rundenfokus.dart';
+
+part 'karto_spieltisch_fokus.dart';
 
 /// Führt eine Laufzeitaktion aus und meldet Fehler sichtbar.
 ///
@@ -222,6 +227,16 @@ class _KartoSpielansichtState extends ConsumerState<KartoSpielansicht>
                             : _vorlageLoeschen,
                       ),
               ),
+              if (entwurf == null)
+                _spieltischStand(
+                  context,
+                  werte,
+                  favoritenSichtbar: kacheln.any(
+                    (kachel) =>
+                        kachel.art == KartoSpielkachelArt.proben &&
+                        !kachel.ausgeblendet,
+                  ),
+                ),
               if (entwurf != null) ...[
                 KartoAnordnenHinweis(
                   ausgeblendet: [
@@ -687,61 +702,6 @@ class _KartoSpielansichtState extends ConsumerState<KartoSpielansicht>
     child: bestand.spielFavoritenproben(heroId: heroId),
   );
 
-  // Die farbigen Schnellaktionen im Seitenkopf; darunter die zuletzt gewürfelten
-  // Proben, die sich mit einem Tipp wiederholen lassen (SPIEL-01).
-  Widget _schnellaktionen(BuildContext context, HeroComputedSnapshot werte) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        KartoSpielaktionen(
-          kuerzelHinweis: 'Strg K',
-          gefecht: GefechtEinstieg(
-            heroId: heroId,
-            werte: werte,
-            bestand: bestand,
-            aktion: aktion,
-            vorBearbeitung: vorHeldenbearbeitung,
-            hervorgehoben: true,
-            stil: kartoSchnellaktionStil(context, context.karto.messing),
-            knopfKey: const ValueKey('karto-spiel-gefecht'),
-          ),
-          onProbeSuchen: () => aktion(
-            () =>
-                bestand.probeSuchen(context: context, ref: ref, heroId: heroId),
-          ),
-          // Der Regelindex läuft nur auf Desktop und im Web und wird erst
-          // angeboten, wenn die Katalog-Inhalte entsperrt sind (SPIEL-04).
-          onRegeln:
-              bestand.regelnNachschlagenVerfuegbar &&
-                  ref.watch(catalogContentVisibleProvider)
-              ? () => aktion(() => bestand.regelnNachschlagen(context: context))
-              : null,
-          onRast: () =>
-              aktion(() => bestand.rast(context: context, heroId: heroId)),
-          onSchaden: () => aktion(
-            () => bestand.schadenErhalten(
-              context: context,
-              ref: ref,
-              heroId: heroId,
-            ),
-          ),
-        ),
-        KartoZuletztGewuerfelt(
-          protokoll: werte.state.diceLog,
-          onWiederholen: (eintrag) => aktion(
-            () => bestand.probeWiederholen(
-              context: context,
-              ref: ref,
-              heroId: heroId,
-              eintrag: eintrag,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
   // Geld und Verbrauchsgegenstände am Tisch (SPIEL-02); schreibt selbst und
   // frisch, nie über den Snapshot dieser Ansicht.
   Widget _dabei(BuildContext context, HeroComputedSnapshot werte) =>
@@ -853,13 +813,6 @@ class _KartoSpielansichtState extends ConsumerState<KartoSpielansicht>
   // Symbol und Akzent ab.
   Widget _kampf(HeroComputedSnapshot werte) => KartoAbschnitt(
     titel: 'Kampf',
-    aktion: GefechtEinstieg(
-      heroId: heroId,
-      werte: werte,
-      bestand: bestand,
-      aktion: aktion,
-      vorBearbeitung: vorHeldenbearbeitung,
-    ),
     symbol: Icons.shield_outlined,
     akzent: KartoAkzent.messing,
     // In einer weiten Kachel kommen die Kampfwerte neben die Probenchips.
