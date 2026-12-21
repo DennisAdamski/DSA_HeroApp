@@ -24,7 +24,7 @@ dependencies:
   cloud_firestore: ^7.3.0
   firebase_auth: ^7.1.0
   firebase_app_check: ^0.5.2
-  firebase_storage: ^14.1.0
+  firebase_storage: ^14.2.0
   pointycastle: ^4.0.0
   flutter_secure_storage: ^11.2.0
   unorm_dart: ^0.3.4
