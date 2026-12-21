@@ -10,10 +10,11 @@ import 'package:pointycastle/digests/sha256.dart';
 /// Ein Versatz zwischen `package:sqlite3` und `web/sqlite3.wasm` fällt nicht
 /// beim Kompilieren auf, sondern erst zur Laufzeit im Browser (Regel-
 /// Nachschlag im Web). Hebt `pubspec.lock` die Version an (auch ohne Änderung
-/// an `pubspec.yaml`), die passende Datei nach `web/sqlite3.wasm` legen und
-/// hier mit dem Digest aus dem Release eintragen.
+/// an `pubspec.yaml`), den Release-Digest hier eintragen und die Datei bei
+/// abweichendem Digest durch die passende Release-Datei ersetzen.
 const Map<String, String> _wasmSha256JeVersion = <String, String>{
   '3.9.1': 'e7451780e78c56ff864fe9317a0fbcd6aeb2e8de3beba7f5efd963202f7ec3d9',
+  '3.9.3': 'e7451780e78c56ff864fe9317a0fbcd6aeb2e8de3beba7f5efd963202f7ec3d9',
 };
 
 /// Liest die aufgelöste Version von `sqlite3` aus `pubspec.lock`.

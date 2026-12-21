@@ -53,11 +53,12 @@ Ausgelagert aus der früheren `CLAUDE.md` (Stand 16.10.2026), Wortlaut unveränd
   `web/sqlite3.wasm` ist eine eingecheckte Binaerdatei, kein Build-Artefakt:
   das `sqlite3`-Package liefert auf pub.dev nur C-Quellen fuer den WASM-Build
   (`assets/wasm/` im Package), keine fertige `.wasm`. Bei einem Versionswechsel
-  von `sqlite3` muss `web/sqlite3.wasm` manuell gegen die
-  passende `sqlite3.wasm` aus den GitHub-Releases von
-  github.com/simolus3/sqlite3.dart ersetzt werden — Tag `sqlite3-<version>`,
-  aktuell `sqlite3-3.9.1`. Das gilt auch, wenn nur `pubspec.lock` die
-  aufgelöste Version anhebt (so blieb vom 16. bis 23.11.2026 die Datei von
+  von `sqlite3` den SHA-256-Digest von `web/sqlite3.wasm` mit dem passenden
+  GitHub-Release von github.com/simolus3/sqlite3.dart abgleichen. Der Tag
+  lautet `sqlite3-<version>`, aktuell `sqlite3-3.9.3`. Die Datei bei
+  abweichendem Digest durch das Release-Asset ersetzen. Der Abgleich ist auch
+  nötig, wenn nur `pubspec.lock` die aufgelöste Version anhebt (so blieb vom
+  16. bis 23.11.2026 die Datei von
   3.7.1 neben Paket 3.9.1 liegen). Ein Versatz zwischen Package und `.wasm`
   faellt **nicht** beim Kompilieren auf, sondern erst zur Laufzeit im Browser;
   `test/data/rules_search/sqlite3_wasm_version_test.dart` vergleicht deshalb
@@ -67,11 +68,8 @@ Ausgelagert aus der früheren `CLAUDE.md` (Stand 16.10.2026), Wortlaut unveränd
   `sqlite3` 3.x dessen eigener Build-Hook, der SQLite direkt mit der App
   buendelt (unter Windows erscheint es als `sqlite3.dll` im Release-Ordner).
   Das frueher noetige `sqlite3_flutter_libs` ist entfallen: es ist mit
-  `0.6.0+eol` end-of-life und enthaelt keinen Code mehr. Beide Pakete
-  duerfen nur gemeinsam bewegt werden — ein isolierter Bump von
-  `sqlite3_flutter_libs` liesse Desktop und Mobile ohne native Bibliothek
-  zurueck. Aus demselben Grund gibt es keinen `open.overrideFor`-Aufruf
-  mehr; das Laden uebernimmt vollstaendig der Hook.
+  `0.6.0+eol` end-of-life und enthaelt keinen Code mehr. Der Hook uebernimmt
+  auch das Laden der Bibliothek, sodass `open.overrideFor` entfaellt.
 - Zusaetzlich zum manuellen Weg (lokal bauen bzw. Web-Upload) wird die
   Wissensbasis ueber die Cloud bezogen (Cloud-Weg unten; Desktop-Cache-Pfad
   `index_remote.sqlite` in `rules_index_search_io.dart`). Der fruehere
