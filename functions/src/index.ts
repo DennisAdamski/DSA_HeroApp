@@ -13,6 +13,9 @@ import { FeedbackSubmissionService } from "./feedback/submission_service.js";
 import { FirestoreFeedbackSubmissionStore } from "./feedback/submission_store.js";
 import { validateSubmission } from "./feedback/validation.js";
 import { createRulesIndexApi, parseRelease } from "./rules_index/api.js";
+import { createAccountDeletionApi } from "./account/deletion_api.js";
+import { AccountDeletionService } from "./account/deletion_service.js";
+import { FirebaseAccountDeletionStore } from "./account/firebase_deletion_store.js";
 
 initializeApp();
 
@@ -27,6 +30,27 @@ const commonOptions: HttpsOptions = {
   maxInstances: 5,
   cors: false,
 };
+
+const accountDeletionOptions: HttpsOptions = {
+  region: "europe-west10",
+  timeoutSeconds: 60,
+  maxInstances: 5,
+  cors: false,
+};
+
+export const accountDeletionApiTest = onRequest(
+  accountDeletionOptions,
+  async (request, response) => {
+    await buildAccountDeletionApi(testOrigins)(request, response);
+  },
+);
+
+export const accountDeletionApi = onRequest(
+  accountDeletionOptions,
+  async (request, response) => {
+    await buildAccountDeletionApi(productionOrigins)(request, response);
+  },
+);
 
 export const feedbackApiTest = onRequest(commonOptions, async (request, response) => {
   if (!testEnabled.value()) {
@@ -151,5 +175,46 @@ function buildRulesIndexApi(allowedOrigins: Array<string | RegExp>) {
       return url;
     },
     delayAfterFailure: () => new Promise((resolve) => setTimeout(resolve, 1000)),
+  });
+}
+
+const testOrigins: Array<string | RegExp> = [
+  "https://heldensync-test.web.app",
+  "https://heldensync-test.firebaseapp.com",
+  /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/,
+];
+
+const productionOrigins: Array<string | RegExp> = [
+  "https://heldensync-ccf0b.web.app",
+  "https://heldensync-ccf0b.firebaseapp.com",
+];
+
+function buildAccountDeletionApi(allowedOrigins: Array<string | RegExp>) {
+  const auth = getAuth();
+  const store = new FirebaseAccountDeletionStore(
+    getFirestore(),
+    getStorage(),
+    auth,
+  );
+  const service = new AccountDeletionService(store);
+  return createAccountDeletionApi({
+    allowedOrigins,
+    verifyToken: async (token) => {
+      const decoded = await auth.verifyIdToken(token, true);
+      const authenticatedAt = typeof decoded.auth_time === "number"
+        ? new Date(decoded.auth_time * 1000)
+        : new Date(0);
+      return {
+        uid: decoded.uid,
+        email: typeof decoded.email === "string" ? decoded.email : null,
+        emailVerified: decoded.email_verified === true,
+        authenticatedAt,
+      };
+    },
+    verifyAppCheck: async (token) => {
+      await getAppCheck().verifyToken(token);
+      return true;
+    },
+    deleteAccount: (identity) => service.deleteAccount(identity),
   });
 }

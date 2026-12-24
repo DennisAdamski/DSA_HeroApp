@@ -275,6 +275,7 @@ jobs:
           FEEDBACK_API_URL: ${{ (inputs.branch || github.ref_name) == 'test' && 'https://europe-west10-heldensync-ccf0b.cloudfunctions.net/feedbackApiTest' || (inputs.branch || github.ref_name) == 'main' && 'https://europe-west10-heldensync-ccf0b.cloudfunctions.net/feedbackApi' || '' }}
           # Zugang zur Regel-Wissensbasis (SPIEL-04); leer heißt: kein Cloud-Weg.
           RULES_INDEX_API_URL: ${{ (inputs.branch || github.ref_name) == 'test' && 'https://europe-west10-heldensync-ccf0b.cloudfunctions.net/rulesIndexApiTest' || (inputs.branch || github.ref_name) == 'main' && 'https://europe-west10-heldensync-ccf0b.cloudfunctions.net/rulesIndexApi' || '' }}
+          ACCOUNT_DELETION_API_URL: ${{ (inputs.branch || github.ref_name) == 'test' && 'https://europe-west10-heldensync-ccf0b.cloudfunctions.net/accountDeletionApiTest' || (inputs.branch || github.ref_name) == 'main' && 'https://europe-west10-heldensync-ccf0b.cloudfunctions.net/accountDeletionApi' || '' }}
           FIREBASE_APP_CHECK_SITE_KEY: ${{ vars.FIREBASE_APP_CHECK_SITE_KEY }}
           LEGAL_RESPONSIBLE_NAME: ${{ vars.LEGAL_RESPONSIBLE_NAME }}
           LEGAL_STREET_ADDRESS: ${{ vars.LEGAL_STREET_ADDRESS }}
@@ -297,6 +298,7 @@ jobs:
             --dart-define=FEEDBACK_API_URL="$FEEDBACK_API_URL" \
             --dart-define=RULES_INDEX_API_URL="$RULES_INDEX_API_URL" \
             --dart-define=KARTEN_KACHELN=https://heldensync-karten.web.app \
+            --dart-define=ACCOUNT_DELETION_API_URL="$ACCOUNT_DELETION_API_URL" \
             --dart-define=FIREBASE_APP_CHECK_SITE_KEY="$FIREBASE_APP_CHECK_SITE_KEY" \
             --dart-define=LEGAL_RESPONSIBLE_NAME="$LEGAL_RESPONSIBLE_NAME" \
             --dart-define=LEGAL_STREET_ADDRESS="$LEGAL_STREET_ADDRESS" \
@@ -308,11 +310,13 @@ jobs:
         env:
           BRANCH: ${{ inputs.branch || github.ref_name }}
           FEEDBACK_API_URL: ${{ (inputs.branch || github.ref_name) == 'test' && 'https://europe-west10-heldensync-ccf0b.cloudfunctions.net/feedbackApiTest' || (inputs.branch || github.ref_name) == 'main' && 'https://europe-west10-heldensync-ccf0b.cloudfunctions.net/feedbackApi' || '' }}
+          ACCOUNT_DELETION_API_URL: ${{ (inputs.branch || github.ref_name) == 'test' && 'https://europe-west10-heldensync-ccf0b.cloudfunctions.net/accountDeletionApiTest' || (inputs.branch || github.ref_name) == 'main' && 'https://europe-west10-heldensync-ccf0b.cloudfunctions.net/accountDeletionApi' || '' }}
         run: |
           test -f build/web/assets/AssetManifest.bin.json
           test -n "$(ls -A build/web/assets/assets/heroes 2>/dev/null)"
           if [ "$BRANCH" = "test" ] || [ "$BRANCH" = "main" ]; then
             grep -Fq "$FEEDBACK_API_URL" build/web/main.dart.js
+            grep -Fq "$ACCOUNT_DELETION_API_URL" build/web/main.dart.js
           fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

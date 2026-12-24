@@ -131,6 +131,8 @@ Die 20 Bildsiegel liegen unter `assets/ui/heldensiegel_v1/` und werden
   [security_operations.md](docs/security_operations.md).
 - Öffentliche Rechtstexte, Verarbeitungstätigkeiten, TOM und Löschkonzept:
   [legal_privacy_operations.md](docs/legal_privacy_operations.md).
+- Reauthentifizierte Konto- und Datenlöschung samt getrenntem Function-Rollout:
+  [account_deletion_operations.md](docs/account_deletion_operations.md).
 - Zurückgestellte Keyword-, Ticket- und Blocking-Function-Variante:
   [registration_security.md](docs/registration_security.md).
 - [Architektur-Roadmap](docs/architecture_roadmap.md): nur Status und offene

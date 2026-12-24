@@ -404,6 +404,16 @@ oeffnet ohne User das Offline-Profil und mit User das Konto-Profil, startet
 (`FirestoreHeroSyncGateway` oder auf Windows `RestFirestoreHeroSyncGateway`)
 und übergibt den Controller über `syncControllerProvider`.
 
+Kontolöschung: `AccountDeletionController` reauthentifiziert zuerst und ruft
+anschließend die build-konfigurierte `accountDeletionApi(Test)` auf. Die
+Function löscht kontogebundene Firestore-, Gruppen-, Feedback- und
+Storage-Daten, bevor sie das Auth-Konto als letzten Schritt entfernt. Die
+optionale lokale Bereinigung (`accountLocalDataDeletionProvider`) entfernt die
+lokalen Geheimnisse und merkt das Konto in `BestaetigteAbmeldung` vor; das
+Profil räumt wie bei jeder bestätigten Abmeldung `KontoProfilBereinigung`.
+Betriebsdetails:
+[`account_deletion_operations.md`](account_deletion_operations.md).
+
 Zusammenführung (ARCH-06 Teilstand 3): Mit Konto öffnet der Start zusätzlich
 `HiveSyncBasisStore` (Box `sync_basis_v1`) und reicht sie an
 `SyncingHeroRepository`. Ändern beide Geräte seit dem letzten Abgleich,

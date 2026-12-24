@@ -92,6 +92,7 @@ class SecurityConfigTest(unittest.TestCase):
         self.assertIn("feedbackApiTest", deploy_script)
         self.assertIn("feedbackApi", deploy_script)
         self.assertIn("--dart-define=FEEDBACK_API_URL", deploy_script)
+        self.assertIn("--dart-define=ACCOUNT_DELETION_API_URL", deploy_script)
         self.assertNotIn("REGISTRATION_INVITE_API_URL", workflow)
         self.assertNotIn("REGISTRATION_INVITE_API_URL", deploy_script)
         for variable in (
