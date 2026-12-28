@@ -6,12 +6,15 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:dsa_heldenverwaltung/catalog/house_rule_pack.dart';
 import 'package:dsa_heldenverwaltung/data/app_storage_paths.dart';
+import 'package:dsa_heldenverwaltung/data/account_deletion_gateway.dart';
 import 'package:dsa_heldenverwaltung/data/auth_service.dart';
 import 'package:dsa_heldenverwaltung/data/hive_settings_repository.dart';
 import 'package:dsa_heldenverwaltung/domain/app_settings.dart';
 import 'package:dsa_heldenverwaltung/domain/sync_models.dart';
 import 'package:dsa_heldenverwaltung/domain/sync_object_diff.dart';
 import 'package:dsa_heldenverwaltung/state/auth_providers.dart';
+import 'package:dsa_heldenverwaltung/state/account_deletion_controller.dart';
+import 'package:dsa_heldenverwaltung/state/account_deletion_providers.dart';
 import 'package:dsa_heldenverwaltung/state/catalog_providers.dart';
 import 'package:dsa_heldenverwaltung/state/settings_providers.dart';
 import 'package:dsa_heldenverwaltung/state/sync_providers.dart';
@@ -156,18 +159,89 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('Kontolöschung verlangt Passwort und bestätigt lokale Daten', (
+    tester,
+  ) async {
+    final settings = _FakeSettingsRepository();
+    final sync = _FakeSyncController(
+      const SyncStatusSnapshot(accountId: 'user-1'),
+    );
+    final auth = _FakeAuthService();
+    final calls = <String>[];
+    final controller = AccountDeletionController(
+      reauthenticate: (password) async => calls.add('reauth:$password'),
+      gateway: _FakeDeletionGateway(() async => calls.add('cloud')),
+      currentUid: () => 'user-1',
+      deleteLocalData: (uid) async => calls.add('local:$uid'),
+      signOut: () async => calls.add('signout'),
+    );
+    addTearDown(settings.close);
+    addTearDown(sync.close);
+    tester.view.devicePixelRatio = 1.0;
+    tester.view.physicalSize = const Size(1200, 900);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      _buildApp(
+        settings: settings,
+        sync: sync,
+        authService: auth,
+        deletionController: controller,
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.byKey(const ValueKey<String>('settings-menu-accountSync')),
+    );
+    await tester.pumpAndSettle();
+    final deleteButton = find.byKey(
+      const ValueKey<String>('account-delete-button'),
+    );
+    await tester.scrollUntilVisible(
+      deleteButton,
+      400,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(deleteButton);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Konto endgültig löschen?'), findsOneWidget);
+    expect(find.textContaining('GitHub-Feedback'), findsOneWidget);
+    final confirm = find.byKey(
+      const ValueKey<String>('account-delete-confirm-button'),
+    );
+    expect(tester.widget<FilledButton>(confirm).onPressed, isNull);
+
+    await tester.enterText(
+      find.byKey(const ValueKey<String>('account-delete-password')),
+      'geheim',
+    );
+    await tester.tap(
+      find.byKey(const ValueKey<String>('account-delete-local-data')),
+    );
+    await tester.pump();
+    await tester.tap(confirm);
+    await tester.pumpAndSettle();
+
+    expect(calls, ['reauth:geheim', 'cloud', 'local:user-1', 'signout']);
+  });
 }
 
 Widget _buildApp({
   required _FakeSettingsRepository settings,
   required _FakeSyncController sync,
   AuthService? authService,
+  AccountDeletionController? deletionController,
 }) {
   return ProviderScope(
     overrides: [
       settingsRepositoryProvider.overrideWithValue(settings),
       syncControllerProvider.overrideWithValue(sync),
       authServiceProvider.overrideWithValue(authService),
+      if (deletionController != null)
+        accountDeletionControllerProvider.overrideWithValue(deletionController),
       authUserProvider.overrideWith(
         (ref) => authService == null
             ? const Stream.empty()
@@ -191,6 +265,15 @@ Widget _buildApp({
     ],
     child: const MaterialApp(home: SettingsScreen()),
   );
+}
+
+class _FakeDeletionGateway implements AccountDeletionGateway {
+  const _FakeDeletionGateway(this.callback);
+
+  final Future<void> Function() callback;
+
+  @override
+  Future<void> deleteAccount() => callback();
 }
 
 class _FakeAuthService implements AuthService {

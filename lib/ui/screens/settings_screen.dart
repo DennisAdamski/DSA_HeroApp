@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
 
 import 'package:dsa_heldenverwaltung/catalog/house_rule_pack.dart';
 import 'package:dsa_heldenverwaltung/data/auth_service.dart';
 import 'package:dsa_heldenverwaltung/data/karte/karten_kachel_manifest.dart';
+import 'package:dsa_heldenverwaltung/data/account_deletion_gateway.dart';
 import 'package:dsa_heldenverwaltung/data/storage_directory_tools.dart';
 import 'package:dsa_heldenverwaltung/domain/app_build_info.dart';
 import 'package:dsa_heldenverwaltung/domain/avatar_config.dart';
@@ -12,6 +14,8 @@ import 'package:dsa_heldenverwaltung/domain/sync_models.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/sync_anzeige_rules.dart';
 import 'package:dsa_heldenverwaltung/state/async_value_compat.dart';
 import 'package:dsa_heldenverwaltung/state/avatar_providers.dart';
+import 'package:dsa_heldenverwaltung/state/account_deletion_controller.dart';
+import 'package:dsa_heldenverwaltung/state/account_deletion_providers.dart';
 import 'package:dsa_heldenverwaltung/state/auth_providers.dart';
 import 'package:dsa_heldenverwaltung/state/catalog_providers.dart';
 import 'package:dsa_heldenverwaltung/state/firebase_providers.dart';
@@ -35,6 +39,7 @@ import 'package:dsa_heldenverwaltung/ui2/widgets/karto_papier.dart';
 
 part 'settings/settings_navigation.dart';
 part 'settings/settings_pages.dart';
+part 'settings/account_deletion_dialog.dart';
 
 /// Einstellungs-Screen für globale, heldenunabhängige Optionen.
 class SettingsScreen extends ConsumerStatefulWidget {

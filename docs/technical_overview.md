@@ -38,7 +38,7 @@ Helden im Pen-&-Paper-Rollenspiel *Das Schwarze Auge* (DSA). Die App bietet:
 | Framework | Flutter (Material 3), >=3.47.1 |
 | Zustandsverwaltung | flutter_riverpod ^3.4.2 |
 | Lokale Datenbank | hive_ce ^2.19.3, hive_ce_flutter ^2.3.4 |
-| Volltextsuche | sqlite3 ^3.9.1 (native Libs ueber Build-Hook) |
+| Volltextsuche | sqlite3 ^3.9.4 (native Libs ueber Build-Hook) |
 | Datei-I/O | file_picker ^13.1.0, path_provider ^2.1.5 |
 | Web-Interop | web ^1.1.1 (`package:web` + `dart:js_interop`) |
 | Teilen | share_plus ^13.3.0 |
@@ -403,6 +403,16 @@ oeffnet ohne User das Offline-Profil und mit User das Konto-Profil, startet
 `SyncingHeroRepository` plus plattformspezifisches Remote-Gateway
 (`FirestoreHeroSyncGateway` oder auf Windows `RestFirestoreHeroSyncGateway`)
 und übergibt den Controller über `syncControllerProvider`.
+
+Kontolöschung: `AccountDeletionController` reauthentifiziert zuerst und ruft
+anschließend die build-konfigurierte `accountDeletionApi(Test)` auf. Die
+Function löscht kontogebundene Firestore-, Gruppen-, Feedback- und
+Storage-Daten, bevor sie das Auth-Konto als letzten Schritt entfernt. Die
+optionale lokale Bereinigung (`accountLocalDataDeletionProvider`) entfernt die
+lokalen Geheimnisse und merkt das Konto in `BestaetigteAbmeldung` vor; das
+Profil räumt wie bei jeder bestätigten Abmeldung `KontoProfilBereinigung`.
+Betriebsdetails:
+[`account_deletion_operations.md`](account_deletion_operations.md).
 
 Zusammenführung (ARCH-06 Teilstand 3): Mit Konto öffnet der Start zusätzlich
 `HiveSyncBasisStore` (Box `sync_basis_v1`) und reicht sie an

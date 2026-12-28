@@ -223,6 +223,12 @@ class PrivacyPolicyScreen extends StatelessWidget {
               'Avatare und Remote-Geheimnisse bleiben bis zur Konto- oder '
               'Einzellöschung gespeichert; Sicherungskopien können nach den '
               'Fristen des Dienstleisters zeitversetzt verschwinden. '
+              'Unter Einstellungen > Konto & Sync kannst du dein Konto nach '
+              'erneuter Passworteingabe selbst löschen. Dabei werden das '
+              'Firebase-Konto und die zugehörigen Cloud-Daten entfernt. Die '
+              'Löschung lokaler Kontodaten auf dem aktuellen Gerät ist eine '
+              'separate, ausdrückliche Auswahl; andere Offline-Profile bleiben '
+              'erhalten. '
               'Öffentliches GitHub-Feedback bleibt grundsätzlich unbefristet. '
               'Technische Logs richten sich nach den erforderlichen '
               'Sicherheits- und Anbieterfristen.',

@@ -72,11 +72,29 @@ Der konkrete Rollout- und Incident-Ablauf steht in
 
 ## Löschkonzept und Betroffenenanfragen
 
-Die vollständige Kontolöschung muss Auth-Konto, Firestore-Unterbäume, Avatare,
-Remote-Geheimnisse und Feedback-Metadaten idempotent entfernen. Lokale Daten
-werden wegen ihrer Gerätebindung separat zur Löschung angeboten. Bis dieser
-automatisierte Ablauf implementiert und abgenommen ist, werden Lösch- und
-Auskunftsanfragen über `LEGAL_CONTACT_EMAIL` bearbeitet und dokumentiert.
+Die App bietet unter `Einstellungen > Konto & Sync` eine automatisierte
+Kontolöschung an. Nach erneuter Passworteingabe entfernt die Backend-Function
+idempotent den Firestore-Nutzerbaum einschließlich Remote-Geheimnissen,
+Gruppenbesitz beziehungsweise Mitgliedschaften, Feedback-Metadaten,
+Registrierungsartefakte, Avatare und zuletzt das Firebase-Auth-Konto. Das
+ID-Token wird einschließlich Widerrufsstatus geprüft, die E-Mail muss bestätigt
+sein und die Anmeldung darf höchstens fünf Minuten zurückliegen.
+
+Lokale Daten werden wegen ihrer Gerätebindung separat und standardmäßig
+abgewählt angeboten. Bei Zustimmung entfernt die App die lokalen Geheimnisse
+(Katalog-Passwort, API-Key) und dieselben Kontodaten wie beim Abmelden; reine
+Offline-Helden bleiben erhalten. Gemeinsame Einträge (`shared_heroes`,
+`shared_info`) in Gruppen anderer bleiben samt Urheber-UID für die Gruppe
+erhalten; auf Anfrage werden sie über `LEGAL_CONTACT_EMAIL` entfernt.
+Öffentliche GitHub-Issues sind ausdrücklich ausgenommen; Lösch- und
+Auskunftsanfragen werden ebenfalls über `LEGAL_CONTACT_EMAIL` bearbeitet und
+dokumentiert.
+
+Der Quellstand allein bedeutet noch keinen Live-Betrieb. Vor der Veröffentlichung
+müssen die passende Test- beziehungsweise Produktions-Function separat
+bereitgestellt und der Ablauf gemäß
+[`account_deletion_operations.md`](account_deletion_operations.md) abgenommen
+werden.
 
 Für Auskunft und Datenübertragbarkeit ist ein maschinenlesbarer Kontoexport
 vorgesehen. Öffentliche GitHub-Issues benötigen eine gesonderte Prüfung, weil

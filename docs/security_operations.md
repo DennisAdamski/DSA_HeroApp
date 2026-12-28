@@ -9,7 +9,7 @@ Repository; es ersetzt keine Datenschutz-Folgenabschätzung oder Rechtsberatung.
    Rules-Emulator, Function-Tests und Web-Release-Build).
 2. App Check je Plattform registrieren und zunächst nur Metriken beobachten.
 3. Gehärteten Client auf der Test-Site veröffentlichen und Auth, Feedback,
-   Konto-Sync sowie Avatarabruf prüfen.
+   Konto-Sync, Kontolöschung sowie Avatarabruf prüfen.
 4. Erst danach App-Check-Prüfungen serverseitig erzwingen und die
    Produktionsversion veröffentlichen.
 5. Live-Header, CORS und Cache-Verhalten gegen die Repo-Konfiguration prüfen.
@@ -17,6 +17,11 @@ Repository; es ersetzt keine Datenschutz-Folgenabschätzung oder Rechtsberatung.
 Die Schritte werden nicht gemeinsam mit einem pauschalen `firebase deploy`
 ausgeführt. Rules, Storage, Functions und jedes Hosting-Target bleiben getrennte
 Freigaben mit eigener Rücknahme.
+
+Die Kontolösch-Function wird vor dem zugehörigen Web-Client separat ausgerollt.
+Test und Produktion besitzen getrennte Exporte und CORS-Originlisten. Das
+konkrete Runbook einschließlich Teilfehlern steht in
+[`account_deletion_operations.md`](account_deletion_operations.md).
 
 ## Firebase-Schlüssel und App Check
 

@@ -86,8 +86,9 @@ Die 20 Bildsiegel liegen unter `assets/ui/heldensiegel_v1/` und werden
    Dialoge auf dem Root-Navigator schliessen sich selbst.
 10. **Web/Plattform.** Web-Interop nur ueber `package:web` + `dart:js_interop`
     (bedingte Importe auf `dart.library.js_interop`, nie `dart.library.html`).
-    Lokales Web-Debuggen mit `--web-port=5000`. `sqlite3` und `web/sqlite3.wasm`
-    sowie `sqlite3_flutter_libs` nur gemeinsam bewegen.
+    Lokales Web-Debuggen mit `--web-port=5000`. Bei `sqlite3`-Updates den
+    Release-Digest von `web/sqlite3.wasm` im Versionstest nachführen und die
+    Datei bei abweichendem Digest ersetzen.
 11. **Qualitaet.** `flutter analyze` bricht auch bei `info`-Lints ab (CI). Tests
     muessen parallelisierbar und gegen gemeinsam genutzte Benutzerpfade isoliert
     sein; Details in `docs/test_strategy.md`.
@@ -130,6 +131,8 @@ Die 20 Bildsiegel liegen unter `assets/ui/heldensiegel_v1/` und werden
   [security_operations.md](docs/security_operations.md).
 - Öffentliche Rechtstexte, Verarbeitungstätigkeiten, TOM und Löschkonzept:
   [legal_privacy_operations.md](docs/legal_privacy_operations.md).
+- Reauthentifizierte Konto- und Datenlöschung samt getrenntem Function-Rollout:
+  [account_deletion_operations.md](docs/account_deletion_operations.md).
 - Zurückgestellte Keyword-, Ticket- und Blocking-Function-Variante:
   [registration_security.md](docs/registration_security.md).
 - [Architektur-Roadmap](docs/architecture_roadmap.md): nur Status und offene

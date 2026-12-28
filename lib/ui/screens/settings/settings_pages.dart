@@ -406,6 +406,34 @@ class _AccountSyncSettingsPage extends ConsumerWidget {
         if (accountLabel != null) ...[
           const SizedBox(height: 16),
           _OfflineHeroReviewsCard(controller: syncController),
+          const SizedBox(height: 16),
+          _SettingsSectionCard(
+            title: 'Gefahrenbereich',
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Löscht das Konto und die damit verbundenen Cloud-Daten '
+                  'dauerhaft. Dieser Vorgang kann nicht rückgängig gemacht '
+                  'werden.',
+                  style: theme.textTheme.bodyMedium,
+                ),
+                const SizedBox(height: 12),
+                OutlinedButton.icon(
+                  key: const ValueKey<String>('account-delete-button'),
+                  onPressed:
+                      ref.watch(accountDeletionControllerProvider) == null
+                      ? null
+                      : () => _openAccountDeletionDialog(context, ref),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: theme.colorScheme.error,
+                  ),
+                  icon: const Icon(Icons.delete_forever_outlined),
+                  label: const Text('Konto löschen'),
+                ),
+              ],
+            ),
+          ),
         ],
       ],
     );

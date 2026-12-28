@@ -49,6 +49,11 @@ $feedbackApiUrls = @{
     production = 'https://europe-west10-heldensync-ccf0b.cloudfunctions.net/feedbackApi'
 }
 $feedbackApiUrl = $feedbackApiUrls[$Target]
+$accountDeletionApiUrls = @{
+    test = 'https://europe-west10-heldensync-ccf0b.cloudfunctions.net/accountDeletionApiTest'
+    production = 'https://europe-west10-heldensync-ccf0b.cloudfunctions.net/accountDeletionApi'
+}
+$accountDeletionApiUrl = $accountDeletionApiUrls[$Target]
 
 # Zugang zur Regel-Wissensbasis (SPIEL-04), siehe docs/mcp_dsa_rules.md.
 $rulesIndexApiUrls = @{
@@ -76,6 +81,7 @@ flutter build web --release --no-wasm-dry-run --no-web-resources-cdn `
     "--dart-define=FEEDBACK_API_URL=$feedbackApiUrl" `
     "--dart-define=RULES_INDEX_API_URL=$rulesIndexApiUrl" `
     "--dart-define=KARTEN_KACHELN=https://heldensync-karten.web.app" `
+    "--dart-define=ACCOUNT_DELETION_API_URL=$accountDeletionApiUrl" `
     "--dart-define=FIREBASE_APP_CHECK_SITE_KEY=$AppCheckSiteKey" `
     "--dart-define=LEGAL_RESPONSIBLE_NAME=$LegalResponsibleName" `
     "--dart-define=LEGAL_STREET_ADDRESS=$LegalStreetAddress" `
