@@ -88,6 +88,11 @@ test("supports allowed preflight and maps cleanup failures without details", asy
     headers: { origin: "https://heldensync-test.web.app" },
   }, preflight);
   assert.equal(preflight.statusCode, 204);
+  // Every header the web client sends; a missing one makes browsers drop the POST.
+  assert.equal(
+    preflight.headers["access-control-allow-headers"],
+    "Authorization, Content-Type, X-Firebase-AppCheck",
+  );
 
   const failure = new FakeResponse();
   await api({

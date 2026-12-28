@@ -49,7 +49,7 @@ export function createAccountDeletionApi(
       response.set("Access-Control-Allow-Methods", "POST, OPTIONS");
       response.set(
         "Access-Control-Allow-Headers",
-        "Authorization, X-Firebase-AppCheck",
+        "Authorization, Content-Type, X-Firebase-AppCheck",
       );
       return response.status(204).send();
     }
@@ -96,7 +96,12 @@ export function createAccountDeletionApi(
     try {
       await dependencies.deleteAccount(identity);
       return response.status(204).send();
-    } catch {
+    } catch (caught) {
+      // Code only: messages can contain document paths with the UID.
+      console.error(
+        "Account deletion failed",
+        (caught as { code?: unknown } | null)?.code ?? "unknown",
+      );
       return error(response, 503, "DELETE_FAILED");
     }
   };
