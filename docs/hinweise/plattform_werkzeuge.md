@@ -55,7 +55,7 @@ Ausgelagert aus der früheren `CLAUDE.md` (Stand 16.10.2026), Wortlaut unveränd
   (`assets/wasm/` im Package), keine fertige `.wasm`. Bei einem Versionswechsel
   von `sqlite3` den SHA-256-Digest von `web/sqlite3.wasm` mit dem passenden
   GitHub-Release von github.com/simolus3/sqlite3.dart abgleichen. Der Tag
-  lautet `sqlite3-<version>`, aktuell `sqlite3-3.9.3`. Die Datei bei
+  lautet `sqlite3-<version>`, aktuell `sqlite3-3.9.4`. Die Datei bei
   abweichendem Digest durch das Release-Asset ersetzen. Der Abgleich ist auch
   nötig, wenn nur `pubspec.lock` die aufgelöste Version anhebt (so blieb vom
   16. bis 23.11.2026 die Datei von

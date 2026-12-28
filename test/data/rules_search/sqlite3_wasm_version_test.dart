@@ -15,6 +15,7 @@ import 'package:pointycastle/digests/sha256.dart';
 const Map<String, String> _wasmSha256JeVersion = <String, String>{
   '3.9.1': 'e7451780e78c56ff864fe9317a0fbcd6aeb2e8de3beba7f5efd963202f7ec3d9',
   '3.9.3': 'e7451780e78c56ff864fe9317a0fbcd6aeb2e8de3beba7f5efd963202f7ec3d9',
+  '3.9.4': 'fec1762150ee9d59a31c164b3b045fdf03f21e11420cb23c6ab174170e7918ca',
 };
 
 /// Liest die aufgelöste Version von `sqlite3` aus `pubspec.lock`.
