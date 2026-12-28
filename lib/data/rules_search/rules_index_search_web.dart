@@ -132,7 +132,11 @@ void _disableWalMode(Uint8List bytes) {
 }
 
 Future<WasmSqlite3> _ensureSqlite() {
-  return _sqlite3Future ??= WasmSqlite3.loadFromUrl(Uri.parse('sqlite3.wasm'));
+  // Hosting liefert *.wasm als `immutable`: Nur eine neue Adresse holt nach
+  // einem Versionswechsel die neue Datei statt der im Browser gecachten.
+  return _sqlite3Future ??= WasmSqlite3.loadFromUrl(
+    Uri.parse('sqlite3.wasm?v=3.9.4'),
+  );
 }
 
 Future<IndexedDbFileSystem> _ensureFileSystem() {

@@ -63,7 +63,9 @@ Ausgelagert aus der früheren `CLAUDE.md` (Stand 16.10.2026), Wortlaut unveränd
   faellt **nicht** beim Kompilieren auf, sondern erst zur Laufzeit im Browser;
   `test/data/rules_search/sqlite3_wasm_version_test.dart` vergleicht deshalb
   die aufgeloeste Version mit dem SHA-256 der Datei (Digest je Version dort
-  eintragen).
+  eintragen). Das Hosting liefert `*.wasm` als `immutable`; deshalb traegt die
+  Ladeadresse in `rules_index_search_web.dart` die Version (`?v=`), die bei
+  jedem Wechsel mitzuziehen ist (prueft derselbe Test).
 - Die nativen SQLite-Bibliotheken fuer Desktop und Mobile liefert seit
   `sqlite3` 3.x dessen eigener Build-Hook, der SQLite direkt mit der App
   buendelt (unter Windows erscheint es als `sqlite3.dll` im Release-Ordner).

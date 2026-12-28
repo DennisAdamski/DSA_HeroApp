@@ -65,5 +65,12 @@ void main() {
       erwartet,
       reason: 'web/sqlite3.wasm stammt nicht aus dem Release sqlite3-$version.',
     );
+
+    expect(
+      File('lib/data/rules_search/rules_index_search_web.dart')
+          .readAsStringSync(),
+      contains("'sqlite3.wasm?v=$version'"),
+      reason: 'Ohne neue Adresse behalten Browser die alte, gecachte Datei.',
+    );
   });
 }
