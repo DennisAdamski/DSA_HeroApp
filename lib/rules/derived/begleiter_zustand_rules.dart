@@ -43,10 +43,10 @@ enum BegleiterPool {
       this == BegleiterPool.lep ? kBegleiterLepUntergrenze : 0;
 }
 
-/// Höchstzahl der Wunden, die der freie Wundzähler eines Begleiters anzeigt.
+/// Höchstzahl der Wunden, die der Wundzähler eines Begleiters anzeigt.
 ///
-/// Eine Grenze der App, keine Regel: Wundschwelle, Zonen und Folgen für Tiere
-/// sind nicht modelliert, der Zähler ist eine Merkhilfe.
+/// Eine Grenze der App, keine Regel; Schwelle und Folgen der Wunden stehen in
+/// `begleiter_schaden_rules.dart`.
 const int kBegleiterWundenMax = 9;
 
 /// Wirksames Maximum des Pools [pool] von [c]; 0, wenn keines hinterlegt ist.

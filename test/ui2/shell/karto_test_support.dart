@@ -260,6 +260,16 @@ class TestBestand implements KartoBestandsAdapter {
   }
 
   @override
+  Future<void> begleiterSchaden({
+    required BuildContext context,
+    required WidgetRef ref,
+    required String heroId,
+    required String begleiterId,
+  }) async {
+    aufrufe.add('begleiterSchaden:$heroId:$begleiterId');
+  }
+
+  @override
   Future<void> reittierProbe({
     required BuildContext context,
     required WidgetRef ref,

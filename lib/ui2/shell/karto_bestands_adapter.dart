@@ -216,14 +216,24 @@ abstract interface class KartoBestandsAdapter {
 
   /// Ändert den Wundzähler des Begleiters [begleiterId] um [schritt].
   ///
-  /// Reine Merkhilfe ohne Regelwirkung; gerechnet wird im Bestand auf dem
-  /// gespeicherten Wert. Wie [begleiterWertAendern] ohne Re-Entrancy-Guard.
+  /// Gerechnet wird im Bestand auf dem gespeicherten Wert. Wie [begleiterWertAendern] ohne Re-Entrancy-Guard.
   Future<void> begleiterWundenAendern({
     required BuildContext context,
     required WidgetRef ref,
     required String heroId,
     required String begleiterId,
     required int schritt,
+  });
+
+  /// Öffnet „Schaden erhalten“ für den Begleiter [begleiterId].
+  ///
+  /// Der Bestandsdialog bucht LeP, Wunden und Protokoll in einem Schritt auf
+  /// den gespeicherten Zustand.
+  Future<void> begleiterSchaden({
+    required BuildContext context,
+    required WidgetRef ref,
+    required String heroId,
+    required String begleiterId,
   });
 
   /// Würfelt eine Probe für das Reittier [begleiterId] und protokolliert sie.

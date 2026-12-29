@@ -9915,7 +9915,7 @@
     "test/rules/reittier_probe_rules_test.dart": {
       "kind": "product_contract",
       "status": "verified",
-      "summary": "Sichert die Reittierproben der Spielansicht (Reittiere P2) ab: Die Reiten-Probe des Helden uebernimmt den Stufenmodifikator des Reittiers als situative Erschwernis (erprobt erleichtert, als Kampfzeile mit Zuschlaegen fuer laendlich ausgebildete Tiere, geschultes Kampfpferd im Kampf staerker erleichtert, Magierpferd fuer Zauberkundige), nennt im Regelhinweis die Bestandteile und laesst sich nicht ueber die Probensuche ohne Modifikator wiederholen; ohne erfasste Ausbildung gilt kein Modifikator, ohne gefuehrtes Talent oder Katalogeintrag gibt es einen Hinweis. Die LO-Probe wuerfelt 1W20 auf die wirksame Loyalitaet inklusive Ausbildung. Nur Reittiere bieten die Proben an.",
+      "summary": "Sichert die Reittierproben der Spielansicht (Reittiere P2) ab: Die Reiten-Probe des Helden uebernimmt den Stufenmodifikator des Reittiers als situative Erschwernis (erprobt erleichtert, als Kampfzeile mit Zuschlaegen fuer laendlich ausgebildete Tiere, geschultes Kampfpferd im Kampf staerker erleichtert, Magierpferd fuer Zauberkundige), nennt im Regelhinweis die Bestandteile und laesst sich nicht ueber die Probensuche ohne Modifikator wiederholen; ohne erfasste Ausbildung gilt kein Modifikator, ohne gefuehrtes Talent oder Katalogeintrag gibt es einen Hinweis. Die LO-Probe wuerfelt 1W20 auf die wirksame Loyalitaet inklusive Ausbildung. Nur Reittiere bieten die Proben an. Im Kampf erschwert jede Wunde des Reittiers die Reiten-Probe um 3 (WdS S. 102, Chunk 7098).",
       "rationale": "Datei und lib/rules/derived/reittier_probe_rules.dart vollstaendig gelesen. Die Stufenmodifikatoren (erprobt -1, geschult -2, Kampfpferd im Kampf -3, laendlich im Kampf +3, Magierpferd -1) und LO +4 des leichten Streitrosses stammen aus ZBA S. 35 und der Variantentabelle und sind in test/rules/reittier_ausbildung_rules_test.dart sowie dem Katalogtest verifiziert; hier wird nur geprueft, dass sie mit dem App-Vorzeichen (Erschwernis wird negativer Modifikator) in den Probenrequest gelangen. Wann eine LO-Probe faellig ist und was ein Misslingen bedeutet, ist nicht Teil der App (Meisterentscheid, vgl. WdZ S. 124 fuer Vertraute); die Probe ist eine Wuerfelhilfe.",
       "sources": []
     },
@@ -13597,6 +13597,32 @@
       "summary": "Sichert die Darstellungsgrundlage der Zauberkachel am Spieltisch: nur Zauber mit ZfW erscheinen, ZfW* ist ZfW plus Modifikator (12 + 2 = 14), Suche, Merkmalsfilter und Sortierung (Name, ZfW*, Richtung), eindeutige Merkmalsliste, Verfügbarkeit der Kachel (aktivierte Magie oder ein Zauber mit ZfW) und die Kopfdaten (Tradition, Leiteigenschaft mit Vorrang des manuellen Feldes, Merkmalskenntnisse). 12 Tests.",
       "rationale": "Alle Tests gelesen. Die Kataloge sind erfundene Testzauber; ZfW* nutzt die bestehende Herleitung (ZfW + Modifikator) und die Leiteigenschaft die vorhandene Traditionsauflösung. Neu sind nur Filter-, Sortier- und Verfügbarkeitsentscheidungen der Oberfläche, also eine Produktvertragsaussage ohne neue DSA-Regelbehauptung; daher keine MCP-Suche nötig.",
       "sources": []
+    },
+    "test/rules/begleiter_schaden_rules_test.dart": {
+      "kind": "official",
+      "status": "verified",
+      "summary": "Schaden am Begleiter: Wunde bei mehr SP als KO, bei Gezieltem Stich und Geschossen mit * bei mehr als KO/2, ohne KO bei mehr als 1/3 der LeP bzw. mehr TP als 1/5 der LeP; je Wunde AT, PA und INI -2; LeP unter der Hälfte AT/PA -1, unter einem Drittel -2 und Flucht; Tod bei 0 LeP. Buchung und Rücknahme vom gespeicherten Wert ohne Änderung am Helden, Abzug als vorbelegter Modifikator von AT und PA.",
+      "rationale": "Schwellen und Folgen entsprechen ZBA S. 11. WdS S. 113 verweist für Tiere dagegen auf die herkömmlichen Wundregeln (Schwelle KO/2); die tierspezifische Regel der ZBA hat Vorrang, die Wundzahl bleibt im Dialog änderbar. KO/2 wird aufgerundet (WdH S. 6, im Audit belegt). Speicher- und Vorbelegungsverhalten sind Produktverträge.",
+      "sources": [
+        {
+          "title": "Zoo Botanica Aventurica (3. Auflage, 2011)",
+          "pages": "11",
+          "mcpChunks": [
+            7898
+          ],
+          "checkedOn": "2026-12-29"
+        },
+        {
+          "title": "Wege des Schwerts",
+          "pages": "113-114",
+          "mcpChunks": [
+            7122,
+            7123,
+            7124
+          ],
+          "checkedOn": "2026-12-29"
+        }
+      ]
     }
   }
 }

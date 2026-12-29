@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:dsa_heldenverwaltung/domain/begleiter_zustand.dart';
 import 'package:dsa_heldenverwaltung/domain/hero_companion.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/begleiter_kampfprofil_rules.dart';
+import 'package:dsa_heldenverwaltung/rules/derived/begleiter_schaden_rules.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/begleiter_zustand_rules.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/modifier_fragment_text.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/reittier_ausbildung_anzeige_rules.dart';
@@ -53,6 +54,7 @@ class KartoBegleiterAbschnitt extends StatelessWidget {
     required this.onVertrautenAktionen,
     this.onReittierProbe,
     this.onWunden,
+    this.onSchaden,
   });
 
   /// Begleiter des Helden in gespeicherter Reihenfolge.
@@ -75,6 +77,10 @@ class KartoBegleiterAbschnitt extends StatelessWidget {
   /// entfällt die Wundzeile.
   final KartoBegleiterWunden? onWunden;
 
+  /// Öffnet „Schaden erhalten“ für einen Begleiter mit LeP; ohne Rückruf
+  /// entfällt der Knopf.
+  final void Function(HeroCompanion begleiter)? onSchaden;
+
   /// Schmalste Karte, ab der mehrere Begleiter in einer weiten Kachel
   /// nebeneinander stehen.
   static const double kartenbreiteMin = 320;
@@ -90,6 +96,7 @@ class KartoBegleiterAbschnitt extends StatelessWidget {
       onVertrautenAktionen: onVertrautenAktionen,
       onReittierProbe: onReittierProbe,
       onWunden: onWunden,
+      onSchaden: onSchaden,
       mitKampf: weit,
     );
     return KartoAbschnitt(
@@ -144,6 +151,7 @@ class _Karte extends StatelessWidget {
     required this.onVertrautenAktionen,
     required this.onReittierProbe,
     required this.onWunden,
+    required this.onSchaden,
     required this.mitKampf,
   });
 
@@ -153,6 +161,7 @@ class _Karte extends StatelessWidget {
   final void Function(HeroCompanion vertrauter) onVertrautenAktionen;
   final KartoReittierProbe? onReittierProbe;
   final KartoBegleiterWunden? onWunden;
+  final void Function(HeroCompanion begleiter)? onSchaden;
 
   /// Ob die Kampfwerte der Karte mit angezeigt werden (weite Kachel).
   final bool mitKampf;
@@ -207,6 +216,21 @@ class _Karte extends StatelessWidget {
           schluessel: 'karto-begleiter-${begleiter.id}-wunden',
           wunden: begleiterWunden(zustand),
           onSchritt: (schritt) => onWunden!(begleiter, schritt),
+        ),
+      if (begleiterAbzuege(begleiter, zustand).text case final text?)
+        Text(
+          text,
+          key: ValueKey<String>('karto-begleiter-${begleiter.id}-abzuege'),
+          style: texte.bodySmall?.copyWith(color: karto.siegel),
+        ),
+      if (onSchaden != null && pools.contains(BegleiterPool.lep))
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton(
+            key: ValueKey<String>('karto-begleiter-${begleiter.id}-schaden'),
+            onPressed: () => onSchaden!(begleiter),
+            child: const Text('Schaden erhalten'),
+          ),
         ),
       if (onReittierProbe != null && reittierHatProben(begleiter))
         Padding(
@@ -459,7 +483,7 @@ class _PoolZeile extends StatelessWidget {
   }
 }
 
-/// Freier Wundzähler eines Begleiters: − und +, ohne Regelwirkung.
+/// Wundzähler eines Begleiters: − und +.
 class _WundenZeile extends StatelessWidget {
   const _WundenZeile({
     required this.schluessel,

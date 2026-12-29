@@ -35,6 +35,7 @@ import 'package:uuid/uuid.dart';
 import 'package:dsa_heldenverwaltung/ui/screens/hero_begleiter_tab.dart'
     show zeigeVertrautenAktionen;
 import 'package:dsa_heldenverwaltung/ui/screens/shared/active_spell_effects_dialog.dart';
+import 'package:dsa_heldenverwaltung/ui/screens/shared/begleiter_schaden_dialog.dart';
 import 'package:dsa_heldenverwaltung/ui/screens/shared/begleiter_zustand_aendern.dart';
 import 'package:dsa_heldenverwaltung/ui/screens/shared/spell_instance_aktionen.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/spell_effect_event_rules.dart';
@@ -707,6 +708,30 @@ class KartoBestandsAdapterImpl
     );
   }
 
+  /// Öffnet den Schadensdialog des Begleiters unter dem kompatiblen Theme.
+  @override
+  Future<void> begleiterSchaden({
+    required BuildContext context,
+    required WidgetRef ref,
+    required String heroId,
+    required String begleiterId,
+  }) async {
+    final begleiter = ref
+        .read(heroByIdProvider(heroId))
+        ?.companions
+        .where((c) => c.id == begleiterId)
+        .firstOrNull;
+    if (begleiter == null) return;
+    await _withKartoCompatContext(
+      context,
+      (themedContext) => zeigeBegleiterSchaden(
+        context: themedContext,
+        heroId: heroId,
+        begleiter: begleiter,
+      ),
+    );
+  }
+
   /// Würfelt die Reittierprobe über den Probendialog und das Würfelprotokoll.
   ///
   /// Reiten trägt den Stufenmodifikator des Reittiers, LO die wirksame
@@ -739,6 +764,9 @@ class KartoBestandsAdapterImpl
           talente: katalog.talents,
           reittier: begleiter,
           imKampf: art == ReittierProbeArt.reitenImKampf,
+          wunden: begleiterWunden(
+            snapshot.state.begleiterZustaende[begleiterId],
+          ),
           reiterIstZauberer: detectMagicStatus(held, katalog) != null,
           epicAdvantagesActive: ref.read(
             heroEpicAdvantagesActiveProvider(heroId),

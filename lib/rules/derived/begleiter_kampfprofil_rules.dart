@@ -107,8 +107,8 @@ class BegleiterKampfprofil {
 /// Hinweis zum Aurapanzer eines Vertrauten, oder `null` ohne ihn.
 ///
 /// RS in Höhe der natürlichen MR gegen magischen Schaden (Wege der Zauberei
-/// S. 32); die Wirkung rechnet die App nicht, weil das Gefecht Schaden an
-/// Begleitern und seine Art nicht kennt.
+/// S. 32). Ob ein Treffer magisch ist, weiß nur der Tisch: Der Schadensdialog
+/// zeigt den Hinweis neben dem änderbaren RS.
 String? begleiterAurapanzerText(BegleiterKampfprofil p) {
   if (!p.hatAurapanzer) return null;
   final mr = p.mr;
@@ -120,8 +120,8 @@ String? begleiterAurapanzerText(BegleiterKampfprofil p) {
 
 /// Leitet das Kampfprofil eines Begleiters ab, wie es der Begleiter-Tab zeigt.
 ///
-/// LeP/AuP/AsP sind Maximalwerte; einen laufenden Stand führt die App für
-/// Begleiter nicht (Gefecht: nur ansehen). INI, Angriffe und
+/// LeP/AuP/AsP sind Maximalwerte; der laufende Stand steht im
+/// `BegleiterZustand`. INI, Angriffe und
 /// Geschwindigkeiten enthalten bei Reittieren die Ausbildung.
 BegleiterKampfprofil begleiterKampfprofil(HeroCompanion c) {
   final ruestung = c.ruestungsTeile.where((p) => p.isActive).toList();

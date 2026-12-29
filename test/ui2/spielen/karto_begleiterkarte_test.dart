@@ -176,6 +176,32 @@ void main() {
     expect(bestand.aufrufe, ['vertrautenAktionen:hexe:mira']);
   });
 
+  testWidgets('Schaden öffnet den Dialog, Folgen stehen auf der Karte', (
+    tester,
+  ) async {
+    final bestand = await zeige(
+      tester,
+      begleiter: const [
+        mira,
+        HeroCompanion(id: 'geist', name: 'Ohne LeP'),
+      ],
+      werte: const {'mira': BegleiterZustand(currentLep: 11, wunden: 1)},
+    );
+    expect(
+      find.text('AT/PA −3 · INI −2 (1 Wunde, LeP unter der Hälfte)'),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('karto-begleiter-geist-schaden')),
+      findsNothing,
+    );
+    final knopf = find.byKey(const ValueKey('karto-begleiter-mira-schaden'));
+    await tester.ensureVisible(knopf);
+    await tester.tap(knopf);
+    await tester.pumpAndSettle();
+    expect(bestand.aufrufe, ['begleiterSchaden:hexe:mira']);
+  });
+
   group('Wundzähler', () {
     Finder w(String begleiter, String teil) =>
         find.byKey(ValueKey<String>('karto-begleiter-$begleiter-wunden-$teil'));

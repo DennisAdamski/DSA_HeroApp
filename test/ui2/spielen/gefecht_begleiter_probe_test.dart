@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:dsa_heldenverwaltung/domain/begleiter_zustand.dart';
 import 'package:dsa_heldenverwaltung/domain/hero_companion.dart';
 import 'package:dsa_heldenverwaltung/domain/probe_engine.dart';
 import 'package:dsa_heldenverwaltung/ui2/gefecht/gefecht_begleiter.dart';
@@ -34,6 +35,8 @@ void main() {
     double skalierung = 1,
     double breite = 390,
     HeroCompanion begleiter = kater,
+    Map<String, BegleiterZustand> zustaende = const {},
+    void Function(HeroCompanion)? onSchaden,
   }) async {
     final anfragen = <ResolvedProbeRequest>[];
     tester.view.devicePixelRatio = 1;
@@ -56,6 +59,8 @@ void main() {
             child: GefechtBegleiter(
               begleiter: [begleiter],
               gesperrt: gesperrt,
+              zustaende: zustaende,
+              onSchaden: onSchaden,
               onProbe: mitProbe
                   ? (request) async {
                       anfragen.add(request);
@@ -136,6 +141,29 @@ void main() {
       );
     },
   );
+
+  testWidgets('Wunden belegen AT vor, Schaden meldet den Begleiter', (
+    tester,
+  ) async {
+    final gemeldet = <String>[];
+    final anfragen = await zeige(
+      tester,
+      begleiter: kater.copyWith(maxLep: 15),
+      zustaende: const {'kater': BegleiterZustand(wunden: 1)},
+      onSchaden: (c) => gemeldet.add(c.id),
+    );
+    expect(
+      find.byKey(const ValueKey('gefecht-begleiter-kater-abzuege')),
+      findsOneWidget,
+    );
+    await tester.tap(
+      find.byKey(const ValueKey('gefecht-begleiter-kater-schaden')),
+    );
+    await tester.tap(knopf(0, 'at'));
+    await tester.pumpAndSettle();
+    expect(gemeldet, ['kater']);
+    expect(anfragen.single.initialSituationalModifier, -2);
+  });
 
   testWidgets('gesperrt würfeln die Knöpfe nicht', (tester) async {
     final anfragen = await zeige(tester, gesperrt: true);

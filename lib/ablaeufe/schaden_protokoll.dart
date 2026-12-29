@@ -1,6 +1,7 @@
 import 'package:dsa_heldenverwaltung/domain/dice_log_entry.dart';
 import 'package:dsa_heldenverwaltung/domain/probe_engine.dart';
 import 'package:dsa_heldenverwaltung/domain/wund_zustand.dart';
+import 'package:dsa_heldenverwaltung/rules/derived/begleiter_schaden_rules.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/modifier_fragment_text.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/schaden_ruecknahme_rules.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/schaden_rules.dart';
@@ -62,6 +63,27 @@ DiceLogEntry baueSchadensProtokoll({
   );
 }
 
+/// Baut den Protokolleintrag für Schaden am Begleiter [name].
+///
+/// [buchungId] verbindet den Eintrag mit seiner zurücknehmbaren Buchung.
+DiceLogEntry baueBegleiterSchadensProtokoll({
+  required String name,
+  required BegleiterSchaden schaden,
+  required DateTime zeitpunkt,
+  required String buchungId,
+}) => diceLogEntryFromRoll(
+  title: '$schadenProtokollTitel: $name',
+  subtitle: [
+    'TP ${schaden.tp} − RS ${schaden.rs} = ${schaden.sp} SP',
+    if (schaden.wunden > 0) wundenText(schaden.wunden),
+  ].join(' · '),
+  diceValues: const <int>[],
+  type: ProbeType.damage,
+  total: schaden.sp,
+  timestamp: zeitpunkt,
+  buchungId: buchungId,
+);
+
 /// Baut den Würfelprotokolleintrag einer Rücknahme (ARCH-06).
 ///
 /// Nennt, was zurückkam und was nicht mehr umkehrbar war; `total` sind die
@@ -81,6 +103,10 @@ DiceLogEntry baueRuecknahmeProtokoll({
     final wunden = wundenText(plan.wundenEntfernt);
     teile.add('$wunden ${wundZoneLabel[zone]} entfernt');
   }
+  final begleiter = plan.begleiter;
+  if (begleiter != null && plan.wundenEntfernt > 0) {
+    teile.add('${wundenText(plan.wundenEntfernt)} entfernt');
+  }
   if (plan.wundenNichtMehrVorhanden > 0) {
     teile.add('${plan.wundenNichtMehrVorhanden} bereits geheilt');
   }
@@ -91,7 +117,9 @@ DiceLogEntry baueRuecknahmeProtokoll({
     teile.add('INI +${plan.kopfIniMalusMinus}');
   }
   return diceLogEntryFromRoll(
-    title: schadenRuecknahmeProtokollTitel,
+    title: begleiter == null
+        ? schadenRuecknahmeProtokollTitel
+        : '$schadenRuecknahmeProtokollTitel: ${begleiter.name}',
     subtitle: teile.join(' · '),
     diceValues: const <int>[],
     type: ProbeType.damage,

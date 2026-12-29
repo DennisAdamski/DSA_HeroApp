@@ -12,7 +12,7 @@ Belege kommen aus dem dsa-rules MCP. Vorbild ist das Reittier-Paket
 |---|---|---|
 | V1 Grundlage | Artenkatalog, Bindung mit AP-Buchung bei der Hexe, AP-Anteil und Übertragung, Steigerung nach WdZ, Zauber je Art, ZBA-Ausbildung | umgesetzt |
 | V2 Spielansicht | laufende LeP/AsP/AuP je Begleiter im `HeroState` (gemeinsam mit Reittier-P2), Regeneration, Vereinigung, Vertrautenzauber würfeln | umgesetzt |
-| V3 Gefecht | Vertraute als handelnde Begleiter, magische Angriffe, besondere Kampfregeln, Schaden in die Laufzeitwerte | **V3a umgesetzt (18.11.2026): AT-, PA- und TP-Würfelhilfen je Begleiterangriff, Hinweis „Angriffe gelten als magisch“**; offen: V3b Schaden an Begleiter buchen, V3c Initiative und Aktionen pro Runde, strukturierte Kampfregeln, Aurapanzer-Wirkung |
+| V3 Gefecht | Vertraute als handelnde Begleiter, magische Angriffe, besondere Kampfregeln, Schaden in die Laufzeitwerte | **V3a umgesetzt (18.11.2026): AT-, PA- und TP-Würfelhilfen je Begleiterangriff, Hinweis „Angriffe gelten als magisch“**; **V3b umgesetzt (29.12.2026): Schaden an Begleitern buchen, Folgen von Wunden und niedrigen LeP**; offen: V3c Initiative und Aktionen pro Runde, strukturierte Kampfregeln, Aurapanzer-Wirkung |
 
 ## Entscheidungen (Nutzer, 8. Oktober 2026)
 
@@ -330,9 +330,8 @@ Abgedeckt durch `test/ui/begleiter/vertrauten_spiel_test.dart`,
 - Die Rücknahme eines Abenteuers, das vor dem Einrichten des AP-Anteils
   gebucht wurde, zieht dem Vertrauten nichts ab, weil der Zähler bei 0
   stehen bleibt.
-- Wunden der Begleiter sind seit Reittiere P2b nur ein freier Zähler
-  (`BegleiterZustand.wunden`) ohne Zonen und Regelwirkung; Schaden an Begleitern
-  wird von Hand über die Schrittknöpfe gebucht (V3b).
+- Wunden der Begleiter haben keine Trefferzonen; der GS-Abzug je Wunde ist
+  Meisterentscheid und wird nicht gerechnet.
 - Die LO-Probe (Gefahr) und die KL-Probe sind Würfelhilfen; die Folgen
   (Loyalitätsänderung) entscheidet der Meister, die App bucht sie nicht.
 - Der „Göttliche Begleiter“ (Hausregel Erweiterung S. 17) bekommt AP wie ein
@@ -348,7 +347,7 @@ Ausbildung); Zu- und Abschläge stellt der Spieler im Probendialog ein. Der
 Aufruf geht über `KartoGefechtsAdapter.gefechtsProbe` und das Würfelprotokoll des
 Helden. Regeln: `lib/rules/derived/begleiter_gefecht_probe_rules.dart`.
 
-**Bewusst nicht gebaut (V3b/V3c):** Es gibt keinen Schreibweg, keine Aktionsmarken
+**Bewusst nicht gebaut (V3c):** Es gibt keine Aktionsmarken
 pro Runde, keine Initiative des Begleiters und keine Buchung am Gegner; den
 Treffer überträgt der Spieler über den Gegnerdialog. Das Profil zeigt zusätzlich
 (reiner Text, **ohne Regelwirkung**): den Hinweis „Angriffe gelten als magisch und
@@ -356,15 +355,34 @@ können auch dämonische Wesenheiten verletzen“ (WdZ S. 125), die Kampfregeln 
 gebundenen Vertrautenart aus dem Katalog (WdZ S. 124, `kampfregeln`) und bei
 vorhandenem Aurapanzer „RS in Höhe der MR gegen magischen Schaden“ (Wege der
 Zauberei S. 32; nicht gegen elementare Sekundärschäden und körperliche Angriffe
-von Dämonen). Rechnen kann die App Aurapanzer und Kampfregeln erst, wenn Schaden an
-Begleitern samt Schadensart gebucht wird. **Schaden an einen Begleiter**
-zu buchen (V3b) braucht einen eigenen Ablauf mit Vorgangs-ID und Protokoll in
-einem Dokument sowie Regeln zur Schadensart; Gegner-Angriffe auf Begleiter kennt
-das Gefecht nicht. Geklärt (18.11.2026, WdZ S. 124 per dsa-rules MCP): Die
+von Dämonen). Gegner-Angriffe auf Begleiter kennt das Gefecht nicht. Geklärt (18.11.2026, WdZ S. 124 per dsa-rules MCP): Die
 Vertrautentabelle führt für Katze und Wildkatze nur **eine** Angriffszeile
 (Katze AT 11, PA 11, TP 1W6); die Kampfregel „Doppelangriff (Prankenhieb und
 Biss)“ nennt den Biss ohne eigene Werte. Der Katalog stimmt mit dem Buch überein,
 einen zweiten Angriff legt der Spieler bei Bedarf selbst an.
+
+## V3b: Schaden an Begleitern (29.12.2026)
+
+„Schaden erhalten“ steht im Gefecht im Profil des Begleiters und auf seiner Karte in
+der Spielansicht, für alle Begleitertypen mit eingetragenen LeP. Der Dialog
+(`zeigeBegleiterSchaden`, Adaptermethode `begleiterSchaden`) nimmt TP und den
+vorbelegten, änderbaren RS, schlägt die Wunde vor und zeigt LeP und Folgen vorab.
+LeP, Wunden und Protokolleintrag landen in einem Zustandsdokument
+(`aendereZustandMitMeldung`); ein Speicherfehler lässt den Dialog offen.
+Regeln: `lib/rules/derived/begleiter_schaden_rules.dart`.
+
+- **Wunde** (ZBA S. 11): mehr SP als KO; bei Gezieltem Stich und Geschossen mit *
+  mehr als KO/2; ohne KO mehr als 1/3 der LeP bzw. mehr TP als 1/5 der LeP.
+  WdS S. 113 verweist stattdessen auf die üblichen Wundregeln (Schwelle KO/2); die
+  tierspezifische ZBA-Regel ist die Vorgabe, die Wundzahl bleibt änderbar.
+- **Folgen:** je Wunde AT, PA und INI −2; LeP unter der Hälfte AT/PA −1, unter einem
+  Drittel −2 und Fluchtneigung; bei 0 LeP stirbt das Tier. AT und PA bekommen den
+  Abzug als vorbelegten Modifikator im Probendialog.
+- **Rücknahme** am Protokolleintrag wie beim Helden (`SchadenZuruecknehmen`). Die
+  Buchung hat die eigene Art `begleiterSchaden` mit `begleiterId`: Ältere
+  App-Versionen lesen sie als unbekannt und bieten keine Rücknahme an, statt die LeP
+  dem Helden gutzuschreiben. LeP kommen höchstens bis zum Maximum zurück.
+- **Aurapanzer:** nur als Hinweis neben dem RS-Feld, die Schadensart kennt der Tisch.
 
 ## Regelquellen
 

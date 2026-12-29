@@ -35,7 +35,7 @@ HeroState _bucheTreffer(
 }
 
 SchadensRuecknahmePlan _plan(HeroState zustand, [String id = 'treffer']) {
-  final pruefung = planeSchadensRuecknahme(zustand, id);
+  final pruefung = planeSchadensRuecknahme(zustand, id, begleiter: const []);
   expect(pruefung, isA<RuecknahmeMoeglich>());
   return (pruefung as RuecknahmeMoeglich).plan;
 }
@@ -306,7 +306,7 @@ void main() {
       final zurueck = _nimmZurueck(getroffen);
 
       expect(
-        planeSchadensRuecknahme(zurueck, 'treffer'),
+        planeSchadensRuecknahme(zurueck, 'treffer', begleiter: const []),
         isA<RuecknahmeUnmoeglich>().having(
           (u) => u.hindernis,
           'hindernis',
@@ -323,7 +323,7 @@ void main() {
       final zurueck = _nimmZurueck(getroffen);
 
       expect(
-        planeSchadensRuecknahme(zurueck, 'gegen-treffer'),
+        planeSchadensRuecknahme(zurueck, 'gegen-treffer', begleiter: const []),
         isA<RuecknahmeUnmoeglich>().having(
           (u) => u.hindernis,
           'hindernis',
@@ -340,7 +340,7 @@ void main() {
       'eine unbekannte oder verdrängte Buchung ist nicht mehr verfügbar',
       () {
         expect(
-          planeSchadensRuecknahme(getroffen, 'fehlt'),
+          planeSchadensRuecknahme(getroffen, 'fehlt', begleiter: const []),
           isA<RuecknahmeUnmoeglich>().having(
             (u) => u.hindernis,
             'hindernis',
@@ -386,7 +386,7 @@ void main() {
         SchadensBuchungsStatus.keine,
       );
       expect(
-        planeSchadensRuecknahme(zustand, 'fremd'),
+        planeSchadensRuecknahme(zustand, 'fremd', begleiter: const []),
         isA<RuecknahmeUnmoeglich>(),
       );
     });

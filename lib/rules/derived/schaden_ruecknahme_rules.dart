@@ -1,8 +1,11 @@
 import 'dart:math' as math;
 
+import 'package:dsa_heldenverwaltung/domain/hero_companion.dart';
 import 'package:dsa_heldenverwaltung/domain/hero_state.dart';
 import 'package:dsa_heldenverwaltung/domain/wund_zustand.dart';
 import 'package:dsa_heldenverwaltung/domain/zustands_buchung.dart';
+import 'package:dsa_heldenverwaltung/rules/derived/begleiter_schaden_rules.dart';
+import 'package:dsa_heldenverwaltung/rules/derived/begleiter_zustand_rules.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/ressourcen_aenderung_rules.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/schaden_rules.dart';
 
@@ -33,6 +36,31 @@ ZustandsBuchung schadensBuchungAus({
   );
 }
 
+/// Bucht [schaden] am Begleiter [c] samt [ZustandsBuchung] mit der ID [id].
+///
+/// Die Deltas sind wie bei [schadensBuchungAus] die echten Differenzen.
+HeroState bucheBegleiterSchaden(
+  HeroState vorher,
+  HeroCompanion c,
+  BegleiterSchaden schaden, {
+  required String id,
+  required DateTime zeitpunkt,
+}) {
+  final nachher = wendeBegleiterSchadenAn(vorher, c, schaden);
+  int lep(HeroState s) => begleiterAktuellerPool(c, s, BegleiterPool.lep);
+  int wunden(HeroState s) => begleiterWunden(s.begleiterZustaende[c.id]);
+  return nachher.withBuchung(
+    ZustandsBuchung(
+      id: id,
+      art: ZustandsBuchungsArt.begleiterSchaden,
+      zeitpunkt: zeitpunkt.toUtc(),
+      lepDelta: lep(nachher) - lep(vorher),
+      wundenDelta: wunden(nachher) - wunden(vorher),
+      begleiterId: c.id,
+    ),
+  );
+}
+
 /// Wo eine Schadensbuchung im Protokoll steht.
 enum SchadensBuchungsStatus {
   /// Kein Bezug zu einer zurücknehmbaren Schadensbuchung.
@@ -59,6 +87,9 @@ enum RuecknahmeHindernis {
 
   /// Die Buchung wurde bereits zurückgenommen.
   bereitsZurueckgenommen,
+
+  /// Der getroffene Begleiter gehört nicht mehr zum Helden.
+  begleiterFehlt,
 }
 
 /// Deutscher Text zu einem [RuecknahmeHindernis].
@@ -70,6 +101,8 @@ String ruecknahmeHindernisText(RuecknahmeHindernis hindernis) {
       'Nur ein erhaltener Schaden lässt sich zurücknehmen.',
     RuecknahmeHindernis.bereitsZurueckgenommen =>
       'Diese Buchung wurde bereits zurückgenommen.',
+    RuecknahmeHindernis.begleiterFehlt =>
+      'Der getroffene Begleiter gehört nicht mehr zum Helden.',
   };
 }
 
@@ -88,9 +121,11 @@ SchadensBuchungsStatus schadensBuchungsStatus(
   if (original.isEmpty) {
     return SchadensBuchungsStatus.nichtMehrVerfuegbar;
   }
-  return original.first.art == ZustandsBuchungsArt.schaden
-      ? SchadensBuchungsStatus.ruecknehmbar
-      : SchadensBuchungsStatus.keine;
+  return switch (original.first.art) {
+    ZustandsBuchungsArt.schaden ||
+    ZustandsBuchungsArt.begleiterSchaden => SchadensBuchungsStatus.ruecknehmbar,
+    _ => SchadensBuchungsStatus.keine,
+  };
 }
 
 /// Was eine Rücknahme am aktuellen Zustand ändert.
@@ -106,6 +141,7 @@ class SchadensRuecknahmePlan {
     required this.unterdrueckungEntfernt,
     required this.kopfIniMalusMinus,
     required this.zoneUnbekannt,
+    this.begleiter,
   });
 
   /// Die zurückgenommene Buchung.
@@ -134,6 +170,9 @@ class SchadensRuecknahmePlan {
 
   /// Die Zone stammt aus einer neueren App-Version; ihre Wunden bleiben.
   final bool zoneUnbekannt;
+
+  /// Getroffener Begleiter; `null`, wenn der Held selbst getroffen wurde.
+  final HeroCompanion? begleiter;
 }
 
 /// Ergebnis von [planeSchadensRuecknahme].
@@ -165,11 +204,14 @@ class RuecknahmeUnmoeglich extends SchadensRuecknahmePruefung {
 /// über das Maximum (Entscheidung ARCH-06). Wunden des Treffers werden
 /// entfernt, soweit die Zone noch so viele trägt; zuerst die unterdrückten,
 /// die zu diesem Treffer gehören. Der Kopf-INI-Malus sinkt um den Wurf des
-/// Treffers und entfällt mit der letzten Kopfwunde.
+/// Treffers und entfällt mit der letzten Kopfwunde. Ein Begleiter aus
+/// [begleiter] bekommt seine LeP höchstens bis zum Maximum zurück, weil
+/// darüber sein Zustand „voll“ endet.
 SchadensRuecknahmePruefung planeSchadensRuecknahme(
   HeroState zustand,
-  String buchungId,
-) {
+  String buchungId, {
+  required List<HeroCompanion> begleiter,
+}) {
   if (zustand.buchungen.any((b) => b.ruecknahmeVon == buchungId)) {
     return const RuecknahmeUnmoeglich(
       RuecknahmeHindernis.bereitsZurueckgenommen,
@@ -180,6 +222,9 @@ SchadensRuecknahmePruefung planeSchadensRuecknahme(
     return const RuecknahmeUnmoeglich(RuecknahmeHindernis.nichtGefunden);
   }
   final original = treffer.first;
+  if (original.art == ZustandsBuchungsArt.begleiterSchaden) {
+    return _planeBegleiter(zustand, original, begleiter);
+  }
   if (original.art != ZustandsBuchungsArt.schaden) {
     return const RuecknahmeUnmoeglich(RuecknahmeHindernis.keineSchadensbuchung);
   }
@@ -226,6 +271,39 @@ SchadensRuecknahmePruefung planeSchadensRuecknahme(
   );
 }
 
+SchadensRuecknahmePruefung _planeBegleiter(
+  HeroState zustand,
+  ZustandsBuchung original,
+  List<HeroCompanion> begleiter,
+) {
+  final c = begleiter.where((c) => c.id == original.begleiterId).firstOrNull;
+  if (c == null) {
+    return const RuecknahmeUnmoeglich(RuecknahmeHindernis.begleiterFehlt);
+  }
+  final fehlend =
+      begleiterPoolMaximum(c, BegleiterPool.lep) -
+      begleiterAktuellerPool(c, zustand, BegleiterPool.lep);
+  final gebucht = math.max(0, original.wundenDelta);
+  final entfernt = math.min(
+    gebucht,
+    begleiterWunden(zustand.begleiterZustaende[c.id]),
+  );
+  return RuecknahmeMoeglich(
+    SchadensRuecknahmePlan(
+      original: original,
+      lepPlus: math.max(0, math.min(-original.lepDelta, fehlend)),
+      auPlus: 0,
+      zone: null,
+      wundenEntfernt: entfernt,
+      wundenNichtMehrVorhanden: gebucht - entfernt,
+      unterdrueckungEntfernt: 0,
+      kopfIniMalusMinus: 0,
+      zoneUnbekannt: false,
+      begleiter: c,
+    ),
+  );
+}
+
 /// Wendet [plan] als Gegenbuchung [gegenbuchungId] auf [zustand] an.
 ///
 /// Alle übrigen Felder bleiben unverändert; die Gegenbuchung verweist über
@@ -262,6 +340,7 @@ HeroState wendeSchadensRuecknahmeAn(
       kopfIniMalus: wunden.kopfIniMalus - plan.kopfIniMalusMinus,
     );
   }
+  final begleiter = plan.begleiter;
   final gegenbuchung = ZustandsBuchung(
     id: gegenbuchungId,
     art: ZustandsBuchungsArt.schadenRuecknahme,
@@ -272,7 +351,21 @@ HeroState wendeSchadensRuecknahmeAn(
     wundenDelta: -plan.wundenEntfernt,
     kopfIniMalusDelta: -plan.kopfIniMalusMinus,
     ruecknahmeVon: plan.original.id,
+    begleiterId: begleiter?.id,
   );
+  if (begleiter != null) {
+    final mitLep = mitBegleiterPool(
+      zustand,
+      begleiter,
+      BegleiterPool.lep,
+      RessourcenAenderung.schritt(plan.lepPlus),
+    );
+    return mitBegleiterWundenSchritt(
+      mitLep,
+      begleiter.id,
+      -plan.wundenEntfernt,
+    ).withBuchung(gegenbuchung);
+  }
   return zustand
       .copyWith(
         currentLep: RessourcenAenderung.schritt(plan.lepPlus)

@@ -5,6 +5,7 @@ import 'package:uuid/uuid.dart';
 import 'package:dsa_heldenverwaltung/domain/dice_log_entry.dart';
 import 'package:dsa_heldenverwaltung/domain/hero_state.dart';
 import 'package:dsa_heldenverwaltung/domain/wund_zustand.dart';
+import 'package:dsa_heldenverwaltung/rules/derived/begleiter_zustand_rules.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/schaden_ruecknahme_rules.dart';
 import 'package:dsa_heldenverwaltung/state/ablauf_providers.dart';
 import 'package:dsa_heldenverwaltung/state/async_value_compat.dart';
@@ -169,7 +170,13 @@ class _SchadenRuecknahmeDialogState
     final werte = ref.watch(heroComputedProvider(widget.heroId)).valueOrNull;
     final pruefung = zustand == null
         ? null
-        : planeSchadensRuecknahme(zustand, widget.buchungId);
+        : planeSchadensRuecknahme(
+            zustand,
+            widget.buchungId,
+            begleiter:
+                ref.watch(heroByIdProvider(widget.heroId))?.companions ??
+                const [],
+          );
     final plan = switch (pruefung) {
       RuecknahmeMoeglich(:final plan) => plan,
       _ => null,
@@ -233,7 +240,19 @@ class _SchadenRuecknahmeDialogState
   }) {
     final zeilen = <String>[];
     final hinweise = <String>[];
-    if (plan.lepPlus > 0) {
+    final begleiter = plan.begleiter;
+    if (begleiter != null) {
+      final lep = begleiterAktuellerPool(begleiter, zustand, BegleiterPool.lep);
+      final wunden = begleiterWunden(zustand.begleiterZustaende[begleiter.id]);
+      zeilen.add(begleiter.name);
+      if (plan.lepPlus > 0) zeilen.add('LeP: $lep → ${lep + plan.lepPlus}');
+      if (plan.wundenEntfernt > 0) {
+        zeilen.add('Wunden: $wunden → ${wunden - plan.wundenEntfernt}');
+      }
+      if (plan.lepPlus < -plan.original.lepDelta) {
+        hinweise.add('Die LeP steigen höchstens bis zum Maximum.');
+      }
+    } else if (plan.lepPlus > 0) {
       final neu = zustand.currentLep + plan.lepPlus;
       zeilen.add('LeP: ${zustand.currentLep} → $neu');
       if (maxLep != null && neu > maxLep) {

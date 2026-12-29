@@ -857,6 +857,14 @@ class _KartoSpielansichtState extends ConsumerState<KartoSpielansicht>
           begleiterId: begleiter.id,
           schritt: schritt,
         ),
+        onSchaden: (begleiter) => aktion(
+          () => bestand.begleiterSchaden(
+            context: context,
+            ref: ref,
+            heroId: heroId,
+            begleiterId: begleiter.id,
+          ),
+        ),
         // Nur eine Würfelhilfe, gebucht wird nichts: ohne Editorprüfung.
         onReittierProbe: (reittier, art) => aktion(
           () => bestand.reittierProbe(
