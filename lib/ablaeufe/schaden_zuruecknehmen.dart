@@ -8,7 +8,7 @@ import 'package:dsa_heldenverwaltung/rules/derived/schaden_ruecknahme_rules.dart
 /// Nimmt eine Schadensbuchung als Gegenbuchung auf den frisch gespeicherten
 /// Zustand zurück: LeP und AuP kommen um den tatsächlich abgezogenen Betrag
 /// zurück (ohne Obergrenze), Wunden des Treffers werden entfernt, soweit noch
-/// eingetragen, und ein eigener Protokolleintrag hält die Rücknahme fest.
+/// eingetragen (auch am getroffenen Begleiter), und ein eigener Protokolleintrag hält die Rücknahme fest.
 /// Alles übrige, auch zwischenzeitliche Heilung, bleibt erhalten. Eine
 /// Buchung lässt sich nur einmal zurücknehmen; die Prüfung läuft auf dem
 /// gespeicherten Stand, eingereiht hinter jede andere Zustandsänderung.
@@ -34,6 +34,7 @@ class SchadenZuruecknehmen {
     required String vorgangId,
   }) async {
     final jetzt = uhr();
+    final held = await repository.loadHeroById(heroId);
     SchadensRuecknahmePlan? angewendet;
     await aendereGespeichertenZustand(
       repository: repository,
@@ -43,7 +44,11 @@ class SchadenZuruecknehmen {
         if (aktuell.buchungen.any((b) => b.id == vorgangId)) {
           return aktuell;
         }
-        final plan = switch (planeSchadensRuecknahme(aktuell, buchungId)) {
+        final plan = switch (planeSchadensRuecknahme(
+          aktuell,
+          buchungId,
+          begleiter: held?.companions ?? const [],
+        )) {
           RuecknahmeMoeglich(:final plan) => plan,
           RuecknahmeUnmoeglich(:final hindernis) => throw StateError(
             ruecknahmeHindernisText(hindernis),

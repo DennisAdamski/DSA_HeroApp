@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:dsa_heldenverwaltung/domain/probe_engine.dart';
 import 'package:dsa_heldenverwaltung/domain/dice_log_entry.dart';
 import 'package:dsa_heldenverwaltung/domain/hero_unterwegs.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/begleiter_zustand_rules.dart';
@@ -216,14 +217,35 @@ abstract interface class KartoBestandsAdapter {
 
   /// Ändert den Wundzähler des Begleiters [begleiterId] um [schritt].
   ///
-  /// Reine Merkhilfe ohne Regelwirkung; gerechnet wird im Bestand auf dem
-  /// gespeicherten Wert. Wie [begleiterWertAendern] ohne Re-Entrancy-Guard.
+  /// Gerechnet wird im Bestand auf dem gespeicherten Wert. Wie [begleiterWertAendern] ohne Re-Entrancy-Guard.
   Future<void> begleiterWundenAendern({
     required BuildContext context,
     required WidgetRef ref,
     required String heroId,
     required String begleiterId,
     required int schritt,
+  });
+
+  /// Öffnet „Schaden erhalten“ für den Begleiter [begleiterId].
+  ///
+  /// Der Bestandsdialog bucht LeP, Wunden und Protokoll in einem Schritt auf
+  /// den gespeicherten Zustand.
+  Future<void> begleiterSchaden({
+    required BuildContext context,
+    required WidgetRef ref,
+    required String heroId,
+    required String begleiterId,
+  });
+
+  /// Würfelt [request] für einen Begleiter und protokolliert die Probe.
+  ///
+  /// Anders als bei Gefechtsproben des Helden bleibt der situative
+  /// Modifikator im Dialog änderbar: Vorher fragt ihn niemand ab.
+  Future<void> begleiterProbe({
+    required BuildContext context,
+    required WidgetRef ref,
+    required String heroId,
+    required ResolvedProbeRequest request,
   });
 
   /// Würfelt eine Probe für das Reittier [begleiterId] und protokolliert sie.

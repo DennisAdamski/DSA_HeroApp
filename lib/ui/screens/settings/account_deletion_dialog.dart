@@ -8,22 +8,11 @@ Future<void> _openAccountDeletionDialog(
   if (controller == null) {
     return;
   }
-  final result = await showDialog<AccountDeletionResult>(
+  await showDialog<void>(
     context: context,
     barrierDismissible: false,
     builder: (context) => _AccountDeletionDialog(controller: controller),
   );
-  if (result == null || !context.mounted) {
-    return;
-  }
-
-  final message = result.localCleanupError != null
-      ? 'Das Cloud-Konto wurde gelöscht. Lokale Daten konnten nicht '
-            'vollständig entfernt werden.'
-      : result.signOutError != null
-      ? 'Das Konto wurde gelöscht. Bitte starte die App neu.'
-      : 'Das Konto wurde vollständig gelöscht.';
-  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
 }
 
 class _AccountDeletionDialog extends StatefulWidget {
@@ -152,8 +141,10 @@ class _AccountDeletionDialogState extends State<_AccountDeletionDialog> {
         deleteLocalData: _deleteLocalData,
       );
       if (mounted) {
-        Navigator.of(context).pop(result);
+        Navigator.of(context).pop();
       }
+      // Auch ohne diesen Dialog: Das Abmelden kann ihn schon entfernt haben.
+      abgeschlosseneKontoloeschung.value = result;
     } on Object catch (error) {
       if (!mounted) {
         return;

@@ -351,10 +351,18 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
                                     zustaende:
                                         snapshot.state.begleiterZustaende,
                                     gesperrt: _busy,
+                                    onSchaden: (c) => _run(
+                                      () => widget.bestand.begleiterSchaden(
+                                        context: context,
+                                        ref: ref,
+                                        heroId: widget.heroId,
+                                        begleiterId: c.id,
+                                      ),
+                                    ),
                                     // Nur Würfel: kein Schreibweg, nichts wird
                                     // am Gegner gebucht.
                                     onProbe: (request) => _run(
-                                      () => _bruecke.gefechtsProbe(
+                                      () => widget.bestand.begleiterProbe(
                                         context: context,
                                         ref: ref,
                                         heroId: widget.heroId,

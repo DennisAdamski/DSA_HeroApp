@@ -57,6 +57,7 @@ _Ergebnis _baue(
   bool imKampf = false,
   bool zauberer = false,
   bool gefuehrt = true,
+  int wunden = 0,
   List<TalentDef> talente = const [_reiten],
 }) {
   final aufbau = reittierReitenProbe(
@@ -66,6 +67,7 @@ _Ergebnis _baue(
     imKampf: imKampf,
     reiterIstZauberer: zauberer,
     epicAdvantagesActive: false,
+    wunden: wunden,
   );
   return (request: aufbau.request, hinweis: aufbau.hinweis);
 }
@@ -102,6 +104,13 @@ void main() {
         isNull,
         reason: 'kein Wiederholen ohne Modifikator',
       );
+    });
+
+    test('Wunden des Reittiers erschweren nur im Kampf um 3 je Wunde', () {
+      expect(_baue(_pferd(), wunden: 2).request!.initialSituationalModifier, 0);
+      final request = _baue(_pferd(), imKampf: true, wunden: 2).request!;
+      expect(request.initialSituationalModifier, -6);
+      expect(request.ruleHint, contains('WdS S. 102'));
     });
 
     test('im Kampf gilt die Kampfzeile samt Hinweisen zum ländlichen Tier', () {

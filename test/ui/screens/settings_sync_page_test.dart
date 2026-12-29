@@ -226,6 +226,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(calls, ['reauth:geheim', 'cloud', 'local:user-1', 'signout']);
+    expect(abgeschlosseneKontoloeschung.value?.localDataDeleted, isTrue);
+    abgeschlosseneKontoloeschung.value = null;
   });
 }
 

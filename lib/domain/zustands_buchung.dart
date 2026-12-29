@@ -13,6 +13,12 @@ enum ZustandsBuchungsArt {
   /// zurücknehmbar, das Protokoll nennt die tatsächlichen Änderungen.
   heilung,
 
+  /// Ein übernommener Treffer gegen einen Begleiter (Vertraute V3b).
+  ///
+  /// Eigene Art statt [schaden]: Eine ältere App-Version liest sie als
+  /// [unbekannt] und schreibt die LeP nie dem Helden gut.
+  begleiterSchaden,
+
   /// Ersatz für eine Art einer neueren App-Version; nie zurücknehmbar.
   unbekannt,
 }
@@ -38,6 +44,7 @@ class ZustandsBuchung {
     this.kopfIniMalusDelta = 0,
     this.unterdrueckt = 0,
     this.ruecknahmeVon,
+    this.begleiterId,
     this.unbekannteFelder = const <String, Object?>{},
     this.unbekannteEnumWerte = const <String, Object?>{},
   });
@@ -77,6 +84,9 @@ class ZustandsBuchung {
   /// ID der Buchung, die diese Gegenbuchung zurücknimmt.
   final String? ruecknahmeVon;
 
+  /// Betroffener Begleiter; `null` heißt der Held selbst.
+  final String? begleiterId;
+
   /// JSON-Felder einer neueren App-Version; bleiben beim Speichern erhalten.
   final Map<String, Object?> unbekannteFelder;
 
@@ -97,6 +107,7 @@ class ZustandsBuchung {
     'kopfIniMalusDelta',
     'unterdrueckt',
     'ruecknahmeVon',
+    'begleiterId',
   };
 
   /// Kopie mit nachgetragener Unterdrückung.
@@ -113,6 +124,7 @@ class ZustandsBuchung {
       kopfIniMalusDelta: kopfIniMalusDelta,
       unterdrueckt: unterdrueckt ?? this.unterdrueckt,
       ruecknahmeVon: ruecknahmeVon,
+      begleiterId: begleiterId,
       unbekannteFelder: unbekannteFelder,
       unbekannteEnumWerte: unbekannteEnumWerte,
     );
@@ -135,6 +147,7 @@ class ZustandsBuchung {
         if (kopfIniMalusDelta != 0) 'kopfIniMalusDelta': kopfIniMalusDelta,
         if (unterdrueckt != 0) 'unterdrueckt': unterdrueckt,
         'ruecknahmeVon': ?ruecknahmeVon,
+        'begleiterId': ?begleiterId,
       }, unbekannteFelder),
       unbekannteEnumWerte,
     );
@@ -170,6 +183,7 @@ class ZustandsBuchung {
       kopfIniMalusDelta: zahl('kopfIniMalusDelta'),
       unterdrueckt: zahl('unterdrueckt'),
       ruecknahmeVon: json['ruecknahmeVon'] as String?,
+      begleiterId: json['begleiterId'] as String?,
       unbekannteFelder: sammleUnbekannteFelder(json, jsonSchluessel),
       unbekannteEnumWerte: festeEnumWerte(enumRoh),
     );

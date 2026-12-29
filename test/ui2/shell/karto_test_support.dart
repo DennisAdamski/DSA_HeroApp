@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:dsa_heldenverwaltung/domain/probe_engine.dart';
 import 'package:dsa_heldenverwaltung/catalog/rules_catalog.dart';
 import 'package:dsa_heldenverwaltung/domain/attributes.dart';
 import 'package:dsa_heldenverwaltung/domain/dice_log_entry.dart';
@@ -257,6 +258,26 @@ class TestBestand implements KartoBestandsAdapter {
     required int schritt,
   }) async {
     aufrufe.add('wunden:$heroId:$begleiterId:$schritt');
+  }
+
+  @override
+  Future<void> begleiterProbe({
+    required BuildContext context,
+    required WidgetRef ref,
+    required String heroId,
+    required ResolvedProbeRequest request,
+  }) async {
+    aufrufe.add('begleiterProbe:$heroId:${request.title}');
+  }
+
+  @override
+  Future<void> begleiterSchaden({
+    required BuildContext context,
+    required WidgetRef ref,
+    required String heroId,
+    required String begleiterId,
+  }) async {
+    aufrufe.add('begleiterSchaden:$heroId:$begleiterId');
   }
 
   @override

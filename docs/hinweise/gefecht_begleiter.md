@@ -162,9 +162,13 @@ Ausgelagert aus der früheren `CLAUDE.md` (Stand 16.10.2026), Wortlaut unveränd
   (`menge` vor `anzahl`, frisch über `updateHero`). Begleiter
   (`gefecht_begleiter.dart` mit `begleiter_kampfprofil_rules.dart`): Kampfprofil
   und laufende Werte zum Nachschlagen, dazu seit V3a Würfelhilfen (AT, PA, TP) je
-  Angriff über `KartoGefechtsAdapter.gefechtsProbe`
-  (`begleiter_gefecht_probe_rules.dart`). Nur Würfel: kein Schreibweg, keine
-  Aktionsmarke, keine Buchung am Gegner (den Treffer überträgt der Spieler);
+  Angriff über `KartoBestandsAdapter.begleiterProbe` (Modifikator änderbar)
+  (`begleiter_gefecht_probe_rules.dart`). Keine
+  Aktionsmarke, keine Buchung am Gegner (den Treffer überträgt der Spieler).
+  Schaden am Begleiter (V3b, `begleiter_schaden_rules.dart`) bucht LeP, Wunden
+  und Protokoll in einem Schritt, mit eigener
+  Buchungsart `begleiterSchaden`, über die er sich am Protokolleintrag
+  zurücknehmen lässt;
   gebundene Vertraute zeigen den Hinweis „Angriffe gelten als magisch“, die
   Kampfregeln ihrer Art und bei Aurapanzer dessen Wirkung (alles nur Text).
 - **Reittiere** entwickeln sich nur über die ZBA-Ausbildung, nie über AP
@@ -185,7 +189,7 @@ Ausgelagert aus der früheren `CLAUDE.md` (Stand 16.10.2026), Wortlaut unveränd
   Steigerung folgt strikt WdZ S. 125: INI, LO und AuP sind gesperrt, die
   Grenze ist 1,5 × Startwert, Altbuchungen bekommen nur einen Hinweis.
   Plan, Belege und Entscheidungen stehen in
-  [docs/vertraute_plan.md](../vertraute_plan.md) (V1 und V2 fertig, V3 offen).
+  [docs/vertraute_plan.md](../vertraute_plan.md) (V1 bis V3b fertig, V3c offen).
   V2: `HeroState.begleiterZustaende` hält laufende LeP/AsP/AuP **aller**
   Begleiter (`null` = voll, Eintrag nur bei Belegung; Rechnung vom gespeicherten
   Wert in `begleiter_zustand_rules.dart`, Schreibweg `aendereBegleiterPool`;

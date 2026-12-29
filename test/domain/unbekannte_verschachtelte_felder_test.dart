@@ -1162,6 +1162,7 @@ ZustandsBuchung _zustandsBuchung() => ZustandsBuchung(
   kopfIniMalusDelta: 3,
   unterdrueckt: 2,
   ruecknahmeVon: 'b0',
+  begleiterId: 'mira',
 );
 
 // Ein Ausbildungsstand, in dem alle bedingt geschriebenen Felder belegt sind.

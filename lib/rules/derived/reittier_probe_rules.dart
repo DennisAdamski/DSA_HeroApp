@@ -14,6 +14,7 @@ import 'package:dsa_heldenverwaltung/rules/derived/modifier_fragment_text.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/probe_request_rules.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/reittier_ausbilderprobe_rules.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/reittier_ausbildung_rules.dart';
+import 'package:dsa_heldenverwaltung/rules/derived/wund_anzeige_rules.dart';
 import 'package:dsa_heldenverwaltung/state/hero_computed_snapshot.dart';
 
 /// Welche Probe die Karte eines Reittiers anbietet.
@@ -38,7 +39,8 @@ const String kReitenTalentId = 'tal_reiten';
 /// Ohne erfasste Ausbildung gibt es keinen Modifikator, die Probe läuft dann
 /// ohne Zuschlag und der Hinweis sagt es. Führt der Held Reiten nicht oder
 /// fehlt es im Katalog, steht der Grund im Hinweis. [imKampf] wählt die
-/// Kampfzeile der Tabelle, [reiterIstZauberer] den Magierpferd-Nachlass.
+/// Kampfzeile der Tabelle und erschwert um 3 je Wunde des Reittiers
+/// ([wunden], WdS S. 102), [reiterIstZauberer] den Magierpferd-Nachlass.
 AusbilderprobeAufbau reittierReitenProbe({
   required HeroComputedSnapshot snapshot,
   required List<TalentDef> talente,
@@ -46,18 +48,20 @@ AusbilderprobeAufbau reittierReitenProbe({
   required bool imKampf,
   required bool reiterIstZauberer,
   required bool epicAdvantagesActive,
+  int wunden = 0,
 }) {
   final modifikator = reitenProbenModifikator(
     reittier,
     imKampf: imKampf,
     reiterIstZauberer: reiterIstZauberer,
   );
+  final wundZuschlag = imKampf ? wunden * 3 : 0;
   final aufbau = ausbilderprobeFuer(
     snapshot: snapshot,
     talente: talente,
     talentId: kReitenTalentId,
     talentName: 'Reiten',
-    erschwernis: modifikator.erschwernis,
+    erschwernis: modifikator.erschwernis + wundZuschlag,
     epicAdvantagesActive: epicAdvantagesActive,
   );
   final basis = aufbau.request;
@@ -73,6 +77,9 @@ AusbilderprobeAufbau reittierReitenProbe({
           '(positiv = erschwert).'
     else
       'Für das Reittier ist keine Ausbildung erfasst: kein Stufenmodifikator.',
+    if (wundZuschlag > 0)
+      '${wundenText(wunden)} des Reittiers: ${mitVorzeichen(wundZuschlag)} '
+          '(WdS S. 102).',
     ...modifikator.hinweise,
     if (modifikator.reiterKampfErschwernis != 0)
       'AT, PA und Ausweichen des Reiters '

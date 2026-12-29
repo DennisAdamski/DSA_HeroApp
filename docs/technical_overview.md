@@ -715,7 +715,7 @@ persistiert (eigene Hive-Box `hero_states_v1`).
 `ZustandsBuchung` (`lib/domain/zustands_buchung.dart`) hält fest, was ein
 Treffer **tatsächlich** verändert hat (`lepDelta`, `auDelta`, `zone`,
 `wundenDelta`, `kopfIniMalusDelta`, nachgetragen `unterdrueckt`), bzw. als
-Gegenbuchung (`art: schadenRuecknahme`, `ruecknahmeVon`), was eine Rücknahme
+Gegenbuchung (`art: schadenRuecknahme`, `ruecknahmeVon`; Treffer am Begleiter: `art: begleiterSchaden`, `begleiterId`), was eine Rücknahme
 geändert hat. Der zugehörige Protokolleintrag trägt dieselbe ID als
 `DiceLogEntry.buchungId`.
 

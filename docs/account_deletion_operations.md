@@ -36,6 +36,12 @@ API-Key und merkt das Konto in `BestaetigteAbmeldung` vor. Nach dem Abmelden
 räumt `KontoProfilBereinigung` das Kontoprofil wie bei jeder Abmeldung. Reine
 Offline-Helden bleiben unberührt. Ohne Auswahl bleiben die Daten liegen.
 
+## Bestätigung nach der Löschung
+
+Die Löschung meldet das Gerät ab und baut dabei die App neu auf. Das Ergebnis liegt
+deshalb in `abgeschlosseneKontoloeschung`; `KontoGeloeschtHinweis` zeigt es über dem
+neuen Aufbau, bis der Nutzer es bestätigt.
+
 ## Bekannte Grenzen
 
 - Gemeinsame Gruppeneinträge (`shared_heroes`, `shared_info`) in Gruppen anderer

@@ -6,6 +6,7 @@ import 'package:dsa_heldenverwaltung/rules/derived/begleiter_gefecht_probe_rules
 import 'package:dsa_heldenverwaltung/rules/derived/begleiter_herleitung_rules.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/begleiter_kampfprofil_rules.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/herleitung.dart';
+import 'package:dsa_heldenverwaltung/rules/derived/begleiter_schaden_rules.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/begleiter_zustand_rules.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/reittier_ausbildung_anzeige_rules.dart';
 import 'package:dsa_heldenverwaltung/ui2/gefecht/gefecht_herleitung_schritte.dart';
@@ -15,10 +16,10 @@ import 'package:dsa_heldenverwaltung/ui2/spielen/karto_abschnitt.dart';
 ///
 /// Die laufenden Werte (V2) erscheinen neben den Maxima; bedient werden sie in
 /// der Spielansicht. Mit [onProbe] (V3a) hat jeder Angriff Würfelhilfen für
-/// AT, PA und TP aus dem Kampfprofil. Das sind nur Würfel: Der Begleiter hat
-/// keine Aktionen pro Runde, keine Initiative und keine Buchung am Gegner,
-/// Treffer und Schaden überträgt der Spieler selbst; ein Schreibweg entsteht
-/// nicht. Ohne Begleiter entfällt der Abschnitt vollständig.
+/// AT, PA und TP aus dem Kampfprofil; Abzüge durch Wunden und niedrige LeP
+/// sind vorbelegt. Der Begleiter hat keine Aktionen pro Runde, keine
+/// Initiative und keine Buchung am Gegner. [onSchaden] (V3b) bucht Schaden am
+/// Begleiter selbst. Ohne Begleiter entfällt der Abschnitt vollständig.
 class GefechtBegleiter extends StatelessWidget {
   /// Zeigt je Begleiter ein einklappbares Kampfprofil.
   const GefechtBegleiter({
@@ -26,6 +27,7 @@ class GefechtBegleiter extends StatelessWidget {
     required this.begleiter,
     this.zustaende = const <String, BegleiterZustand>{},
     this.onProbe,
+    this.onSchaden,
     this.gesperrt = false,
   });
 
@@ -39,7 +41,11 @@ class GefechtBegleiter extends StatelessWidget {
   /// Brücke); ohne Rückruf entfallen die Würfelknöpfe.
   final Future<void> Function(ResolvedProbeRequest request)? onProbe;
 
-  /// Sperrt die Würfelknöpfe, solange ein anderer Gefechtsschritt läuft.
+  /// Öffnet „Schaden erhalten“ für einen Begleiter mit LeP; ohne Rückruf
+  /// entfällt der Knopf.
+  final void Function(HeroCompanion begleiter)? onSchaden;
+
+  /// Sperrt alle Knöpfe, solange ein anderer Gefechtsschritt läuft.
   final bool gesperrt;
 
   @override
@@ -57,6 +63,12 @@ class GefechtBegleiter extends StatelessWidget {
                 profil: begleiterKampfprofil(c),
                 herleitung: begleiterHerleitungen(c),
                 laufend: _laufend(c),
+                abzuege: begleiterAbzuege(c, zustaende[c.id]),
+                onSchaden:
+                    onSchaden == null ||
+                        begleiterPoolMaximum(c, BegleiterPool.lep) <= 0
+                    ? null
+                    : () => onSchaden!(c),
                 onProbe: onProbe,
                 gesperrt: gesperrt,
               ),
@@ -90,6 +102,8 @@ class _Profil extends StatelessWidget {
     required this.profil,
     required this.herleitung,
     required this.laufend,
+    required this.abzuege,
+    required this.onSchaden,
     required this.onProbe,
     required this.gesperrt,
   });
@@ -106,6 +120,12 @@ class _Profil extends StatelessWidget {
 
   /// Aktuelle Werte der Pools, leer ohne Maxima.
   final String laufend;
+
+  /// Folgen von Wunden und niedrigen LeP.
+  final BegleiterAbzuege abzuege;
+
+  /// Öffnet „Schaden erhalten“; `null` ohne Knopf.
+  final VoidCallback? onSchaden;
 
   // INI, die Pools und je Angriff AT und PA, soweit sie Schritte haben.
   Iterable<Herleitung> get _herleitungen sync* {
@@ -146,6 +166,14 @@ class _Profil extends StatelessWidget {
             'Aktuell: $laufend',
             key: ValueKey('gefecht-begleiter-laufend-${p.id}'),
           ),
+        if (abzuege.text case final text?)
+          Text(text, key: ValueKey('gefecht-begleiter-${p.id}-abzuege')),
+        if (onSchaden != null)
+          TextButton(
+            key: ValueKey('gefecht-begleiter-${p.id}-schaden'),
+            onPressed: gesperrt ? null : onSchaden,
+            child: const Text('Schaden erhalten'),
+          ),
         for (final (i, a) in p.angriffe.indexed) ...[
           Text(
             [
@@ -161,8 +189,8 @@ class _Profil extends StatelessWidget {
               spacing: 8,
               children: [
                 for (final (art, request) in [
-                  ('at', begleiterAngriffProbe(p, a)),
-                  ('pa', begleiterParadeProbe(p, a)),
+                  ('at', begleiterAngriffProbe(p, a, abzuege: abzuege)),
+                  ('pa', begleiterParadeProbe(p, a, abzuege: abzuege)),
                   ('tp', begleiterSchadenProbe(p, a)),
                 ])
                   if (request != null)

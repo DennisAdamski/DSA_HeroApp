@@ -7,7 +7,7 @@ import 'package:dsa_heldenverwaltung/domain/unbekannte_json_felder.dart';
 /// Ein Feld ist `null`, solange der Wert dem wirksamen Maximum entspricht
 /// („voll“); so bleibt ein voller Begleiter ohne Eintrag, und ein Anstieg des
 /// Maximums (Steigerung, Ausbildung) zieht den vollen Wert mit. [wunden] ist
-/// ein freier Zähler ohne Regelwirkung und `null`, solange der Begleiter keine
+/// ein Zähler ohne Trefferzonen und `null`, solange der Begleiter keine
 /// Wunde trägt.
 class BegleiterZustand {
   /// Erstellt einen Zustand; `null` heißt „voll“.
@@ -28,10 +28,9 @@ class BegleiterZustand {
   /// Aktuelle Ausdauer; `null` entspricht dem wirksamen Maximum.
   final int? currentAup;
 
-  /// Anzahl der Wunden als freier Zähler; `null` heißt keine Wunde.
+  /// Anzahl der Wunden; `null` heißt keine Wunde.
   ///
-  /// Reine Merkhilfe: Wundschwelle, Zonen und Folgen für Tiere sind nicht
-  /// modelliert. Nur bei mindestens einer Wunde im JSON.
+  /// Die Folgen leitet `begleiterAbzuege` ab, Zonen gibt es nicht. Nur bei mindestens einer Wunde im JSON.
   final int? wunden;
 
   /// JSON-Felder einer neueren App-Version; bleiben beim Speichern erhalten.

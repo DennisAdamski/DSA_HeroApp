@@ -19,12 +19,16 @@ const kGefechtsprobenMitFestemModifikator = {
 };
 
 /// Ein Auftrag ergibt genau eine Probe; Protokollfehler bleiben sichtbar.
+///
+/// [modifikatorFrei] hält den Zuschlag änderbar, wenn vor der Probe kein
+/// Dialog danach gefragt hat (Begleiter, Reittiere).
 Future<ProbeResult?> zeigeGefechtsprobe({
   required BuildContext context,
   required WidgetRef ref,
   required String heroId,
   required ResolvedProbeRequest request,
   void Function(ProbeResult)? onResolved,
+  bool modifikatorFrei = false,
 }) async {
   ProbeResult? ergebnis;
   final eintraege = <DiceLogEntry>[];
@@ -43,9 +47,9 @@ Future<ProbeResult?> zeigeGefechtsprobe({
     context: context,
     request: angepasst,
     singleResolution: true,
-    modifikatorGesperrt: kGefechtsprobenMitFestemModifikator.contains(
-      request.type,
-    ),
+    modifikatorGesperrt:
+        !modifikatorFrei &&
+        kGefechtsprobenMitFestemModifikator.contains(request.type),
     onResolved: (result) {
       if (ergebnis != null) return;
       ergebnis = result;
