@@ -7,6 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:dsa_heldenverwaltung/domain/begleiter_zustand.dart';
 import 'package:dsa_heldenverwaltung/domain/hero_companion.dart';
 import 'package:dsa_heldenverwaltung/domain/hero_state.dart';
+import 'package:dsa_heldenverwaltung/domain/probe_engine.dart';
+import 'package:dsa_heldenverwaltung/state/catalog_providers.dart';
 import 'package:dsa_heldenverwaltung/state/hero_providers.dart';
 import 'package:dsa_heldenverwaltung/ui/bridges/karto_bestands_adapter_impl.dart';
 import 'package:dsa_heldenverwaltung/ui/screens/shared/zustand_aendern.dart';
@@ -126,6 +128,46 @@ void main() {
     expect(zurueck.begleiterZustaende, isEmpty, reason: 'wieder voll');
     expect(zurueck.currentLep, 30);
     expect(zurueck.diceLog, hasLength(2));
+  });
+
+  testWidgets('die AT des Begleiters lässt den Abzug änderbar', (tester) async {
+    final repo = FakeRepository(heroes: [held], states: {'hexe': zustand});
+    late WidgetRef leser;
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          heroRepositoryProvider.overrideWithValue(repo),
+          rulesCatalogProvider.overrideWith((ref) async => testCatalog),
+        ],
+        child: MaterialApp(
+          home: Consumer(
+            builder: (context, ref, _) {
+              leser = ref;
+              return const Scaffold(body: Text('los'));
+            },
+          ),
+        ),
+      ),
+    );
+    unawaited(
+      const KartoBestandsAdapterImpl().begleiterProbe(
+        context: tester.element(find.text('los')),
+        ref: leser,
+        heroId: 'hexe',
+        request: const ResolvedProbeRequest(
+          type: ProbeType.combatAttack,
+          title: 'AT Rosse: Tritt',
+          subtitle: '',
+          ruleHint: '',
+          diceSpec: DiceSpec(count: 1, sides: 20),
+          targets: [ProbeTargetValue(label: 'AT', value: 11)],
+          initialSituationalModifier: -2,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Im Gefecht festgelegt.'), findsNothing);
+    expect(find.text('-2'), findsOneWidget);
   });
 
   testWidgets('die vorgeschlagene Wunde lässt sich abwählen', (tester) async {

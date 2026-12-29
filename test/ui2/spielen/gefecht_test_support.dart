@@ -51,6 +51,19 @@ class GefechtsTestBestand extends TestBestand implements KartoGefechtsAdapter {
   }
 
   @override
+  Future<void> begleiterProbe({
+    required BuildContext context,
+    required WidgetRef ref,
+    required String heroId,
+    required ResolvedProbeRequest request,
+  }) => gefechtsProbe(
+    context: context,
+    ref: ref,
+    heroId: heroId,
+    request: request,
+  );
+
+  @override
   Future<bool> gefechtsAusruestung({
     required BuildContext context,
     required WidgetRef ref,

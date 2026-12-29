@@ -344,7 +344,8 @@ jeder Angriff die Knöpfe „AT würfeln“, „PA würfeln“ (nur mit PA) und 
 (nur bei lesbarem Würfelausdruck, `tpAusdruckZuWuerfel`, sonst ein Hinweis).
 Zielwerte sind die wirksamen Werte aus `begleiterKampfprofil` (Steigerung und
 Ausbildung); Zu- und Abschläge stellt der Spieler im Probendialog ein. Der
-Aufruf geht über `KartoGefechtsAdapter.gefechtsProbe` und das Würfelprotokoll des
+Aufruf geht über `KartoBestandsAdapter.begleiterProbe` (Modifikator bleibt
+änderbar, anders als bei `gefechtsProbe`) und das Würfelprotokoll des
 Helden. Regeln: `lib/rules/derived/begleiter_gefecht_probe_rules.dart`.
 
 **Bewusst nicht gebaut (V3c):** Es gibt keine Aktionsmarken

@@ -362,7 +362,7 @@ class _GefechtAnsichtState extends ConsumerState<GefechtAnsicht> {
                                     // Nur Würfel: kein Schreibweg, nichts wird
                                     // am Gegner gebucht.
                                     onProbe: (request) => _run(
-                                      () => _bruecke.gefechtsProbe(
+                                      () => widget.bestand.begleiterProbe(
                                         context: context,
                                         ref: ref,
                                         heroId: widget.heroId,

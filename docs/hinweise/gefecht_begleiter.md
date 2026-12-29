@@ -162,7 +162,7 @@ Ausgelagert aus der früheren `CLAUDE.md` (Stand 16.10.2026), Wortlaut unveränd
   (`menge` vor `anzahl`, frisch über `updateHero`). Begleiter
   (`gefecht_begleiter.dart` mit `begleiter_kampfprofil_rules.dart`): Kampfprofil
   und laufende Werte zum Nachschlagen, dazu seit V3a Würfelhilfen (AT, PA, TP) je
-  Angriff über `KartoGefechtsAdapter.gefechtsProbe`
+  Angriff über `KartoBestandsAdapter.begleiterProbe` (Modifikator änderbar)
   (`begleiter_gefecht_probe_rules.dart`). Keine
   Aktionsmarke, keine Buchung am Gegner (den Treffer überträgt der Spieler).
   Schaden am Begleiter (V3b, `begleiter_schaden_rules.dart`) bucht LeP, Wunden

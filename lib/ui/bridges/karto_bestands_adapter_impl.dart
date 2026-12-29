@@ -732,6 +732,24 @@ class KartoBestandsAdapterImpl
     );
   }
 
+  /// Würfelt eine Begleiterprobe mit änderbarem Modifikator.
+  @override
+  Future<void> begleiterProbe({
+    required BuildContext context,
+    required WidgetRef ref,
+    required String heroId,
+    required ResolvedProbeRequest request,
+  }) => _withKartoCompatContext(
+    context,
+    (themedContext) => zeigeGefechtsprobe(
+      context: themedContext,
+      ref: ref,
+      heroId: heroId,
+      request: request,
+      modifikatorFrei: true,
+    ),
+  );
+
   /// Würfelt die Reittierprobe über den Probendialog und das Würfelprotokoll.
   ///
   /// Reiten trägt den Stufenmodifikator des Reittiers, LO die wirksame
@@ -785,7 +803,7 @@ class KartoBestandsAdapterImpl
       return;
     }
     if (!context.mounted) return;
-    await gefechtsProbe(
+    await begleiterProbe(
       context: context,
       ref: ref,
       heroId: heroId,

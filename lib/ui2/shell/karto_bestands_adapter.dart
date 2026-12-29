@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:dsa_heldenverwaltung/domain/probe_engine.dart';
 import 'package:dsa_heldenverwaltung/domain/dice_log_entry.dart';
 import 'package:dsa_heldenverwaltung/domain/hero_unterwegs.dart';
 import 'package:dsa_heldenverwaltung/rules/derived/begleiter_zustand_rules.dart';
@@ -234,6 +235,17 @@ abstract interface class KartoBestandsAdapter {
     required WidgetRef ref,
     required String heroId,
     required String begleiterId,
+  });
+
+  /// Würfelt [request] für einen Begleiter und protokolliert die Probe.
+  ///
+  /// Anders als bei Gefechtsproben des Helden bleibt der situative
+  /// Modifikator im Dialog änderbar: Vorher fragt ihn niemand ab.
+  Future<void> begleiterProbe({
+    required BuildContext context,
+    required WidgetRef ref,
+    required String heroId,
+    required ResolvedProbeRequest request,
   });
 
   /// Würfelt eine Probe für das Reittier [begleiterId] und protokolliert sie.
