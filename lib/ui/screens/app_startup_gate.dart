@@ -49,6 +49,7 @@ import 'package:dsa_heldenverwaltung/state/settings_providers.dart';
 import 'package:dsa_heldenverwaltung/state/sync_providers.dart';
 import 'package:dsa_heldenverwaltung/ui/screens/app_shell.dart';
 import 'package:dsa_heldenverwaltung/ui/screens/hero_storage_error_screen.dart';
+import 'package:dsa_heldenverwaltung/ui/screens/settings/konto_geloescht_hinweis.dart';
 import 'package:dsa_heldenverwaltung/ui/screens/sync_conflict_gate.dart';
 import 'package:dsa_heldenverwaltung/ui2/shell/karto_app_root.dart';
 
@@ -607,9 +608,11 @@ class _AppStartupGateState extends State<AppStartupGate> {
           vorgangsjournal: result.vorgangsjournal,
           customCatalogRepository: result.customCatalogRepository,
           houseRulePackRepository: result.houseRulePackRepository,
-          home: SyncConflictGate(
-            syncController: result.syncController,
-            child: const AppRootSwitch(),
+          home: KontoGeloeschtHinweis(
+            child: SyncConflictGate(
+              syncController: result.syncController,
+              child: const AppRootSwitch(),
+            ),
           ),
         );
       },

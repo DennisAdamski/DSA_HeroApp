@@ -1,4 +1,12 @@
+import 'package:flutter/foundation.dart';
+
 import 'package:dsa_heldenverwaltung/data/account_deletion_gateway.dart';
+
+/// Abgeschlossene, vom Nutzer noch nicht bestätigte Kontolöschung.
+///
+/// Bewusst kein Provider: Das Abmelden ersetzt den `ProviderScope` der App.
+final ValueNotifier<AccountDeletionResult?> abgeschlosseneKontoloeschung =
+    ValueNotifier<AccountDeletionResult?>(null);
 
 /// Ergebnis der Nacharbeiten, nachdem das Cloud-Konto bereits gelöscht wurde.
 class AccountDeletionResult {
